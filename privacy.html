@@ -1,24 +1,97 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개인정보처리방침 · 오캔스픽</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 · 오캔스픽</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--navy:#20213B;--orange:#8F82CA;--paper:#F6F6FB;--ink:#0f1a26;--ink2:#3d4a5c;--mute:#6b7787;--line:#DDDCEA}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.75;font-size:15px}
-.nav{background:var(--navy);color:#fff;padding:14px 16px}.nav .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px;font-weight:900}.nav a{color:#fff;text-decoration:none}.nav small{font-weight:400;opacity:.6;margin-left:auto;font-size:12.5px}
-main{max-width:820px;margin:0 auto;padding:40px 16px 80px}h1{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:0 0 6px}.meta{color:var(--mute);font-size:13px;margin-bottom:28px}
-h2{font-size:18px;font-weight:700;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:15.5px;margin:18px 0 4px}p,li{color:var(--ink2)}ul,ol{padding-left:20px}
-table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#ECEBF5;font-weight:700}
-.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}.todo{background:#F1EFFA;border:1px dashed var(--orange);border-radius:10px;padding:8px 12px;font-size:13px;color:#4E4587}
-footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:12.5px;line-height:1.9}footer a{color:var(--mute)}
-</style></head><body>
-<div class="nav"><div class="in"><a href="./">오캔스픽</a><small>ViBiVi Science Lab</small></div></div>
-<main>
+:root{
+  --bg:#FFFFFF;--chip:#F3F2FA;
+  --ink:#20213B;--sub:#5B5E80;--muted:#8B8EAD;
+  --line:#E4E3F0;--softline:#ECEBF5;--rowline:#F0EFF7;
+  --accent:#6E62B4;--lavender:#8F82CA;--lime:#D9EDB6;--olive:#55752E;--olivetext:#688B3E;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.68;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.aurora-stage{position:fixed;inset:0;z-index:0;pointer-events:none;background:#FFFFFF;overflow:hidden}
+.aurora-stage i{position:absolute;border-radius:50%;opacity:.15;filter:blur(80px);will-change:transform}
+.aurora-stage .a1{top:-180px;left:-150px;width:540px;height:540px;background:radial-gradient(circle,#8F82CA 0%,rgba(143,130,202,0) 70%);animation:au1 16s ease-in-out infinite alternate}
+.aurora-stage .a2{bottom:-200px;right:-140px;width:580px;height:580px;background:radial-gradient(circle,#D9EDB6 0%,rgba(217,237,182,0) 72%);animation:au2 21s ease-in-out infinite alternate}
+@keyframes au1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(56px,40px,0) scale(1.12)}}
+@keyframes au2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-50px,-44px,0) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.aurora-stage i{animation:none}}
+.shell{position:relative;z-index:1}
+.frost-gnb{position:sticky;top:0;z-index:40;height:56px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.frost-gnb{background:rgba(255,255,255,.97)}}
+.frost-gnb .wrap{max-width:1080px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.gnb-safe{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--sub)}
+.gnb-safe svg{width:15px;height:15px;color:var(--olivetext)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:0;font-weight:600;white-space:nowrap;text-decoration:none;transition:background-color .15s,border-color .15s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#303254}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-line:hover{border-color:#C9C6DE}
+.gnb-cta{height:34px;padding:0 15px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:44px 20px 88px}
+footer{border-top:1px solid var(--line);padding:32px 0 72px;font-size:12.5px;color:var(--muted);line-height:1.8}
+footer .fin{max-width:720px;margin:0 auto;padding:0 20px}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+footer .fl a{color:var(--sub);font-weight:600;text-decoration:none}
+footer .fl a:hover{color:var(--ink)}
+footer p+p{margin-top:6px}
+footer p a{color:inherit}
+@media (max-width:560px){main{padding:30px 16px 72px}footer .fin{padding:0 16px}.frost-gnb .wrap{padding:0 16px}}
+
+.doc h1{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:0 0 8px}
+.doc .meta{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:28px}
+.doc h2{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:34px 0 10px;padding-top:22px;border-top:1px solid var(--softline)}
+.doc h3{font-size:15px;font-weight:700;margin:18px 0 6px}
+.doc p,.doc li{color:var(--sub);font-size:14.5px;line-height:1.78}
+.doc p+p{margin-top:8px}
+.doc b{color:var(--ink);font-weight:700}
+.doc ul,.doc ol{padding-left:20px;margin:8px 0}
+.doc li+li{margin-top:6px}
+.doc a{color:var(--accent)}
+.doc table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--sub)}
+.doc th{background:var(--chip);color:var(--ink);font-weight:700}
+.doc .box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:12px 0;color:var(--sub);font-size:14px;line-height:1.75}
+.doc .todo{border:1px dashed var(--line);border-radius:4px;padding:8px 12px;font-size:13px;color:var(--sub)}
+@media (max-width:560px){.doc h1{font-size:24px}.doc table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="aurora-stage" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+<div class="shell">
+<header class="frost-gnb">
+  <div class="wrap">
+    <a class="wordmark" href="./" aria-label="오캔스픽 처음으로">오캔스픽</a>
+    <a class="btn btn-line gnb-cta" href="./">홈으로</a>
+  </div>
+</header>
+<main class="doc">
 <h1>오캔스픽 개인정보처리방침</h1>
-<div class="meta">시행일 2026년 11월 9일 (개정: 결제대행사 토스페이먼츠 · 카카오 로그인 · 연락처 추가)</div>
+<div class="meta">시행일 2026년 12월 8일 (개정: 카카오 로그인 선택 항목 · 카카오톡 채널 · 톡캘린더 추가)</div>
 <p>바이비바이 사이언스랩(이하 "회사")은 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속히 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
 
 <h2>1. 수집하는 개인정보의 항목과 방법</h2>
 <table><tr><th>구분</th><th>항목</th><th>수집 방법</th></tr>
 <tr><td>회원가입 (필수)</td><td>이메일 주소, 로그인 제공자(카카오·Google·Apple 등) 식별자, 닉네임</td><td>이용자 입력, 소셜 로그인</td></tr>
+<tr><td>카카오 로그인 시 (선택)</td><td>이름, 카카오계정 전화번호, 오캔스픽 카카오톡 채널 추가 여부. 이용자가 카카오 로그인 동의 화면에서 동의한 항목만 받으며, 동의하지 않아도 가입과 이용이 가능함</td><td>카카오 로그인 동의 화면</td></tr>
+<tr><td>톡캘린더 연동 (선택)</td><td>이용자가 정한 시험일·학습 일정(카카오 톡캘린더에 일정을 등록하는 용도). 회사는 이용자의 다른 캘린더 일정을 수집하지 않음</td><td>이용자가 앱에서 톡캘린더 등록을 선택한 경우</td></tr>
 <tr><td>서비스 이용 시 생성</td><td>학습 데이터(시험 기록·점수, 표현 진도, 오답 노트, 자율학습 스크립트, 배경 설문 선택값, 학습 시간), 기기·앱 버전, 오류 로그</td><td>서비스 이용 과정에서 자동 생성</td></tr>
 <tr><td>유료 결제 시</td><td>결제 승인 정보(거래번호·결제수단 종류·금액·결제일시), 휴대폰 번호(결제대행사 전달용). 카드번호 등 결제 정보 자체는 회사가 저장하지 않음</td><td>구매 페이지 입력, 결제대행사(토스페이먼츠) 결제창</td></tr>
 <tr><td>문의 시</td><td>이메일 주소, 문의 내용, 이용자가 첨부한 진단 로그</td><td>이메일</td></tr>
@@ -37,7 +110,9 @@ footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <ul>
 <li>회원 식별, 로그인 유지, 여러 기기 간 학습 데이터 동기화</li>
 <li>학습 진단·계획(오늘의 퀘스트) 제공 등 서비스의 핵심 기능 제공</li>
-<li>유료 서비스 결제, 라이선스 확인, 환불 처리</li>
+<li>유료 서비스 결제, 라이선스 확인, 환불 처리 (카카오 로그인으로 받은 이름·전화번호는 결제 화면의 구매자 정보 자동 입력에 사용)</li>
+<li>카카오 로그인 회원 할인 쿠폰 적용과 카카오톡 채널을 통한 혜택·공지 안내 (채널을 추가한 이용자에 한함)</li>
+<li>이용자가 원하는 경우 시험일·학습 일정을 카카오 톡캘린더에 등록</li>
 <li>오류 분석과 서비스 개선, 부정 이용(계정 공유·복제) 방지</li>
 <li>공지사항 전달과 문의 응대</li>
 </ul>
@@ -68,7 +143,7 @@ footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 <p>이용자는 국외 이전을 거부할 수 있으나, 이 경우 홈페이지 접속과 프로그램 다운로드가 제한됩니다. AI 채점을 위한 이전은 앱에서 동의하지 않으면 이루어지지 않으며, 거부해도 AI 채점 외의 기능은 제한되지 않습니다. 거부는 wichonl@vibivi.co.kr 로 요청할 수 있습니다.</p>
 
 <h2>6. 이용자의 권리와 행사 방법</h2>
-<p>이용자는 언제든지 자신의 개인정보를 열람·정정·삭제하거나 처리 정지를 요구할 수 있습니다. 서비스 내 설정 → 계정에서 닉네임 변경·로그아웃·계정 삭제를 직접 할 수 있으며, 그 밖의 요청은 wichonl@vibivi.co.kr 로 보내 주시면 10일 이내에 처리합니다. 학습 데이터는 설정 → 내보내기로 파일로 받아 갈 수 있습니다.</p>
+<p>이용자는 언제든지 자신의 개인정보를 열람·정정·삭제하거나 처리 정지를 요구할 수 있습니다. 서비스 내 설정의 계정 메뉴에서 닉네임 변경·로그아웃·계정 삭제를 직접 할 수 있으며, 그 밖의 요청은 wichonl@vibivi.co.kr 로 보내 주시면 10일 이내에 처리합니다. 학습 데이터는 설정의 내보내기 메뉴로 파일로 받아 갈 수 있습니다.</p>
 
 <h2>7. 개인정보의 파기</h2>
 <p>보유 기간이 끝나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄 또는 소각합니다.</p>
@@ -91,9 +166,18 @@ footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-
 
 <h2>12. 방침의 변경</h2>
 <p>이 방침의 내용이 추가·삭제·수정되는 경우 시행 7일 전부터 홈페이지와 서비스 내에 공지합니다.</p>
-<p>최초 시행 2026년 9월 11일 · 개정 시행 2026년 9월 28일 · 개정 공고 2026년 11월 2일, 시행 2026년 11월 9일</p>
+<p>최초 시행 2026년 9월 11일 · 개정 시행 2026년 9월 28일 · 개정 공고 2026년 11월 2일, 시행 2026년 11월 9일 · 개정 공고 2026년 12월 1일, 시행 2026년 12월 8일</p>
 </main>
-<footer>바이비바이 사이언스랩 (ViBiVi Science Lab) · 대표 전유진 · 사업자등록번호 321-47-00921 · 통신판매업신고 2023-서울강남-03393<br>
-서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩) · 전화 010-7107-0246 · <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a><br>
-<a href="terms">이용약관</a> · <a href="privacy">개인정보처리방침</a> · © 2026 ViBiVi Science Lab</footer>
-</body></html>
+<footer>
+  <div class="fin">
+    <nav class="fl" aria-label="사이트 링크">
+      <a href="./textbook">교재구성</a><a href="./audience">수강 대상</a><a href="./start">이용권 구매</a><a href="./terms">이용약관</a><a href="./privacy">개인정보처리방침</a><a href="./delete-account">계정 삭제 안내</a>
+    </nav>
+    <p>바이비바이 사이언스랩 (ViBiVi Science Lab) · 대표 전유진 · 사업자등록번호 321-47-00921 · 통신판매업신고 2023-서울강남-03393</p>
+    <p>서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩) · 전화 010-7107-0246 · <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a></p>
+    <p>OPIc은 ACTFL의 등록상표이며 본 서비스는 ACTFL 및 시험 주관사와 제휴 관계가 없습니다.</p>
+  </div>
+</footer>
+</div>
+</body>
+</html>

@@ -477,6 +477,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         <div class="rf-b" id="rfB" inert><div class="rf-in"><div class="rf-row"><input class="box" id="refIn" type="text" placeholder="추천코드 입력" autocomplete="off" aria-label="추천코드"><button type="button" id="refGo">적용</button></div><p class="rfm" id="refMsg" role="status" hidden></p></div></div>
       </div>
       <div class="disc" id="disc" hidden><span>추천코드 할인</span><span id="discAmt"></span></div>
+      <div class="disc" id="kdisc" hidden><span>카카오 로그인 할인</span><span id="kdiscAmt"></span></div>
       <hr>
       <div class="tot"><span>총 결제 금액</span><b id="coTot"></b></div>
       <div class="trust">
@@ -545,9 +546,9 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
              plus:{id:'plus',name:'오캔플러스 3개월 이용권',tab:'오캔플러스',amount:111600,monthly:37200,days:90,desc:'첫날부터 바로 스피킹을 시작하는 핵심 커리큘럼'}};
   var FROM_APP=q.get('from')==='app';   /* 2026-11-27 앱(76_cloud.js goBuy)에서 넘어온 결제: 로그인이 확인되면 Step 3 로 바로 */
   var pid=q.get('plan'); if(!PLANS[pid]) pid=FROM_APP?'dyn':ssPlan(); if(!PLANS[pid]) pid='dyn';
-  var ME=null, REF=null, SEL='card';
+  var ME=null, REF=null, SEL='card', KAKAO=0;   /* KAKAO: 카카오 로그인 쿠폰 금액 (partner-api kakao_coupon 이 확인한 값만 · 실제 금액은 create_order 가 다시 계산) */
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
-  function fin(p){ return PLANS[p].amount-(REF?REF.discount:0); }
+  function fin(p){ return PLANS[p].amount-(REF?REF.discount:0)-KAKAO; }
   function dispName(u){ var m=(u&&u.user_metadata)||{}; return String(m.full_name||m.name||((u&&u.email)||'').split('@')[0]||'회원').trim(); }
   function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):(location.hostname==='www.ocanspic.com'?'https://ocanspic-app.vercel.app/':'/app/'); }
 
@@ -645,6 +646,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       if(!quiet) refMsg((d&&d.message)||'유효하지 않은 추천코드입니다.','bad'); return false; })
       .catch(function(){ if(!quiet) refMsg('추천코드를 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.','bad'); return false; }); }
   function clearRef(msg){ REF=null; paintPlans(); paintCheckout(); refMsg(msg||'',msg?'bad':''); }
+  /* 카카오 로그인 쿠폰 (2026-12-01): 카카오로 로그인한 계정이면 서버가 5,000원(계정당 1회)을 알려 줌 */
+  function kakaoCoupon(){ if(PREVIEW||!C.SUPABASE_URL) return; OC.token().then(function(tk){ return tk?papi({action:'kakao_coupon'},tk):null; }).then(function(d){ var a=(d&&d.eligible)?(Number(d.amount)||0):0; if(a!==KAKAO){ KAKAO=a; paintPlans(); paintCheckout(); } }).catch(function(){}); }
   function autoRef(){ var code=normRef(q.get('ref'))||(TR&&normRef(TR.getValidAttr().ref)); return code&&!REF?applyRef(code,'ref_link',true):Promise.resolve(false); }
   $('rfTg').onclick=function(){ var on=this.getAttribute('aria-expanded')!=='true'; this.setAttribute('aria-expanded',on?'true':'false'); $('rfB').classList.toggle('open',on); $('rfB').inert=!on; if(on) setTimeout(function(){ if(!$('refIn').readOnly) $('refIn').focus(); },360); };
   $('refGo').onclick=function(){ if(REF){ clearRef(); $('refIn').value=''; $('refIn').focus(); return; } var v=$('refIn').value; if(!normRef(v)){ refMsg('추천코드를 입력해 주세요.','bad'); return; } applyRef(v,'manual_code',false); };
@@ -665,7 +668,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       h+='<div class="f'+last+'"><span class="fi" style="background:'+f[2]+'1A"><svg viewBox="0 0 16 16" fill="none" stroke="'+f[2]+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+f[3]+'</svg></span><span>'+f[0]+'</span></div>'
         +'<div class="c'+last+'">'+(f[1]?CK:'<span class="no" aria-label="미포함">—</span>')+'</div><div class="c d'+last+'">'+CKB+'</div>'; });
     $('tbl').innerHTML=h; })();
-  function priceHTML(p){ var P=PLANS[p]; return REF?'<s>'+won(P.amount)+'</s>'+won(fin(p))+'<small>/90일</small>':won(P.amount)+'<small>/90일</small>'; }
+  function priceHTML(p){ var P=PLANS[p]; return (REF||KAKAO)?'<s>'+won(P.amount)+'</s>'+won(fin(p))+'<small>/90일</small>':won(P.amount)+'<small>/90일</small>'; }
   var PICK=PLANS[q.get('plan')]?q.get('plan'):null;
   function paintPlans(){ if(PICK){ [].forEach.call(document.querySelectorAll('.pc'),function(c){ c.classList.toggle('sel',c.classList.contains(PICK)); }); }
     $('prDyn').innerHTML=priceHTML('dyn'); $('prPlus').innerHTML=priceHTML('plus');
@@ -679,7 +682,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function paintCheckout(){ var P=PLANS[pid], f=fin(pid);
     $('coTitle').innerHTML='90일 '+P.tab+'<br class="m"> 멤버십 시작하기'; $('coAmt').textContent=won(f);
     $('itName').textContent=P.tab; $('itDesc').innerHTML='90일 이용권 · 일시불<br>'+P.desc; $('itPrice').textContent=won(P.amount);
-    $('disc').hidden=!REF; $('discAmt').textContent=REF?'-'+won(REF.discount):''; $('coTot').textContent=won(f);
+    $('disc').hidden=!REF; $('discAmt').textContent=REF?'-'+won(REF.discount):''; $('kdisc').hidden=!KAKAO; $('kdiscAmt').textContent=KAKAO?'-'+won(KAKAO):''; $('coTot').textContent=won(f);
     $('bumpRow').hidden=pid!=='dyn';
     var inp=$('refIn'), b=$('refGo'); if(REF){ inp.value=REF.code; inp.readOnly=true; b.textContent='적용 취소'; b.className='ghost'; } else { inp.readOnly=false; b.textContent='적용'; b.className=''; }
     payState(); }
@@ -702,6 +705,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         if(d&&(d.reason==='invalid'||d.reason==='self')){ clearRef(er); pMsg(er,true); payState(); return; }
         if(d&&d.reason==='duplicate'){ pMsg(er,true); setTimeout(function(){ location.reload(); },1800); return; }
         pMsg(er,true); payState(); return; }
+      if(d.kakaoDiscount!==undefined&&Number(d.kakaoDiscount)!==KAKAO){ KAKAO=Number(d.kakaoDiscount)||0; paintPlans(); paintCheckout(); }
       var amt=Number(d.amount), oname=d.orderName||P.name, base=(C.BASE||location.origin), hq=OC.HO?'?'+OC.hoQuery():'';
       if(TR){ TR.tag('order_id',d.orderId); TR.tag('plan',P.id); TR.tag('checkout','start'); }
       pMsg('');
@@ -765,14 +769,14 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 
   /* ---------- 시작 ---------- */
   paintPlans(); paintCheckout();
-  if(PREVIEW){ ME={id:'preview',email:'preview@ocanspic.com',user_metadata:{name:'오캔'}}; paintMe(); autoRef();
+  if(PREVIEW){ ME={id:'preview',email:'preview@ocanspic.com',user_metadata:{name:'오캔'}}; paintMe(); autoRef(); if(q.get('kakao')==='1'){ KAKAO=5000; paintPlans(); paintCheckout(); }
     if(PREVIEW==='checkout'){ ssPlan(pid); history.replaceState({step:'checkout',plan:pid},'',location.href); }
     else history.replaceState({step:PREVIEW,plan:pid},'',location.href);
     go(PREVIEW,false); return; }
   if(!window.OC||!OC.sb){ show('auth'); aMsg('로그인 설정을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.',true); return; }
   OC.user().then(function(u){
     if(!u){ show('auth'); return; }
-    ME=u; paintMe(); autoRef(); ls('ocan_force_login',null);
+    ME=u; paintMe(); autoRef(); kakaoCoupon(); ls('ocan_force_login',null);
     return OC.rpc('my_license').then(function(r){ return r; },function(){ return {data:null}; }).then(function(r){
       var lic=r.data||{}, endMs=lic.ends_at?new Date(lic.ends_at).getTime():0;
       /* B-2: 유효 이용권이 7일 넘게 남은 계정은 결제 화면을 열지 않는다 (서버도 같은 기준으로 막음) */
