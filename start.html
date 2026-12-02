@@ -374,6 +374,9 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 .ow2-msg{position:relative;z-index:1;margin:12px 0 0;min-height:1em;font-size:13px;line-height:1.5;color:rgba(255,255,255,.8);letter-spacing:-.03em}
 .ow2-msg:empty{display:none}
 .ow2-go{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:54px;margin-top:44px;border-radius:999px;background:#fff;color:#20213B;font-size:16.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.ow2-up{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-top:14px;padding:14px 16px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;font:inherit;cursor:pointer;word-break:keep-all}
+.ow2-up b{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.ow2-up span{font-size:12.5px;color:rgba(255,255,255,.78);letter-spacing:-.02em}
 .ow2-wm{position:absolute;left:20px;bottom:-18px;font-size:80px;font-weight:900;line-height:1;letter-spacing:-.05em;color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
 @media (min-width:768px){.ow2{max-width:560px;margin:0 auto;border-radius:24px;padding:84px 44px 150px}.ow2-t{font-size:27px}.ow2-p{font-size:17px;margin-top:30px}.ow2-s{font-size:17px;margin-top:40px}.ow2-g{gap:14px;margin-top:48px}.ow2-c{min-height:86px;padding:14px 18px 14px 22px;border-radius:14px}.ow2-c svg{width:24px;height:24px}.ow2-c small{font-size:13.5px}.ow2-c b{font-size:21px}.ow2-go{height:58px;font-size:18px;margin-top:48px;max-width:360px;margin-left:auto;margin-right:auto}.ow2-wm{font-size:108px;left:30px;bottom:-24px}}
 #vOwn .own2{max-width:600px;margin:8px auto 100px;padding:0 16px}
@@ -543,12 +546,14 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var PREVIEW=['auth','plans','checkout'].indexOf(q.get('preview_step'))>=0?q.get('preview_step'):'';
   /* 서버 금액과 같아야 함 (buy.html PLANS · _shared.ts · toss-confirm) */
   var PLANS={dyn:{id:'dyn',name:'오캔 다이나믹 플러스 3개월 이용권',tab:'오캔 다이나믹 플러스',amount:146700,monthly:48900,days:90,desc:'단기 IH·AL 졸업과 실전 모의고사까지 끝내는 올인원 튜터'},
-             plus:{id:'plus',name:'오캔플러스 3개월 이용권',tab:'오캔플러스',amount:111600,monthly:37200,days:90,desc:'첫날부터 바로 스피킹을 시작하는 핵심 커리큘럼'}};
+             plus:{id:'plus',name:'오캔플러스 3개월 이용권',tab:'오캔플러스',amount:111600,monthly:37200,days:90,desc:'첫날부터 바로 스피킹을 시작하는 핵심 커리큘럼'},
+             /* 2026-12-02 업그레이드: 오캔플러스 이용 중인 계정이 차액만 내고 다이나믹으로 전환 (146,700 - 111,600). 서버 partner-api create_order 'up' 과 같은 금액. 추천코드 · 카카오 쿠폰 할인 없음 */
+             up:{id:'up',name:'오캔 다이나믹 플러스 업그레이드',tab:'오캔 다이나믹 플러스 업그레이드',amount:35100,monthly:0,days:0,desc:'오캔플러스에서 다이나믹 플러스로 전환'}};
   var FROM_APP=q.get('from')==='app';   /* 2026-11-27 앱(76_cloud.js goBuy)에서 넘어온 결제: 로그인이 확인되면 Step 3 로 바로 */
-  var pid=q.get('plan'); if(!PLANS[pid]) pid=FROM_APP?'dyn':ssPlan(); if(!PLANS[pid]) pid='dyn';
+  var pid=q.get('plan'); if(!PLANS[pid]||pid==='up') pid=FROM_APP?'dyn':ssPlan(); if(!PLANS[pid]||pid==='up') pid='dyn';
   var ME=null, REF=null, SEL='card', KAKAO=0;   /* KAKAO: 카카오 로그인 쿠폰 금액 (partner-api kakao_coupon 이 확인한 값만 · 실제 금액은 create_order 가 다시 계산) */
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
-  function fin(p){ return PLANS[p].amount-(REF?REF.discount:0)-KAKAO; }
+  function fin(p){ return p==='up'?PLANS.up.amount:PLANS[p].amount-(REF?REF.discount:0)-KAKAO; }
   function dispName(u){ var m=(u&&u.user_metadata)||{}; return String(m.full_name||m.name||((u&&u.email)||'').split('@')[0]||'회원').trim(); }
   function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):(location.hostname==='www.ocanspic.com'?'https://ocanspic-app.vercel.app/':'/app/'); }
 
@@ -560,7 +565,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function show(step){ document.body.setAttribute('data-step',step); window.scrollTo(0,0); closeProf();
     if(step==='plans'&&PICK&&matchMedia('(max-width:900px)').matches){ var c=document.querySelector('.pc.'+PICK); if(c) setTimeout(function(){ c.scrollIntoView({block:'center'}); },60); } }
   function go(step,push){ if(step==='checkout') paintCheckout(); if(step==='plans') paintPlans(); show(step); if(push) history.pushState({step:step,plan:pid},'',urlFor(step)); }
-  window.addEventListener('popstate',function(e){ var st=(e.state&&e.state.step)||(new URLSearchParams(location.search).get(PREVIEW?'preview_step':'step')==='checkout'?'checkout':'plans');
+  window.addEventListener('popstate',function(e){ if(e.state&&e.state.step==='own'){ show('own'); return; } var st=(e.state&&e.state.step)||(new URLSearchParams(location.search).get(PREVIEW?'preview_step':'step')==='checkout'?'checkout':'plans');
     if(e.state&&e.state.plan&&PLANS[e.state.plan]) pid=e.state.plan;
     if(document.body.getAttribute('data-step')==='auth'||document.body.getAttribute('data-step')==='own') return;
     go(st==='checkout'?'checkout':'plans',false); });
@@ -669,7 +674,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         +'<div class="c'+last+'">'+(f[1]?CK:'<span class="no" aria-label="미포함">—</span>')+'</div><div class="c d'+last+'">'+CKB+'</div>'; });
     $('tbl').innerHTML=h; })();
   function priceHTML(p){ var P=PLANS[p]; return (REF||KAKAO)?'<s>'+won(P.amount)+'</s>'+won(fin(p))+'<small>/90일</small>':won(P.amount)+'<small>/90일</small>'; }
-  var PICK=PLANS[q.get('plan')]?q.get('plan'):null;
+  var PICK=(PLANS[q.get('plan')]&&q.get('plan')!=='up')?q.get('plan'):null;
   function paintPlans(){ if(PICK){ [].forEach.call(document.querySelectorAll('.pc'),function(c){ c.classList.toggle('sel',c.classList.contains(PICK)); }); }
     $('prDyn').innerHTML=priceHTML('dyn'); $('prPlus').innerHTML=priceHTML('plus');
     $('moDyn').textContent=won(PLANS.dyn.monthly)+'/월'; $('moPlus').textContent=won(PLANS.plus.monthly)+'/월'; }
@@ -679,10 +684,13 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('backBtn').onclick=function(){ if(history.state&&history.state.step==='checkout') history.back(); else { go('plans',false); history.replaceState({step:'plans',plan:pid},'',urlFor('plans')); } };
 
   /* ---------- Step 3: 결제 ---------- */
-  function paintCheckout(){ var P=PLANS[pid], f=fin(pid);
-    $('coTitle').innerHTML='90일 '+P.tab+'<br class="m"> 멤버십 시작하기'; $('coAmt').textContent=won(f);
-    $('itName').textContent=P.tab; $('itDesc').innerHTML='90일 이용권 · 일시불<br>'+P.desc; $('itPrice').textContent=won(P.amount);
-    $('disc').hidden=!REF; $('discAmt').textContent=REF?'-'+won(REF.discount):''; $('kdisc').hidden=!KAKAO; $('kdiscAmt').textContent=KAKAO?'-'+won(KAKAO):''; $('coTot').textContent=won(f);
+  function paintCheckout(){ var P=PLANS[pid], f=fin(pid), up=pid==='up';
+    $('coTitle').innerHTML=up?'오캔 다이나믹 플러스로<br class="m"> 업그레이드하기':'90일 '+P.tab+'<br class="m"> 멤버십 시작하기'; $('coAmt').textContent=won(f);
+    $('itName').textContent=P.tab; $('itDesc').innerHTML=up?'남은 이용 기간은 그대로 · 차액만 결제<br>'+won(PLANS.dyn.amount)+' - '+won(PLANS.plus.amount)+' = '+won(P.amount):'90일 이용권 · 일시불<br>'+P.desc; $('itPrice').textContent=won(P.amount);
+    var a1=document.querySelector('.asub .a1'), a2=document.querySelector('.asub .a2'); if(a1&&a2){ if(!a1.dataset.d){ a1.dataset.d=a1.innerHTML; a2.dataset.d=a2.innerHTML; }
+      a1.innerHTML=up?'으로 바로 업그레이드':a1.dataset.d; a2.innerHTML=up?'남은 이용 기간은 그대로 · <b>자동결제 없음</b>':a2.dataset.d; }
+    document.querySelector('.rf').style.display=up?'none':''; $('backBtn').textContent=up?'이용 현황으로':'요금제 다시 선택';
+    $('disc').hidden=up||!REF; $('discAmt').textContent=(!up&&REF)?'-'+won(REF.discount):''; $('kdisc').hidden=up||!KAKAO; $('kdiscAmt').textContent=(!up&&KAKAO)?'-'+won(KAKAO):''; $('coTot').textContent=won(f);
     $('bumpRow').hidden=pid!=='dyn';
     var inp=$('refIn'), b=$('refGo'); if(REF){ inp.value=REF.code; inp.readOnly=true; b.textContent='적용 취소'; b.className='ghost'; } else { inp.readOnly=false; b.textContent='적용'; b.className=''; }
     payState(); }
@@ -743,7 +751,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('ckSave').onclick=function(){ saveConsent('custom',$('ckA').getAttribute('aria-checked')==='true',$('ckM').getAttribute('aria-checked')==='true'); };
 
   /* ---------- 이미 이용권이 있는 계정 (buy.html 과 같은 코드) ---------- */
-  function ow2HTML(nm,d,appUrl){
+  function ow2HTML(nm,d,appUrl,canUp){
     var I={and:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 6.3L5.6 3.6a.5.5 0 0 1 .9-.5l1.6 2.8A9.6 9.6 0 0 1 12 5c1.4 0 2.7.3 3.9.9l1.6-2.8a.5.5 0 0 1 .9.5l-1.6 2.7c2.3 1.4 3.9 3.7 4.2 6.5H3c.3-2.8 1.9-5.1 4.2-6.5zM8 10.2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>',
       win:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.2l7.4-1v7.2H3zM11.4 4.1L21 2.8v8.6h-9.6zM3 12.6h7.4v7.2L3 18.8zM11.4 12.6H21v8.6l-9.6-1.3z"/></svg>',
       apl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>'};
@@ -755,7 +763,9 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         +card('ios',I.apl,'App Store ·<br>오픈 준비 중','iPhone','#')+'</div><p class="ow2-msg" id="ow2Msg" role="status"></p>';
     return '<div class="ow2"><p class="ow2-t">이미 이용권이 활성화된 계정입니다.</p>'
       +'<p class="ow2-p">'+nm+'<br>'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일까지</p>'
-      +'<p class="ow2-s">바로 로그인 하고 이용해주세요!</p>'+acts+'<span class="ow2-wm" aria-hidden="true">오캔스픽</span></div>';
+      +'<p class="ow2-s">바로 로그인 하고 이용해주세요!</p>'+acts
+      +(canUp?'<button type="button" class="ow2-up" id="ow2Up"><b>다이나믹 플러스로 업그레이드</b><span>차액 '+won(PLANS.up.amount)+'만 결제 · 남은 기간 그대로</span></button>':'')
+      +'<span class="ow2-wm" aria-hidden="true">오캔스픽</span></div>';
   }
   function ow2Wire(root){
     var ua=navigator.userAgent, os=/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':null, msg=root.querySelector('#ow2Msg');
@@ -765,6 +775,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       if(t==='android'&&os==='android'){ e.preventDefault(); location.href='intent://ocanspic-app.vercel.app/?src=twa#Intent;scheme=https;package=kr.co.vibivi.ocanspic;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'; return; }
       if(t==='windows'&&(os==='android'||os==='ios'||os==='mac')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(msg) msg.textContent=''; }; });
+    var up=root.querySelector('#ow2Up'); if(up) up.onclick=function(){ pid='up'; if(TR) TR.tag('plan','up'); go('checkout',true); };
   }
 
   /* ---------- 시작 ---------- */
@@ -780,8 +791,10 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     return OC.rpc('my_license').then(function(r){ return r; },function(){ return {data:null}; }).then(function(r){
       var lic=r.data||{}, endMs=lic.ends_at?new Date(lic.ends_at).getTime():0;
       /* B-2: 유효 이용권이 7일 넘게 남은 계정은 결제 화면을 열지 않는다 (서버도 같은 기준으로 막음) */
+      var isPlus=lic.active&&(lic.tier||lic.plan)==='plus';   /* 2026-12-02 오캔플러스 이용자는 차액 업그레이드 가능 (남은 기간 길어도) */
+      if(isPlus&&q.get('plan')==='up'){ pid='dyn'; history.replaceState({step:'own',plan:'dyn'},'',location.href); pid='up'; go('checkout',true); return; }
       if(lic.active&&endMs-Date.now()>7*86400000){ var d=new Date(endMs), nm=(lic.tier||lic.plan)==='plus'?'오캔플러스':'오캔 다이나믹 플러스';
-        var ob=$('ownBox'); ob.innerHTML=ow2HTML(nm,d,OC.HO?OC.appBack(false):null); ow2Wire(ob); show('own'); return; }
+        var ob=$('ownBox'); ob.innerHTML=ow2HTML(nm,d,OC.HO?OC.appBack(false):null,isPlus); ow2Wire(ob); history.replaceState({step:'own',plan:'dyn'},'',location.href); show('own'); return; }
       var st=(FROM_APP||(q.get('step')==='checkout'&&PLANS[q.get('plan')]))?'checkout':'plans';
       if(st==='checkout'){ history.replaceState({step:'plans',plan:pid},'',urlFor('plans')); go('checkout',true); }   /* 아래에 Step 2 를 깔아 두어 「요금제 다시 선택」 · 뒤로가기가 Step 2 로 */
       else { history.replaceState({step:st,plan:pid},'',location.href); go(st,false); } });
