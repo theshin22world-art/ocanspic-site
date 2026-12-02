@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="config.js"></script>
+<script src="tracker.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 /* 공용: Supabase 로그인 */
@@ -319,6 +320,8 @@ body.own #stage{display:none}body.own main{padding-top:15px}
         var lic=d.license||{}, end=lic.ends_at?new Date(lic.ends_at):null;
         var endTxt=end?end.getFullYear()+'년 '+(end.getMonth()+1)+'월 '+end.getDate()+'일':'';
         head('ok','결제가 완료되었습니다','이용권이 계정에 발급되었습니다.'+(endTxt?'<br><b>'+endTxt+'</b>까지 이용할 수 있습니다.':''));
+        /* 2026-12-02 광고 전환: 승인 성공 직후 주문당 1회 (금액은 서버 응답 → 토스가 돌려준 amount 순서, 숫자가 아니면 보내지 않는다. 중복 방지는 tracker.js 의 ocan_conv_fired_{orderId}) */
+        try{ if(window.OCAN_TRACKER&&OCAN_TRACKER.fireConversion){ var cvAmt=[d.amount,d.paidAmount,d.payment&&d.payment.amount,lic.amount,q.get('amount')].map(Number).filter(function(n){ return isFinite(n)&&n>0; })[0]; OCAN_TRACKER.fireConversion(oid,cvAmt); } }catch(e){}
         var tier=lic.tier||lic.plan;
         var dynP=(tier==='dyn'||tier==='3m')?Promise.resolve(true):(tier==='plus')?Promise.resolve(false):(Number(q.get('amount'))===146700)?Promise.resolve(true)
           :OC.rpc('my_license').then(function(r){ var l=r.data||{}; return l.tier==='dyn'||l.plan==='dyn'||l.plan==='3m'; }).catch(function(){ return false; });

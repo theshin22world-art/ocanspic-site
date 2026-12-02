@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>오캔파트너스 실적 및 정산 조회 · 오캔스픽</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="config.js"></script>
+<style>
+:root{--bg:#FFFFFF;--paper:#F7F7FD;--ink:#20213B;--sub:#5B5E80;--muted:#8B8EAD;--line:#E4E3F0;--accent:#6E62B4;--lime:#D9EDB6;--olive:#688B3E;--red:#B4463C;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+.num,.tnum,td,th,input{font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:10;height:60px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .in{max-width:1040px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wm{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.wm span{color:var(--muted);font-weight:600;font-size:14px;margin-left:8px;letter-spacing:-.01em}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#303254}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:#C9C6DE;background:#fff}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+input{height:44px;width:100%;border:1px solid var(--line);border-radius:6px;padding:0 14px;font-size:15px;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:#B9B4DA}
+label.l{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:0 0 6px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:0}
+h2{font-size:18px;font-weight:750;letter-spacing:-.025em;margin:0}
+p{margin:0}
+.sub{color:var(--sub)}
+.muted{color:var(--muted);font-size:13px}
+/* 로그인 */
+#login{max-width:420px;margin:48px auto 0}
+#login h1{font-size:26px}
+#login .sub{margin-top:8px}
+#login form{margin-top:28px;display:grid;gap:16px}
+#login .btn{height:44px;width:100%;font-size:15px}
+#loginErr{color:var(--red);font-size:13px;min-height:20px}
+/* 대시보드 */
+.sec{padding:28px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:24px}
+.hello .sub{margin-top:6px}
+.banner{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--lime);color:#3F5A1E;border-radius:6px;font-weight:650;font-size:14.5px;margin-bottom:8px}
+.banner svg{width:20px;height:20px;flex:none}
+.code-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.code{font-size:34px;font-weight:800;letter-spacing:.04em;line-height:1.2}
+.links{margin-top:20px;border-top:1px solid var(--line)}
+.lk{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lk b{font-size:13.5px;font-weight:650;color:var(--sub)}
+.lk code{font-family:var(--font);font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:20px 18px}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi small{display:block;font-size:13px;color:var(--sub);font-weight:600}
+.kpi strong{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.kpi strong i{font-style:normal;font-size:15px;font-weight:650;margin-left:2px}
+.kpi p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{text-align:left;font-size:12.5px;font-weight:650;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r,th.r{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.st.pending i{background:#C9A227}.st.confirmed i{background:var(--accent)}.st.paid_out i{background:var(--olive)}.st.canceled{color:var(--muted)}.st.canceled i{background:var(--red)}
+.empty{padding:36px 0;text-align:center;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.bank{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px}
+.bank .full{grid-column:1/-1}
+.bank-act{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+#bankMsg{font-size:13px}
+#bankMsg.ok{color:var(--olive)}#bankMsg.bad{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(32,33,59,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:720px){
+  main{padding:28px 16px 64px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .kpi strong{font-size:22px}
+  .lk{grid-template-columns:1fr auto}
+  .lk b{grid-column:1/-1}
+  .code{font-size:28px}
+  .bank{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="wm" href="./partner">오캔스픽<span>오캔파트너스</span></a><button class="btn line sm" id="logout" hidden>로그아웃</button></div></header>
+<main>
+  <section id="login">
+    <h1>오캔파트너스 실적 및 정산 조회</h1>
+    <p class="sub">발급받으신 추천코드와 전용 PIN 번호를 입력해 주세요</p>
+    <form id="lf" autocomplete="off">
+      <div><label class="l" for="lc">추천코드</label><input id="lc" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="예: MODEL01"></div>
+      <div><label class="l" for="lp">PIN 번호</label><input id="lp" type="password" inputmode="numeric" maxlength="6" placeholder="숫자 4~6자리"></div>
+      <p id="loginErr"></p>
+      <button class="btn" type="submit" id="lb">조회하기</button>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="hello">
+      <div><h1 id="hName"></h1><p class="sub" id="hSub"></p></div>
+      <button class="btn line sm" id="refresh">새로고침</button>
+    </div>
+    <div class="banner" id="bonus" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></svg><span>블로그 추적 파라미터 개통 테스트 통과 · 첫 축하 보너스 15,000원이 적립되었습니다</span></div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>내 추천코드와 홍보 링크</h2></div>
+      <div class="code-row"><span class="code num" id="myCode"></span><button class="btn line sm" data-copy="code">코드 복사</button></div>
+      <p class="note" id="codeNote">결제창 추천코드 입력란에 입력 시 구매자에게 10,000원 즉시 할인이 적용됩니다</p>
+      <div class="links">
+        <div class="lk"><b>홈페이지 이동 링크</b><code id="lHome"></code><button class="btn line sm" data-copy="home">링크 복사</button></div>
+        <div class="lk"><b>결제창 직행 링크</b><code id="lBuy"></code><button class="btn line sm" data-copy="buy">링크 복사</button></div>
+      </div>
+      <p class="note">링크 클릭 후 7일 이내 웹 결제 시 자동으로 파트너님의 실적으로 집계됩니다</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>실시간 성과 요약</h2><span class="muted" id="lastClick"></span></div>
+      <div class="kpis">
+        <div class="kpi"><small>누적 링크 클릭</small><strong class="num" id="kClicks">0<i>회</i></strong></div>
+        <div class="kpi"><small>누적 결제 완료</small><strong class="num" id="kPaid">0<i>건</i></strong></div>
+        <div class="kpi"><small>정산 대기중 (7일 이내)</small><strong class="num" id="kPending">0<i>원</i></strong><p>결제 후 7일 환불 기간이 지나면 정산 확정으로 넘어갑니다</p></div>
+        <div class="kpi"><small>정산 확정 가능액</small><strong class="num" id="kConfirmed">0<i>원</i></strong><p id="kNet">3.3% 원천징수 공제 후 실입금 예정액: 0원</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>실적 상세 내역</h2><span class="muted" id="ordCount"></span></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>일시</th><th>구매 플랜</th><th>구매자</th><th>집계 방식</th><th class="r">실결제액</th><th class="r">내 커미션</th><th>상태</th></tr></thead>
+        <tbody id="ordBody"></tbody>
+      </table></div>
+      <div class="empty" id="ordEmpty" hidden>아직 집계된 결제가 없습니다. 홍보 링크나 추천코드로 결제가 일어나면 여기에 바로 표시됩니다.</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>정산 계좌 정보</h2><span class="muted" id="bankState"></span></div>
+      <form class="bank" id="bf" autocomplete="off">
+        <div><label class="l" for="bName">은행명</label><input id="bName" maxlength="40" placeholder="예: 국민은행"></div>
+        <div><label class="l" for="bHolder">예금주</label><input id="bHolder" maxlength="40"></div>
+        <div class="full"><label class="l" for="bAcc">계좌번호</label><input id="bAcc" inputmode="numeric" maxlength="40" placeholder="숫자와 - 만 입력"></div>
+        <div class="full"><label class="l" for="bPhone">연락처</label><input id="bPhone" type="tel" inputmode="numeric" maxlength="20" placeholder="010-0000-0000"></div>
+      </form>
+      <div class="bank-act"><button class="btn" id="bSave">계좌 정보 저장</button><span id="bankMsg"></span></div>
+      <p class="note">정산금은 사업소득 원천징수세액(3.3%) 공제 후 등록하신 계좌로 지급됩니다.</p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var C=window.OCAN_CONFIG||{}, BASE=C.BASE||'https://www.ocanspic.com', SK='ocan_partner_s1', S=null, D=null;
+  var $=function(id){ return document.getElementById(id); };
+  var PLAN={dyn:'오캔 다이나믹 플러스',plus:'오캔플러스','3m':'3개월 이용권(구)'}, ATT={manual_code:'추천코드 입력',ref_link:'링크 유입'};
+  var ST={pending:'7일 환불대기',confirmed:'정산 확정',paid_out:'지급 완료',canceled:'환불 취소',none:'-'};
+  function won(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function dt(s){ if(!s) return '-'; var d=new Date(s), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function ago(s){ if(!s) return ''; var m=Math.floor((Date.now()-new Date(s).getTime())/60000); if(m<1) return '방금 전'; if(m<60) return m+'분 전'; var h=Math.floor(m/60); if(h<24) return h+'시간 전'; return Math.floor(h/24)+'일 전'; }
+  function toast(t){ var x=$('toast'); x.textContent=t; x.classList.add('on'); clearTimeout(x._t); x._t=setTimeout(function(){ x.classList.remove('on'); },1800); }
+  function ss(v){ try{ if(v===undefined){ var r=sessionStorage.getItem(SK); return r?JSON.parse(r):null; } if(v===null) sessionStorage.removeItem(SK); else sessionStorage.setItem(SK,JSON.stringify(v)); }catch(e){ return null; } }
+  function api(body){
+    return fetch(C.SUPABASE_URL+'/functions/v1/partner-api',{method:'POST',headers:{'content-type':'application/json',apikey:C.SUPABASE_ANON_KEY,authorization:'Bearer '+C.SUPABASE_ANON_KEY},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().catch(function(){ return {error:'서버 응답 오류 ('+r.status+')'}; }); });
+  }
+  function copy(t){ (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); }).then(function(){ toast('복사했습니다'); }); }
+
+  function paint(){
+    var p=D.profile, s=D.stats, m=D.settlement, code=p.code;
+    $('hName').textContent=p.name+' 파트너님';
+    $('hSub').textContent=(p.category==='advisor'?'일반인 자문단':p.category==='house'?'본사 프로모션 코드':'모델 부문')+(p.active?'':' · 현재 일시 중지된 코드입니다');
+    $('bonus').hidden=!p.test_bonus_paid;
+    $('myCode').textContent=code;
+    $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 적용됩니다';
+    $('lHome').textContent=BASE+'/?ref='+code; $('lBuy').textContent=BASE+'/buy?ref='+code;
+    $('kClicks').innerHTML=(s.clicks||0).toLocaleString('ko-KR')+'<i>회</i>';
+    $('kPaid').innerHTML=(s.paid_count||0).toLocaleString('ko-KR')+'<i>건</i>';
+    $('kPending').innerHTML=(m.pending_sum||0).toLocaleString('ko-KR')+'<i>원</i>';
+    $('kConfirmed').innerHTML=(m.payable_sum||0).toLocaleString('ko-KR')+'<i>원</i>';
+    $('kNet').textContent='3.3% 원천징수 공제 후 실입금 예정액: '+won(m.payable_net)+(m.bonus_due?' (개통 보너스 '+won(m.bonus_due)+' 포함)':'');
+    $('lastClick').textContent=s.last_click_at?'최근 클릭 '+ago(s.last_click_at):'';
+    var os=D.orders||[];
+    $('ordCount').textContent=os.length?'총 '+os.length+'건 · 지급 완료 누적 '+won(m.paid_out_sum):'';
+    $('ordEmpty').hidden=!!os.length;
+    $('ordBody').innerHTML=os.map(function(o){ var st=o.status==='paid'?o.settlement_status:'canceled';
+      return '<tr><td>'+dt(o.paid_at||o.created_at)+'</td><td>'+esc(PLAN[o.plan]||o.plan)+'</td><td>'+esc(o.buyer||'-')+'</td><td>'+esc(ATT[o.attribution_type]||'-')+'</td>'
+        +'<td class="r">'+won(o.amount)+'</td><td class="r">'+(o.status==='paid'?won(o.commission_amount):'0원')+'</td><td><span class="st '+st+'"><i></i>'+(ST[st]||st)+'</span></td></tr>'; }).join('');
+    if(!$('bf').dataset.dirty){ $('bName').value=p.bank_name; $('bHolder').value=p.account_holder; $('bAcc').value=p.bank_account; $('bPhone').value=p.phone; }
+    $('bankState').textContent=(p.bank_name&&p.bank_account&&p.account_holder)?'등록됨':'아직 등록되지 않았습니다';
+  }
+  function show(on){ $('login').hidden=on; $('dash').hidden=!on; $('logout').hidden=!on; }
+  function load(cred,fromForm){
+    $('lb').disabled=true; $('loginErr').textContent='';
+    return api({action:fromForm?'partner_login':'partner_dashboard',code:cred.code,pin:cred.pin}).then(function(d){
+      $('lb').disabled=false;
+      if(!d||!d.ok){ ss(null); show(false); $('loginErr').textContent=(d&&d.error)||'조회하지 못했습니다.'; return; }
+      S=cred; ss(cred); D=d; show(true); paint();
+    }).catch(function(){ $('lb').disabled=false; $('loginErr').textContent='서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; });
+  }
+  $('lc').oninput=function(){ var i=this, v=i.value.toUpperCase(); if(v!==i.value) i.value=v; };
+  $('lf').onsubmit=function(e){ e.preventDefault(); var c=$('lc').value.trim().toUpperCase(), p=$('lp').value.trim();
+    if(!c||!/^\d{4,6}$/.test(p)){ $('loginErr').textContent='추천코드와 PIN 번호(숫자 4~6자리)를 입력해 주세요.'; return; } load({code:c,pin:p},true); };
+  $('logout').onclick=function(){ ss(null); S=null; D=null; $('lp').value=''; show(false); };
+  $('refresh').onclick=function(){ if(S) load(S,false).then(function(){ toast('최신 실적으로 갱신했습니다'); }); };
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-copy]'); if(!b||!D) return; var c=D.profile.code, k=b.dataset.copy;
+    copy(k==='code'?c:k==='home'?BASE+'/?ref='+c:BASE+'/buy?ref='+c); });
+  ['bName','bHolder','bAcc','bPhone'].forEach(function(id){ $(id).addEventListener('input',function(){ $('bf').dataset.dirty='1'; }); });
+  $('bSave').onclick=function(){ if(!S) return; var b=this, m=$('bankMsg');
+    var acc=$('bAcc').value.replace(/[^\d-]/g,''); if(!$('bName').value.trim()||!acc||!$('bHolder').value.trim()){ m.className='bad'; m.textContent='은행명 · 계좌번호 · 예금주를 모두 입력해 주세요.'; return; }
+    b.disabled=true; m.className=''; m.textContent='';
+    api({action:'update_bank',code:S.code,pin:S.pin,bank_name:$('bName').value.trim(),bank_account:acc,account_holder:$('bHolder').value.trim(),phone:$('bPhone').value.trim()}).then(function(d){
+      b.disabled=false; if(!d||!d.ok){ m.className='bad'; m.textContent=(d&&d.error)||'저장하지 못했습니다.'; return; }
+      m.className='ok'; m.textContent='저장했습니다.'; delete $('bf').dataset.dirty; load(S,false); }).catch(function(){ b.disabled=false; m.className='bad'; m.textContent='서버에 연결하지 못했습니다.'; }); };
+  var saved=ss(); if(saved&&saved.code&&saved.pin) load(saved,false); else show(false);
+})();
+</script>
+</body>
+</html>

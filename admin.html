@@ -372,6 +372,23 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   });
 
   /* ---------- 탭 3: 유입 채널 ---------- */
+  /* 2026-12-02 표준 캠페인 코드 → 한글 별칭 (표시 전용, 집계는 그대로) */
+  var CAMP_ALIAS={
+    pw_g1_speak:'네이버 파워링크 · 그룹1 (스픽/어학앱 스틸)',
+    pw_g2_inst:'네이버 파워링크 · 그룹2 (인강/강사 핀셋 스틸)',
+    pw_g3_core:'네이버 파워링크 · 그룹3 (정면 오픽 구매층)',
+    pw_g4_local:'네이버 파워링크 · 그룹4 (지역 학원 대조)',
+    pw_sublink:'네이버 파워링크 · 확장 서브링크',
+    brand_search:'네이버 브랜드검색 간판',
+    pw_brand_def:'네이버 파워링크 · 자사명 방어',
+    yt_pin_inst:'유튜브 핀셋배치 · 경쟁 인강 영상 앞/밑',
+    yt_pin_mock:'유튜브 핀셋배치 · 모의고사 영상 앞/밑',
+    google_geofence_1km:'구글/유튜브 · 주말 고사장 1km 핀셋',
+    meta_cold_f:'인스타 릴스/피드 · 원거리 여성 트랙',
+    meta_cold_m:'인스타 릴스/피드 · 원거리 남성 트랙',
+    retarget_7d:'메타/구글 GDN · 7일 미결제 가두리 추격'
+  };
+  function campLabel(c){ c=String(c||'').trim(); return Object.prototype.hasOwnProperty.call(CAMP_ALIAS,c)?CAMP_ALIAS[c]:''; }
   function paintU(){
     var H9=9*3600e3, from=0;
     if(uD===1) from=Math.floor((Date.now()+H9)/864e5)*864e5-H9; else if(uD) from=Date.now()-uD*864e5;
@@ -382,12 +399,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       if(s&&o.landing_page){ try{ var uq=new URLSearchParams((o.landing_page.split('?')[1]||'')); var uc=uq.get('utm_content'); if(uc) c=(c?c+' · ':'')+uc; }catch(e){} }
       if(!s&&o.partner_code){ s='파트너 추천'; c=o.partner_code+(o.attribution_type==='manual_code'?' (코드입력)':' (링크유입)'); }
       var k=s+'\u0001'+c;
-      var x=g[k]||(g[k]={s:s,c:c,t:0,p:0,r:0}); x.t++; if(o.status==='paid'){ x.p++; x.r+=o.amount||0; }
+      var x=g[k]||(g[k]={s:s,c:c,uc:o.utm_source?(o.utm_campaign||''):'',t:0,p:0,r:0}); x.t++; if(o.status==='paid'){ x.p++; x.r+=o.amount||0; }
     });
     var rows=Object.keys(g).map(function(k){ return g[k]; }).sort(function(a,b){ return b.r-a.r||b.p-a.p||b.t-a.t; });
     $('uEmpty').hidden=!!rows.length;
     $('uBody').innerHTML=rows.map(function(x){
-      return '<tr><td>'+(x.s?esc(x.s):'<span class="muted">직접 유입</span>')+'</td><td>'+(x.c?esc(x.c):'<span class="muted">-</span>')+'</td>'
+      return '<tr><td>'+(x.s?esc(x.s):'<span class="muted">직접 유입</span>')+'</td><td>'+(x.c?esc(x.c)+(campLabel(x.uc)?'<div class="chip">'+esc(campLabel(x.uc))+'</div>':''):'<span class="muted">-</span>')+'</td>'
         +'<td class="r">'+n(x.t)+'</td><td class="r">'+n(x.p)+'</td><td class="r">'+(x.t?(Math.round(x.p/x.t*1000)/10).toFixed(1):'0.0')+'%</td><td class="r"><b>'+won(x.r)+'</b></td></tr>';
     }).join('');
   }

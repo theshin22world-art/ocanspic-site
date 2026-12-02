@@ -342,23 +342,7 @@ main{position:relative;z-index:1}
   });
   /* iOS: 아직 설치 주소 없음 */
   [].forEach.call(document.querySelectorAll('[data-os="ios"]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
-  /* 파트너스(?ref=) · 광고 UTM 14일 추적: 구매 링크에 자동 병합 (기존 사이트와 같은 방식) */
-  var AK='ocan_attr_v1', KEYS=['ref','utm_source','utm_medium','utm_campaign','utm_content','utm_term'], TTL=1209600000, attr=null;
-  try{
-    var q=new URLSearchParams(location.search), got={}, any=false;
-    KEYS.forEach(function(k){ var v=q.get(k); if(v){ got[k]=v; any=true; } });
-    if(any){ attr={p:got,ts:Date.now()}; localStorage.setItem(AK,JSON.stringify(attr)); }
-    else { var raw=localStorage.getItem(AK); if(raw){ attr=JSON.parse(raw); if(!attr||!attr.ts||Date.now()-attr.ts>TTL){ localStorage.removeItem(AK); attr=null; } } }
-  }catch(e){ attr=null; }
-  function withAttr(href){
-    if(!attr||!attr.p) return href;
-    var hash='', i=href.indexOf('#'); if(i>=0){ hash=href.slice(i); href=href.slice(0,i); }
-    var j=href.indexOf('?'), base=j>=0?href.slice(0,j):href, qs=new URLSearchParams(j>=0?href.slice(j+1):'');
-    Object.keys(attr.p).forEach(function(k){ if(!qs.has(k)) qs.set(k,attr.p[k]); });
-    var s=qs.toString(); return base+(s?'?'+s:'')+hash;
-  }
-  function isBuy(a){ var h=a.getAttribute('href')||''; return /^(\.\/|\/)?(buy|start)(\.html)?(\?|#|$)/.test(h); }
-  [].forEach.call(document.querySelectorAll('a[href]'),function(a){ if(isBuy(a)) a.setAttribute('href',withAttr(a.getAttribute('href'))); });
+  /* 2026-12-02 ref · utm 추적은 head 의 tracker.js 가 맡는다 (옛 인라인 추적 코드는 tracker.js 저장값을 지워서 삭제) */
 })();
 </script>
 </body>
