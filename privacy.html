@@ -78,8 +78,8 @@ footer p a{color:inherit}
 <div class="shell">
 <header class="frost-gnb">
   <div class="wrap">
-    <a class="wordmark" href="./" aria-label="오캔스픽 처음으로">오캔스픽</a>
-    <a class="btn btn-line gnb-cta" href="./">홈으로</a>
+    <a data-ocan-app-hide class="wordmark" href="./" aria-label="오캔스픽 처음으로">오캔스픽</a>
+    <a data-ocan-app-hide class="btn btn-line gnb-cta" href="./">홈으로</a>
   </div>
 </header>
 <main class="doc">
@@ -99,10 +99,11 @@ footer p a{color:inherit}
 
 <h2>2. 음성 데이터의 처리 (중요)</h2>
 <div class="box">
-<p><b>데스크톱 프로그램:</b> 이용자의 음성은 <b>이용자 기기 안에서만</b> 인식·처리되며, 회사 서버나 제3자에게 전송되지 않습니다. 녹음된 답변은 이용자가 다시 들어보기 위한 목적으로 기기에만 저장되며, 이용자가 삭제하거나 앱을 제거하면 함께 삭제됩니다.</p>
-<p><b>웹(브라우저) 버전:</b> 음성 인식과 음성 합성에 브라우저가 제공하는 기능(Web Speech API)을 사용합니다. 이 경우 브라우저 제공사(Google, Microsoft 등)의 서버로 음성이 전송되어 처리될 수 있으며, 그 처리는 해당 제공사의 개인정보처리방침을 따릅니다. 회사는 이 음성을 수신하거나 저장하지 않습니다.</p>
-<p><b>스마트폰 앱(iOS · Android):</b> 음성 인식에 기기 운영체제가 제공하는 기능(Apple 음성 인식, Google 음성 인식)을 사용합니다. 기기 설정과 언어에 따라 해당 제공사의 서버로 음성이 전송되어 처리될 수 있으며, 그 처리는 해당 제공사의 개인정보처리방침을 따릅니다. 회사는 이 음성을 수신하거나 저장하지 않습니다.</p>
+<p><b>기기 안 음성 인식:</b> 데스크톱 프로그램은 기기 안에서 돌아가는 음성 인식 엔진을, iPhone · iPad 앱은 Apple 음성 인식을, 웹(브라우저) 버전은 브라우저가 제공하는 음성 인식(Web Speech API)을 씁니다. Apple · 브라우저 제공사(Google, Microsoft 등)의 음성 인식은 기기 설정에 따라 해당 제공사의 서버에서 처리될 수 있으며, 그 처리는 해당 제공사의 개인정보처리방침을 따릅니다. 녹음된 답변은 다시 들어보기 위해 기기에만 저장되며, 삭제하거나 앱을 제거하면 함께 삭제됩니다.</p>
+<p><b>서버 음성 인식 (로그인한 경우 · 모든 버전):</b> 말한 답변을 정확하게 받아 적기 위해, 로그인한 이용자가 말하기 연습 · 모의고사에서 녹음한 음성 파일을 회사 서버(Supabase, 서울)를 거쳐 음성 인식 서비스 Groq, Inc.(미국)로 보내 글자로 바꿉니다. Groq 를 쓸 수 없을 때는 OpenAI, L.L.C.(미국)를 대신 쓸 수 있습니다. Android 앱 · Android 브라우저에서는 이 서버 인식이 기본 받아쓰기이고, 데스크톱 · 웹 · iPhone 앱에서는 기기 인식 결과가 비어 있거나 모의고사 답변을 더 정확히 받아 적을 때 보조로 씁니다. 서버를 쓸 수 없으면 기기 운영체제의 음성 인식(Google 음성 인식 등)을 대신 씁니다. 받아 적은 뒤 회사 서버는 음성 파일을 저장하지 않으며, 이메일 · 이름 등 식별 정보는 보내지 않습니다. 이 처리는 앱의 「마이크 · 음성 인식 권한 동의」에 따릅니다.</p>
 <p><b>모의고사 AI 채점 (선택):</b> 이용자가 앱에서 동의한 경우에만, 모의고사 답변을 글자로 바꾼 내용(전사 텍스트)과 문항 · 채점 지표가 AI 채점을 위해 DeepSeek로 전송됩니다. 음성 파일, 이메일, 이름 등 이용자를 식별하는 정보는 보내지 않습니다. 동의하지 않아도 기기에서 계산한 채점 결과는 그대로 이용할 수 있으며, 동의 철회는 wichonl@vibivi.co.kr 로 요청할 수 있습니다.</p>
+<p><b>AI 강사 오달이 대화 (선택):</b> 이용자가 오달이 대화 화면에서 따로 동의한 경우에만, 입력한 메시지, 닉네임, 학습 현황(시험일까지 남은 날 · 배경 설문 주제 · 점수 · 기기 정보)이 답변 생성을 위해 DeepSeek로 전송됩니다. 음성 파일과 이메일은 보내지 않습니다. 동의하지 않아도 오달이 대화 외의 기능은 그대로 이용할 수 있습니다.</p>
+<p><b>문맥 뜻 찾기 (선택):</b> AI 채점에 동의한 이용자가 사전에 없는 낱말을 눌러 뜻을 찾을 때, 그 낱말과 앞뒤 문장(300자 이내)이 DeepSeek로 전송됩니다.</p>
 <p>회사는 이용자의 음성을 모델 학습 등 다른 목적으로 사용하지 않습니다.</p>
 </div>
 
@@ -133,14 +134,16 @@ footer p a{color:inherit}
 <tr><td>Vercel Inc.</td><td>홈페이지 호스팅</td></tr>
 <tr><td>GitHub, Inc.</td><td>프로그램 설치 파일 및 음성 모델 배포</td></tr>
 <tr><td>Apple Inc. · Google LLC</td><td>스마트폰 앱의 앱 내 구입 결제 처리(App Store · Google Play)</td></tr>
-<tr><td>DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.)</td><td>모의고사 AI 채점 (이용자가 동의한 경우에만)</td></tr>
+<tr><td>DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.)</td><td>모의고사 AI 채점 · 오달이 대화 · 문맥 뜻 찾기 (각각 이용자가 동의한 경우에만)</td></tr>
+<tr><td>Groq, Inc. · OpenAI, L.L.C. (Groq 를 쓸 수 없을 때)</td><td>말하기 답변 음성의 받아쓰기(음성 인식)</td></tr>
 </table>
 <p><b>개인정보의 국외 이전.</b> 회원 정보와 학습 데이터는 국내(서울) 서버에 저장되며 국외로 이전하지 않습니다. 다만 다음 서비스는 국외 사업자가 운영하므로 해당 범위에서 정보가 국외에서 처리됩니다.</p>
 <table><tr><th>이전받는 자</th><th>국가</th><th>이전 항목</th><th>시점·방법</th><th>보유 기간</th></tr>
 <tr><td>Vercel Inc.</td><td>미국</td><td>홈페이지 접속 시 IP 주소·브라우저 정보(접속 로그)</td><td>홈페이지 접속 시 네트워크를 통해 전송</td><td>Vercel 로그 보관 정책에 따름(최대 30일)</td></tr>
 <tr><td>GitHub, Inc.</td><td>미국</td><td>설치 파일·음성 모델 내려받을 때의 IP 주소</td><td>다운로드 시 네트워크를 통해 전송</td><td>GitHub 정책에 따름</td></tr>
-<tr><td>DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.)</td><td>중국</td><td>모의고사 답변의 전사 텍스트, 문항, 채점 지표 (식별 정보 제외)</td><td>이용자가 AI 채점에 동의한 뒤 채점할 때마다 네트워크를 통해 전송</td><td>DeepSeek 정책에 따름</td></tr></table>
-<p>이용자는 국외 이전을 거부할 수 있으나, 이 경우 홈페이지 접속과 프로그램 다운로드가 제한됩니다. AI 채점을 위한 이전은 앱에서 동의하지 않으면 이루어지지 않으며, 거부해도 AI 채점 외의 기능은 제한되지 않습니다. 거부는 wichonl@vibivi.co.kr 로 요청할 수 있습니다.</p>
+<tr><td>DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.)</td><td>중국</td><td>모의고사 답변의 전사 텍스트, 문항, 채점 지표 (식별 정보 제외) · 오달이 대화 메시지, 닉네임, 학습 현황 · 뜻을 찾은 낱말과 문장</td><td>이용자가 AI 채점에 동의한 뒤 채점할 때마다 네트워크를 통해 전송</td><td>DeepSeek 정책에 따름</td></tr>
+<tr><td>Groq, Inc. · OpenAI, L.L.C. (Groq 를 쓸 수 없을 때)</td><td>미국</td><td>말하기 답변 음성 파일 (식별 정보 제외)</td><td>말하기 연습 · 모의고사에서 답변을 마칠 때마다 회사 서버를 거쳐 네트워크로 전송</td><td>회사 서버는 저장하지 않음. 제공사 보관은 각 사 정책에 따름</td></tr></table>
+<p>이용자는 국외 이전을 거부할 수 있으나, 이 경우 홈페이지 접속과 프로그램 다운로드가 제한됩니다. AI 채점 · 오달이 대화 · 문맥 뜻 찾기를 위한 이전은 앱에서 동의하지 않으면 이루어지지 않으며, 거부해도 해당 기능 외의 기능은 제한되지 않습니다. 거부는 wichonl@vibivi.co.kr 로 요청할 수 있습니다.</p>
 
 <h2>6. 이용자의 권리와 행사 방법</h2>
 <p>이용자는 언제든지 자신의 개인정보를 열람·정정·삭제하거나 처리 정지를 요구할 수 있습니다. 서비스 내 설정의 계정 메뉴에서 닉네임 변경·로그아웃·계정 삭제를 직접 할 수 있으며, 그 밖의 요청은 wichonl@vibivi.co.kr 로 보내 주시면 10일 이내에 처리합니다. 학습 데이터는 설정의 내보내기 메뉴로 파일로 받아 갈 수 있습니다.</p>
@@ -166,11 +169,11 @@ footer p a{color:inherit}
 
 <h2>12. 방침의 변경</h2>
 <p>이 방침의 내용이 추가·삭제·수정되는 경우 시행 7일 전부터 홈페이지와 서비스 내에 공지합니다.</p>
-<p>최초 시행 2026년 9월 11일 · 개정 시행 2026년 9월 28일 · 개정 공고 2026년 11월 2일, 시행 2026년 11월 9일 · 개정 공고 2026년 12월 1일, 시행 2026년 12월 8일</p>
+<p>최초 시행 2026년 9월 11일 · 개정 시행 2026년 9월 28일 · 개정 공고 2026년 11월 2일, 시행 2026년 11월 9일 · 개정 공고 2026년 12월 1일, 시행 2026년 12월 8일 · 개정 공고 2026년 12월 3일(서버 음성 인식 · Groq · OpenAI 국외 이전 추가), 시행 2026년 12월 10일</p>
 </main>
 <footer>
   <div class="fin">
-    <nav class="fl" aria-label="사이트 링크">
+    <nav class="fl" aria-label="사이트 링크" data-ocan-app-hide>
       <a href="./textbook">교재구성</a><a href="./audience">수강 대상</a><a href="./start">이용권 구매</a><a href="./terms">이용약관</a><a href="./privacy">개인정보처리방침</a><a href="./delete-account">계정 삭제 안내</a>
     </nav>
     <p>바이비바이 사이언스랩 (ViBiVi Science Lab) · 대표 전유진 · 사업자등록번호 321-47-00921 · 통신판매업신고 2023-서울강남-03393</p>
@@ -179,5 +182,6 @@ footer p a{color:inherit}
   </div>
 </footer>
 </div>
+<script>/* 2026-12-03 App Store 3.1.1: 아이폰 · 아이패드 앱의 「이용약관 · 개인정보처리방침」 링크로 들어온 경우 홈 · 푸터 사이트 링크(모두 결제 화면으로 이어짐)를 숨긴다. iOS 기기에서는 모두 숨김(앱에서 열었는지 구분할 방법이 없음). 다른 기기는 그대로 */(function(){try{var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);if(ios)document.querySelectorAll("[data-ocan-app-hide]").forEach(function(a){if(a.classList.contains("wordmark")){a.removeAttribute("href");a.style.pointerEvents="none";}else a.style.display="none";});}catch(e){}})();</script>
 </body>
 </html>
