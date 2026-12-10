@@ -313,7 +313,7 @@ main{position:relative;z-index:1}
   <h2 class="h2 fu"><span>서점에서 수험서 목차를 비교하며 망설이는 사이</span><span>목표 달성까지 필요한 2주 중 하루가 흘러갑니다</span></h2>
   <p class="sub fu"><span>따로 책값을 지불할 필요도, 수백 페이지 분량 앞에서 막막해할 필요도 없습니다.</span><span>가장 정교하게 압축된 정규 전략서와 함께 오늘 바로 첫 페이지를 여세요.</span></p>
   <a class="btn fu" href="start?plan=dyn">웹 단독 최대 51% 할인받고 바로 시작하기<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
-  <p class="have">이미 이용권을 보유한 수강생이신가요? 학습 환경 다운로드 : <a href="https://apps.microsoft.com/detail/9NL57SHQ2BJD?hl=ko-kr&amp;gl=KR" target="_blank" rel="noopener">Windows</a> · <a href="https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg">Mac</a> · <a href="https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic" target="_blank" rel="noopener">Android</a> · <a href="#" data-os="ios">iOS</a></p>
+  <p class="have">이미 이용권을 보유한 수강생이신가요? 학습 환경 다운로드 : <a href="https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe">Windows</a> · <a href="https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg">Mac</a> · <a href="https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/kr/app/id6816976757" data-os="ios" target="_blank" rel="noopener">iOS</a></p>
 </div></section>
 </main>
 <footer class="foot"><div class="in">
@@ -340,8 +340,6 @@ main{position:relative;z-index:1}
     b.addEventListener('mouseleave',function(){ mx=my=0; paint(); });
     addEventListener('scroll',function(){ var r=b.getBoundingClientRect(); sc=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight)); paint(); },{passive:true});
   });
-  /* iOS: 아직 설치 주소 없음 */
-  [].forEach.call(document.querySelectorAll('[data-os="ios"]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
   /* 2026-12-02 ref · utm 추적은 head 의 tracker.js 가 맡는다 (옛 인라인 추적 코드는 tracker.js 저장값을 지워서 삭제) */
 })();
 </script>
