@@ -490,7 +490,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       <div class="rf" id="cpWrap">
         <button type="button" class="rf-tg" id="cpTg" aria-expanded="false">카카오 플러스친구 5,000원 쿠폰이 있으신가요?<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
         <div class="rf-b" id="cpB" inert><div class="rf-in">
-          <div class="cp-help"><span id="cpHintTxt">카카오톡에서 [오캔스픽] 채널을 친구 추가하면 웰컴 메시지로 5,000원 할인 쿠폰 번호를 즉시 드립니다.</span><br><a class="cp-ch" id="cpChLink" href="#" target="_blank" rel="noopener">카카오 플러스친구 추가하기<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a></div>
+          <div class="cp-help"><span id="cpHintTxt">발급받은 카카오 플러스친구 5,000원 할인 쿠폰 번호를 입력하고 적용 버튼을 눌러 주세요.</span></div>
           <div class="rf-row"><input class="box" id="cpIn" type="text" placeholder="플친 쿠폰 번호 입력" autocomplete="off" aria-label="카카오 플러스친구 쿠폰 번호"><button type="button" id="cpGo">적용</button></div>
           <p class="rfm" id="cpMsg" role="status" hidden></p>
         </div></div>
@@ -696,18 +696,9 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function loadPromo(){
     if(!C.SUPABASE_URL) return;
     papi({action:'public_promo'}).then(function(d){
-      if(d&&d.promo){
-        if(d.promo.channel_url) PROMO.channel_url=d.promo.channel_url;
-        if(d.promo.coupon_hint){ PROMO.coupon_hint=d.promo.coupon_hint; if($('cpHintTxt')) $('cpHintTxt').textContent=d.promo.coupon_hint; }
-      }
-      var lnk=$('cpChLink'); if(lnk&&PROMO.channel_url) lnk.href=PROMO.channel_url;
+      if(d&&d.promo&&d.promo.channel_url) PROMO.channel_url=d.promo.channel_url;
     }).catch(function(){});
   }
-  $('cpChLink').onclick=function(e){
-    if(PROMO.channel_url){ this.href=PROMO.channel_url; return; }
-    e.preventDefault();
-    cpMsg('카카오톡 상단 검색창에서 [오캔스픽]을 검색해 플러스친구 추가하시면 웰컴 메시지로 5,000원 쿠폰 번호가 즉시 도착합니다.','ok');
-  };
   function applyCoupon(code,quiet){
     code=normRef(code); if(!code||!C.SUPABASE_URL) return Promise.resolve(false);
     var pCheck=(pid==='up'||pid==='up14')?'dyn':pid;
@@ -924,7 +915,16 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     go(PREVIEW,false); return; }
   if(!window.OC||!OC.sb){ show('auth'); aMsg('로그인 설정을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.',true); return; }
   OC.user().then(function(u){
-    if(!u){ show('auth'); return; }
+    if(!u){
+      show('auth');
+      if(q.get('kakao_login')==='1'&&!PREVIEW&&OC.sb){
+        var qs=new URLSearchParams(location.search); qs.delete('kakao_login');
+        history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs.toString():'')+location.hash);
+        var kb=document.querySelector('#vAuth [data-p="kakao"]');
+        if(kb) kb.click();
+      }
+      return;
+    }
     ME=u; paintMe(); autoRef(); ls('ocan_force_login',null);
     return OC.rpc('my_license').then(function(r){ return r; },function(){ return {data:null}; }).then(function(r){
       var lic=r.data||{}, endMs=lic.ends_at?new Date(lic.ends_at).getTime():0, pl=lic.plan||lic.tier||'';
