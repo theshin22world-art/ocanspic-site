@@ -455,20 +455,20 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       <div class="cyc"><div class="t">결제주기</div><div class="r"><span id="cyA" class="on">일시불 결제</span><button type="button" class="tg" id="cyTg" role="switch" aria-checked="false" aria-label="무이자 할부 금액 보기"></button><span id="cyB">무이자 할부</span></div></div>
       <article class="pc dyn">
         <div class="pc-t"><span class="spark" aria-hidden="true">★</span><h3>오캔 다이나믹 플러스</h3><span class="badge">수험생 대다수의 선택 · 주력 추천</span></div>
-        <p class="pc-d">90일 + 수강 기간 무제한 일시정지 · 실전 AI 모의고사 30회 풀세트(10배) · 오달이 무제한 질문 · 대본 첨삭</p>
+        <p class="pc-d">90일 수강 · 실전 AI 모의고사 30회 풀세트 · 오달이 무제한 질문 · 대본 첨삭</p>
         <hr>
         <div class="pr" id="prDyn"></div>
         <div class="mo" id="moDyn"></div>
-        <p class="pc-n">IH · AL 달성 시 50,000원 페이백(달성 조건 충족 시) + 영어면접 변환 마스터북(PDF) + 오캔토스 출시 시 평생 무료 해금 · 추천코드(-10,000원) 또는 카카오 채널 쿠폰(-5,000원) 중 1종 단독 적용</p>
+        <p class="pc-n">IH · AL 달성 시 50,000원 페이백(달성 조건 충족 시) + 영어면접 변환 마스터북(PDF) + 오캔토스 출시 시 평생 무료 해금 · 동시 3대 기기 연동 가능</p>
         <button type="button" class="cap b-blue" data-plan="dyn">다이나믹 플러스로 시작하기</button>
       </article>
       <article class="pc pass14">
-        <div class="pc-t"><h3>오캔 14일 패스</h3><span class="badge sub-bd">단기 시험 직전 점검용</span></div>
-        <p class="pc-d">기본 14일 + 2주 차 7일 무료 연장 기회(최대 21일) · 모의고사 3회 · 질문 일 5회</p>
+        <div class="pc-t"><h3>오캔 14일 패스</h3><span class="badge sub-bd">효율 상품 · 단기 점검용</span></div>
+        <p class="pc-d">기본 14일 + 2주 차 7일 무료 연장 기회(최대 21일) · 모의고사 3회 · 질문 일 5회 · 영어면접 마스터북(PDF)</p>
         <hr>
         <div class="pr" id="prPass14"></div>
         <div class="mo" id="moPass14"></div>
-        <p class="pc-n">오픽 1회 응시료 동가 · 카카오 플친 5,000원 쿠폰 단독 적용 시 ₩79,000 (파트너 추천코드 · 5만 원 페이백 · 마스터북 · 오캔토스 제외, 14일 이내 차액 전환 가능)</p>
+        <p class="pc-n">오픽 1회 응시료 동가 · 카카오 플친 5,000원 쿠폰 단독 적용 시 ₩79,000 (파트너 추천코드 · 5만 원 페이백 · 오캔토스 제외, 14일 이내 차액 전환 가능)</p>
         <button type="button" class="cap b-line" data-plan="pass14">14일 패스로 시작하기</button>
       </article>
     </section>
@@ -746,12 +746,12 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var CK='<svg class="ck" viewBox="0 0 16 16" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="포함"><path d="m3.5 8.3 2.8 2.8 6.2-6.2"/></svg>';
   var CKB=CK.replace('#111827','#146C3C');
   var FEATS=[
-    ['수강 기간','14일(+7일)','90일 · 일시정지','#20213B','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/>'],
-    ['15문항 실전 AI 모의고사','3회','30회 (10배)','#F59E0B','<rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 7h4M6 10h2.5"/>'],
+    ['수강 기간','14일(+7일)','90일 수강','#20213B','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/>'],
+    ['15문항 실전 AI 모의고사','3회','30회 풀세트','#F59E0B','<rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 7h4M6 10h2.5"/>'],
     ['오달이 1:1 코칭 · 질문','일 5회','무제한 · 첨삭','#7C3AED','<path d="M3 6.5a3.5 3.5 0 0 1 3.5-3.5h3A3.5 3.5 0 0 1 13 6.5v1A3.5 3.5 0 0 1 9.5 11H7l-3 2.5V10.6A3.5 3.5 0 0 1 3 7.5z"/>'],
-    ['실전 발화 &amp; 승급 커리큘럼','핵심 트랙','IH · AL 풀트랙','#0EA5E9','<path d="M3 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 0 7 11.5H3zM13 3.5H9.5A1 1 0 0 0 8.5 4.5v8.5A1.5 1.5 0 0 1 10 11.5h3z"/>'],
-    ['할인 쿠폰 규칙','플친 5천원만','추천·쿠폰 택1','#10B981','<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h7A1.5 1.5 0 0 1 13 6.5v3A1.5 1.5 0 0 1 11.5 11h-7A1.5 1.5 0 0 1 3 9.5z"/><path d="M8 5v6"/>'],
-    ['대기업 · 외국계 영어면접 PDF',0,1,'#EF4444','<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12"/>'],
+    ['14일 코칭 &amp; IH · AL 풀트랙',1,1,'#0EA5E9','<path d="M3 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 0 7 11.5H3zM13 3.5H9.5A1 1 0 0 0 8.5 4.5v8.5A1.5 1.5 0 0 1 10 11.5h3z"/>'],
+    ['대기업 · 외국계 영어면접 PDF',1,1,'#EF4444','<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12"/>'],
+    ['동시 기기 연동','2대 연동','3대 연동','#10B981','<rect x="2.5" y="4" width="11" height="7.5" rx="1.5"/><path d="M5.5 13.5h5"/>'],
     ['오캔토스 출시 시 평생 무료 해금',0,1,'#6366F1','<path d="M8 2.5 9.6 6l3.9.4-2.9 2.6.8 3.8L8 10.9l-3.4 1.9.8-3.8L2.5 6.4 6.4 6z"/>'],
     ['IH · AL 달성 50,000원 페이백',0,1,'#14B8A6','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6.2 6.6c0-.8.8-1.3 1.8-1.3s1.8.5 1.8 1.3S9 7.8 8 8s-1.8.6-1.8 1.4.8 1.3 1.8 1.3 1.8-.5 1.8-1.3"/>']
   ];
