@@ -339,7 +339,7 @@ body.own #stage{display:none}body.own main{padding-top:15px}
     var card=function(os,ic,sm,big,href){ return '<a class="ow2-c" data-os="'+os+'" href="'+href+'"'+((os==='android'||os==='ios')?' target="_blank" rel="noopener"':'')+'>'+ic+'<span><small>'+sm+'</small><b>'+big+'</b></span></a>'; };
     var acts=appUrl?'<a class="ow2-go" id="ow2Go" href="'+appUrl.replace(/"/g,'&quot;')+'">앱으로 바로 이동</a>'
       :'<div class="ow2-g">'+card('android',I.and,'Google Play','Android','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic')
-        +card('windows',I.win,'Windows 10 · 11','Windows','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe')
+        +card('windows',I.win,'Windows 10 · 11','Windows','https://get.microsoft.com/installer/download/9NL57SHQ2BJD?cid=ocanspic_web')
         +card('mac',I.apl,'macOS 12+','Mac','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg')
         +card('ios',I.apl,'App Store','iPhone','https://apps.apple.com/kr/app/id6816976757')+'</div><p class="ow2-msg" id="ow2Msg" role="status"></p>';
     return '<div class="ow2"><p class="ow2-t">이미 이용권이 활성화된 계정입니다.</p>'
@@ -360,7 +360,7 @@ body.own #stage{display:none}body.own main{padding-top:15px}
     [].forEach.call(root.querySelectorAll('.ow2-c'),function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
       /* 안드로이드 폰: 오캔스픽 앱이 깔려 있으면 앱을 열고, 없으면 Play 스토어 설치 화면 */
       if(t==='android'&&os==='android'){ e.preventDefault(); location.href='intent://ocanspic-app.vercel.app/?src=twa#Intent;scheme=https;package=kr.co.vibivi.ocanspic;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'; return; }
-      if(t==='windows'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
+      if(t==='windows'&&(os==='android'||os==='ios'||os==='mac')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='mac'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Mac에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='web'){ goWebAppWithSession(e, a.href); return; }
       if(msg) msg.textContent=''; }; });
@@ -389,15 +389,15 @@ body.own #stage{display:none}body.own main{padding-top:15px}
     var rows='';
     if(isDyn){
       rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span><span class="rt"><b>수강 기간 무제한 일시정지 지원</b><span>갑자기 시험 일정이 밀리거나 바빠져도 앱 설정과 오달이 상담창에서 남은 수강 기간을 언제든 일시정지해 두고 원하는 날 다시 이어갈 수 있습니다.</span></span></div>';
-      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></span><span class="rt"><b>영어면접 변환 마스터북(PDF)</b><span>오픽 대본을 대기업 · 외국계 영어면접 답변으로 바꿔 쓰는 다이나믹 플러스 전용 부록입니다. 앱 <b>설정 · 이용권 · 영어면접 변환 마스터북 열람 · 저장</b>에서 바로 읽고, PC 앱에서는 인쇄 · PDF 저장이 됩니다. 첫 열람 때 환불 기준 제외 안내에 동의하면 열립니다.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></span><span class="rt"><b>영어면접 변환 마스터북(PDF)</b><span>오픽 대본을 대기업 · 외국계 영어면접 답변으로 바꿔 쓰는 유료 이용권 수강생 부록입니다. 앱 <b>설정 · 이용권 · 영어면접 변환 마스터북 열람 · 저장</b>에서 바로 읽고, PC 앱에서는 인쇄 · PDF 저장이 됩니다. 첫 열람 때 환불 기준 제외 안내에 동의하면 열립니다.</span></span></div>';
       rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9.5 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 14.5 9 12 9z"/></svg></span><span class="rt"><b>응시료 장학금 50,000원 페이백 &amp; 오캔토스 평생 무료 해금</b><span>90일 이내 IH · AL 성적표와 합격 후기 1건을 <a href="'+mail+encodeURIComponent('장학금 신청 '+(oid||''))+'">wichonl@vibivi.co.kr</a> 로 보내 주시면 확인 후 지급합니다(자세한 기준은 <a href="./terms">이용약관 제6조</a>). 차후 오캔토스 정식 출시 시에도 이 계정으로 평생 무료 자동 해금됩니다.</span></span></div>';
     } else {
       rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="rt"><b>수강 2주 차 +7일 무료 연장권 안내</b><span>수강 8일 차부터 14일 차 사이에 앱 <b>설정 · 이용권</b> 메뉴에 <b>+7일 무료 연장권 사용하기</b> 버튼이 열립니다. 기간이 부족할 때 클릭 한 번으로 최대 21일까지 연장해 완주하세요.</span></span></div>';
-      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="rt"><b>14일 이내 다이나믹 플러스 차액 전환 가능</b><span>모의고사 30회 풀세트, 오달이 무제한 첨삭, 50,000원 페이백 및 영어면접 마스터북이 필요해지면 결제 후 14일 이내에 앱 설정 · 이용권에서 차액만 결제해 총 90일 과정으로 전환할 수 있습니다.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="rt"><b>14일 이내 다이나믹 플러스 차액 전환 가능</b><span>모의고사 30회 풀세트, 오달이 무제한 첨삭, 50,000원 페이백 및 오캔토스 무료 해금이 필요해지면 결제 후 14일 이내에 앱 설정 · 이용권에서 차액만 결제해 총 90일 과정으로 전환할 수 있습니다.</span></span></div>';
     }
     /* 2026-11-25: 결제에 쓴 로그인 수단과 같은 계정으로 앱에 로그인하라는 안내 + 기기별 앱 설치 버튼 */
     var ua=navigator.userAgent, os=/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':null;
-    var DL=[['windows','Windows 10 · 11','Windows 설치','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe'],
+    var DL=[['windows','Windows 10 · 11','Windows 설치','https://get.microsoft.com/installer/download/9NL57SHQ2BJD?cid=ocanspic_web'],
             ['mac','macOS 12+','Mac 설치','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg'],
             ['android','Google Play','Android 설치','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic'],
             ['ios','App Store','iPhone 설치','https://apps.apple.com/kr/app/id6816976757']];
@@ -410,7 +410,7 @@ body.own #stage{display:none}body.own main{padding-top:15px}
       +'<p class="contact">영수증은 결제한 카드사 · 카카오페이 · 네이버페이에서 확인할 수 있습니다.'+(oid?' 주문번호 '+esc(oid):'')+'</p>';
     var msg=document.getElementById('dlMsg');
     B.querySelectorAll('.dls a').forEach(function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
-      if(t==='windows'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
+      if(t==='windows'&&(os==='android'||os==='ios'||os==='mac')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='mac'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Mac에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='web'){ goWebAppWithSession(e, a.href); return; }
       msg.textContent=''; }; });

@@ -884,7 +884,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var card=function(os,ic,sm,big,href){ return '<a class="ow2-c" data-os="'+os+'" href="'+href+'"'+((os==='android'||os==='ios')?' target="_blank" rel="noopener"':'')+'>'+ic+'<span><small>'+sm+'</small><b>'+big+'</b></span></a>'; };
     var acts=appUrl?'<a class="ow2-go" id="ow2Go" href="'+appUrl.replace(/"/g,'&quot;')+'">앱으로 바로 이동</a>'
       :'<div class="ow2-g">'+card('android',I.and,'Google Play','Android','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic')
-        +card('windows',I.win,'Windows 10 · 11','Windows','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe')
+        +card('windows',I.win,'Windows 10 · 11','Windows','https://get.microsoft.com/installer/download/9NL57SHQ2BJD?cid=ocanspic_web')
         +card('mac',I.apl,'macOS 12+','Mac','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg')
         +card('ios',I.apl,'App Store','iPhone','https://apps.apple.com/kr/app/id6816976757')+'</div><p class="ow2-msg" id="ow2Msg" role="status"></p>';
     var upBtn='';
@@ -900,7 +900,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     [].forEach.call(root.querySelectorAll('.ow2-c'),function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
       /* 안드로이드 폰: 오캔스픽 앱이 깔려 있으면 앱을 열고, 없으면 Play 스토어 설치 화면 */
       if(t==='android'&&os==='android'){ e.preventDefault(); location.href='intent://ocanspic-app.vercel.app/?src=twa#Intent;scheme=https;package=kr.co.vibivi.ocanspic;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'; return; }
-      if(t==='windows'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
+      if(t==='windows'&&(os==='android'||os==='ios'||os==='mac')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='mac'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Mac에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='web'){ goWebAppWithSession(e, a.href); return; }
       if(msg) msg.textContent=''; }; });
