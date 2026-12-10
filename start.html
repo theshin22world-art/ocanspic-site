@@ -451,15 +451,15 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     <section class="wel">
       <h1>오캔스픽에 오신 걸 환영해요<br><span id="welName"></span>님!</h1>
       <p class="lead">목표 일정에 맞는 플랜을 선택하고 바로 시작하세요</p>
-      <p class="sp-proof">비교해 본 수험생은 망설이지 않습니다 · 대다수가 모의고사 30회와 5만 원 페이백까지 다 챙기는 [오캔 다이나믹 플러스]로 직행합니다</p>
+      <p class="sp-proof">실제 결제 수험생 대부분은 모의고사 30회와 50,000원 페이백이 포함된 오캔 다이나믹 플러스를 선택합니다.</p>
       <div class="cyc"><div class="t">결제주기</div><div class="r"><span id="cyA" class="on">일시불 결제</span><button type="button" class="tg" id="cyTg" role="switch" aria-checked="false" aria-label="무이자 할부 금액 보기"></button><span id="cyB">무이자 할부</span></div></div>
       <article class="pc dyn">
-        <div class="pc-t"><span class="spark" aria-hidden="true">★</span><h3>오캔 다이나믹 플러스</h3><span class="badge">★ 압도적 최다 선택 · 주력 추천</span></div>
-        <p class="pc-d">90일 수강 · 실전 AI 모의고사 30회 풀세트(10배) · 오달이 무제한 첨삭</p>
+        <div class="pc-t"><span class="spark" aria-hidden="true">★</span><h3>오캔 다이나믹 플러스</h3><span class="badge">수험생 대다수의 선택 · 주력 추천</span></div>
+        <p class="pc-d">90일 + 수강 기간 무제한 일시정지 · 실전 AI 모의고사 30회 풀세트(10배) · 오달이 무제한 질문 · 대본 첨삭</p>
         <hr>
         <div class="pr" id="prDyn"></div>
         <div class="mo" id="moDyn"></div>
-        <p class="pc-n">IH · AL 5만 원 페이백 + 영어면접 마스터북(PDF) + 오캔토스 평생 무료 해금 포함 · 추천코드(-1만)와 카카오 플친 쿠폰(-5천) 중복 할인 가능</p>
+        <p class="pc-n">IH · AL 달성 시 50,000원 페이백(달성 조건 충족 시) + 영어면접 변환 마스터북(PDF) + 오캔토스 출시 시 평생 무료 해금 · 추천코드(-10,000원) 또는 카카오 채널 쿠폰(-5,000원) 중 1종 단독 적용</p>
         <button type="button" class="cap b-blue" data-plan="dyn">다이나믹 플러스로 시작하기</button>
       </article>
       <article class="pc pass14">
@@ -584,7 +584,10 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var ME=null, REF=null, COUPON=null, SEL='card', PROMO={channel_url:C.KAKAO_CHANNEL_URL||'',coupon_hint:''};
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
   function refOff(p){ return (p==='dyn'&&REF)?REF.discount:0; }
-  function cpOff(p){ return ((p==='dyn'||p==='pass14')&&COUPON&&(!COUPON.plans||COUPON.plans.indexOf(p)>=0))?COUPON.discount:0; }
+  function cpOff(p){
+    if(p==='dyn'&&REF) return 0;
+    return ((p==='dyn'||p==='pass14')&&COUPON&&(!COUPON.plans||COUPON.plans.indexOf(p)>=0))?COUPON.discount:0;
+  }
   function fin(p){ return (p==='up'||p==='up14')?PLANS[p].amount:Math.max(1000,PLANS[p].amount-refOff(p)-cpOff(p)); }
   function dispName(u){ var m=(u&&u.user_metadata)||{}; return String(m.full_name||m.name||((u&&u.email)||'').split('@')[0]||'회원').trim(); }
   function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):(location.hostname==='www.ocanspic.com'?'https://ocanspic-app.vercel.app/':'/app/'); }
@@ -711,10 +714,12 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var tkP=(!PREVIEW&&window.OC&&OC.sb)?OC.token().catch(function(){ return null; }):Promise.resolve(null);
     return tkP.then(function(tk){ return papi({action:'validate_coupon',code:code,plan:pCheck},tk); }).then(function(d){
       if(d&&d.ok){
+        var swappedRef=false;
+        if(pid==='dyn'&&REF){ REF=null; $('refIn').value=''; refMsg('',''); swappedRef=true; }
         COUPON={code:d.code,discount:Number(d.discount_amount)||5000,label:d.label||'카카오 플러스친구 쿠폰',plans:d.allowed_plans||['pass14','dyn']};
         openAcc('cpTg','cpB',true);
         paintPlans(); paintCheckout();
-        cpMsg(COUPON.label+'이 적용되어 '+won(COUPON.discount)+'이 할인됩니다.','ok');
+        cpMsg(COUPON.label+'이 단독 적용되어 '+won(COUPON.discount)+'이 할인됩니다.'+(swappedRef?' (추천코드와 중복 적용 불가)':''),'ok');
         if(TR) TR.tag('coupon_code',d.code);
         return true;
       }
@@ -730,6 +735,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function applyRef(code,type,quiet){ code=normRef(code); if(!code||!C.SUPABASE_URL) return Promise.resolve(false);
     return papi({action:'validate_code',code:code,userEmail:(ME&&ME.email&&!PREVIEW)?ME.email:undefined}).then(function(d){
       if(d&&d.ok){
+        if(pid==='dyn'&&COUPON&&!quiet){ COUPON=null; $('cpIn').value=''; cpMsg('',''); }
         REF={code:d.code,discount:Number(d.discount_amount)||10000,type:type};
         openAcc('rfTg','rfB',true);
         paintPlans(); paintCheckout();
@@ -743,17 +749,17 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('rfTg').onclick=function(){ var on=this.getAttribute('aria-expanded')!=='true'; openAcc('rfTg','rfB',on); if(on) setTimeout(function(){ if(!$('refIn').readOnly) $('refIn').focus(); },360); };
   $('refGo').onclick=function(){ if(REF){ clearRef(); $('refIn').value=''; $('refIn').focus(); return; } var v=$('refIn').value; if(!normRef(v)){ refMsg('추천코드를 입력해 주세요.','bad'); return; } applyRef(v,'manual_code',false); };
   $('refIn').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); $('refGo').click(); } };
-  $('refSwBtn').onclick=function(){ pid='dyn'; ssPlan('dyn'); if(TR) TR.tag('plan','dyn'); history.replaceState({step:'checkout',plan:'dyn'},'',urlFor('checkout')); paintPlans(); paintCheckout(); };
+  $('refSwBtn').onclick=function(){ if(COUPON){ COUPON=null; $('cpIn').value=''; cpMsg('',''); } pid='dyn'; ssPlan('dyn'); if(TR) TR.tag('plan','dyn'); history.replaceState({step:'checkout',plan:'dyn'},'',urlFor('checkout')); paintPlans(); paintCheckout(); };
 
   /* ---------- Step 2: 요금제 ---------- */
   var CK='<svg class="ck" viewBox="0 0 16 16" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="포함"><path d="m3.5 8.3 2.8 2.8 6.2-6.2"/></svg>';
   var CKB=CK.replace('#111827','#146C3C');
   var FEATS=[
-    ['수강 기간','14일(+7일)','90일','#20213B','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/>'],
+    ['수강 기간','14일(+7일)','90일 · 일시정지','#20213B','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2.2 1.4"/>'],
     ['15문항 실전 AI 모의고사','3회','30회 (10배)','#F59E0B','<rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 7h4M6 10h2.5"/>'],
-    ['오달이 1:1 AI 코칭 · 질문','일 5회','무제한 · 첨삭','#7C3AED','<path d="M3 6.5a3.5 3.5 0 0 1 3.5-3.5h3A3.5 3.5 0 0 1 13 6.5v1A3.5 3.5 0 0 1 9.5 11H7l-3 2.5V10.6A3.5 3.5 0 0 1 3 7.5z"/>'],
-    ['14일 코칭 &amp; 2주스퍼트 교재','핵심 트랙','IH · AL 풀트랙','#0EA5E9','<path d="M3 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 0 7 11.5H3zM13 3.5H9.5A1 1 0 0 0 8.5 4.5v8.5A1.5 1.5 0 0 1 10 11.5h3z"/>'],
-    ['할인 적용 범위','플친 쿠폰만','추천+쿠폰 중복','#10B981','<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h7A1.5 1.5 0 0 1 13 6.5v3A1.5 1.5 0 0 1 11.5 11h-7A1.5 1.5 0 0 1 3 9.5z"/><path d="M8 5v6"/>'],
+    ['오달이 1:1 코칭 · 질문','일 5회','무제한 · 첨삭','#7C3AED','<path d="M3 6.5a3.5 3.5 0 0 1 3.5-3.5h3A3.5 3.5 0 0 1 13 6.5v1A3.5 3.5 0 0 1 9.5 11H7l-3 2.5V10.6A3.5 3.5 0 0 1 3 7.5z"/>'],
+    ['실전 발화 &amp; 승급 커리큘럼','핵심 트랙','IH · AL 풀트랙','#0EA5E9','<path d="M3 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 0 7 11.5H3zM13 3.5H9.5A1 1 0 0 0 8.5 4.5v8.5A1.5 1.5 0 0 1 10 11.5h3z"/>'],
+    ['할인 쿠폰 규칙','플친 5천원만','추천·쿠폰 택1','#10B981','<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h7A1.5 1.5 0 0 1 13 6.5v3A1.5 1.5 0 0 1 11.5 11h-7A1.5 1.5 0 0 1 3 9.5z"/><path d="M8 5v6"/>'],
     ['대기업 · 외국계 영어면접 PDF',0,1,'#EF4444','<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12"/>'],
     ['오캔토스 출시 시 평생 무료 해금',0,1,'#6366F1','<path d="M8 2.5 9.6 6l3.9.4-2.9 2.6.8 3.8L8 10.9l-3.4 1.9.8-3.8L2.5 6.4 6.4 6z"/>'],
     ['IH · AL 달성 50,000원 페이백',0,1,'#14B8A6','<circle cx="8" cy="8" r="5.5"/><path d="M8 5v6M6.2 6.6c0-.8.8-1.3 1.8-1.3s1.8.5 1.8 1.3S9 7.8 8 8s-1.8.6-1.8 1.4.8 1.3 1.8 1.3 1.8-.5 1.8-1.3"/>']
@@ -769,8 +775,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var PICK=(PLANS[rawQPlan]&&rawQPlan!=='up'&&rawQPlan!=='up14')?rawQPlan:null;
   function paintPlans(){ if(PICK){ [].forEach.call(document.querySelectorAll('.pc'),function(c){ c.classList.toggle('sel',c.classList.contains(PICK)); }); }
     $('prDyn').innerHTML=priceHTML('dyn'); $('prPass14').innerHTML=priceHTML('pass14');
-    $('moDyn').textContent='월 환산 '+won(PLANS.dyn.monthly)+' · 추천코드 + 플친 쿠폰 중복 시 최저 ₩131,700';
-    $('moPass14').textContent='오픽 1회 응시료 동가 · 카카오 플친 쿠폰 적용 시 ₩79,000'; }
+    $('moDyn').textContent='월 환산 '+won(PLANS.dyn.monthly)+' · 추천코드 적용 시 ₩136,700 (플친 쿠폰 단독 시 ₩141,700)';
+    $('moPass14').textContent='오픽 1회 응시료 동가 · 카카오 플친 쿠폰 단독 적용 시 ₩79,000'; }
   $('cyTg').onclick=function(){ var on=this.getAttribute('aria-checked')!=='true'; this.setAttribute('aria-checked',on?'true':'false');
     $('cyA').classList.toggle('on',!on); $('cyB').classList.toggle('on',on); $('moDyn').classList.toggle('hl',on); $('moPass14').classList.toggle('hl',on); };
   [].forEach.call(document.querySelectorAll('[data-plan]'),function(b){ b.onclick=function(){ pid=b.dataset.plan; ssPlan(pid); if(TR) TR.tag('plan',pid); go('checkout',true); }; });
@@ -809,12 +815,13 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       openAcc('rfTg','rfB',true);
       if(is14){
         refMsg('','');
-        var dynFin=fin('dyn');
-        swTxt.textContent='※ 보유하신 '+won(REF.discount)+' 추천코드('+REF.code+')는 [오캔 다이나믹 플러스] 전용입니다. 지금 주력 플랜으로 변경 시 '+won(dynFin)+(cOff?' (추천코드 + 플친 쿠폰 총 '+won(REF.discount+cOff)+' 중복 할인)':' ('+won(REF.discount)+' 즉시 할인)')+'에 모의고사 30회와 50,000원 페이백 자격까지 즉시 활성화됩니다.';
+        var dynWithRef=Math.max(1000,PLANS.dyn.amount-REF.discount);
+        swTxt.textContent='보유하신 '+Number(REF.discount).toLocaleString('ko-KR')+'원 추천코드는 [오캔 다이나믹 플러스] 전용입니다. 지금 주력 플랜으로 변경 시 '+Number(dynWithRef).toLocaleString('ko-KR')+'원 즉시 할인 및 50,000원 페이백 자격이 활성화됩니다.';
         sw.hidden=false;
       } else {
         sw.hidden=true;
-        refMsg(cOff?'추천코드('+won(rOff)+') + 카카오 플친 쿠폰('+won(cOff)+') 중복 할인이 적용되었습니다.':'결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다.','ok');
+        if(COUPON) cpMsg('추천코드('+won(rOff)+')가 우선 단독 적용되었습니다. (플친 쿠폰과 중복 적용 불가)','ok');
+        refMsg('결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다. (추천코드 · 쿠폰 중 1종 단독 적용)','ok');
       }
     } else {
       inp.readOnly=false; b.textContent='적용'; b.className=''; sw.hidden=true;
@@ -834,7 +841,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var at=(TR&&TR.getValidAttr())||{}, utm={}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(at[k]) utm[k]=at[k]; });
     OC.token().then(function(tk){ if(!tk) throw new Error('로그인이 풀렸습니다. 다시 로그인해 주세요.');
       var useRef=(P.id==='dyn'&&REF)?REF:null;
-      var useCp=((P.id==='dyn'||P.id==='pass14')&&COUPON)?COUPON:null;
+      var useCp=((P.id==='pass14'||(P.id==='dyn'&&!useRef))&&COUPON)?COUPON:null;
       return papi({action:'create_order',plan:P.id,partnerCode:useRef?useRef.code:undefined,attributionType:useRef?useRef.type:undefined,couponCode:useCp?useCp.code:undefined,utm:utm,landingPage:at.landing_page||'',referrer:at.referrer||document.referrer||'',phone:tel},tk); }).then(function(d){
       if(!d||d.error||!d.orderId){ var er=(d&&d.error)||'주문 생성 실패';
         if(d&&d.reason==='user'){ pMsg(er,true); OC.sb.auth.signOut().finally(function(){ location.reload(); }); return; }

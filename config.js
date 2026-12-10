@@ -8,8 +8,8 @@ window.OCAN_CONFIG = {
   CLARITY_ID: 'zhiy34vsli',          // Microsoft Clarity 프로젝트 ID (clarity.microsoft.com → 설정 → 설치 코드의 ID, 예: 'abcd1234ef'). 비워 두면 Clarity 를 불러오지 않음
   /* 광고 매체 전환 픽셀 (선택). 빈 문자열이면 tracker.js 가 아무 요청도 보내지 않습니다. 콘솔에서 ID 를 받으면 값만 채우세요 */
   NAVER_WCS_ID: '',        // 네이버 공통유입/전환 스크립트 계정 ID (wcs_add["wa"] 값, 예: s_1a2b3c4d5e)
-  META_PIXEL_ID: '',       // 메타(인스타그램/페이스북) 픽셀 ID (숫자)
-  GOOGLE_ADS_ID: '',       // 구글 애즈 AW-XXXXXXXXX 또는 GA4 G-XXXXXXXXX 태그 ID
-  GOOGLE_CONV_LABEL: '',   // 구글 애즈 구매 전환 라벨 AW-XXXXXXXXX/YYYYYYYYYYY (GOOGLE_ADS_ID 도 함께 채워야 전환이 나갑니다)
+  META_PIXEL_ID: '2085559222148410',       // 메타(인스타그램/페이스북) 픽셀 ID (숫자)
+  GOOGLE_ADS_ID: 'AW-18612503106',         // 구글 애즈 AW-XXXXXXXXX 또는 GA4 G-XXXXXXXXX 태그 ID
+  GOOGLE_CONV_LABEL: 'lZJCCIOP68QdEMKEkatF',   // 구글 애즈 구매 전환 라벨 (단독 라벨 또는 AW-XXX/LABEL 모두 지원)
   KAKAO_CHANNEL_URL: 'https://pf.kakao.com/_FJPxeX'    // 카카오톡 플러스친구 채널 주소 (오캔스픽 공식 채널)
 };

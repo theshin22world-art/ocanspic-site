@@ -122,11 +122,16 @@
 
   /* 광고 매체 픽셀 (config.js 선택 키). 값이 비었거나 형식이 맞지 않으면 아무 것도 하지 않는다 (요청 0건 · 콘솔 오류 0건) */
   function cfg(v, re) { v = String(v == null ? '' : v).trim(); return re.test(v) ? v : ''; }
+  var rawGads = cfg(C.GOOGLE_ADS_ID, /^(AW|G|GT)-[A-Za-z0-9]{4,20}$/);
+  var rawGlabel = String(C.GOOGLE_CONV_LABEL == null ? '' : C.GOOGLE_CONV_LABEL).trim();
+  if (rawGlabel && rawGlabel.indexOf('/') < 0 && /^AW-\d{4,20}$/.test(rawGads) && /^[A-Za-z0-9_\-]{4,60}$/.test(rawGlabel)) {
+    rawGlabel = rawGads + '/' + rawGlabel;
+  }
   var PX = {
     naver: cfg(C.NAVER_WCS_ID, /^[A-Za-z0-9_\-]{3,40}$/),
     meta: cfg(C.META_PIXEL_ID, /^\d{6,20}$/),
-    gads: cfg(C.GOOGLE_ADS_ID, /^(AW|G|GT)-[A-Za-z0-9]{4,20}$/),
-    glabel: cfg(C.GOOGLE_CONV_LABEL, /^AW-\d{4,20}\/[A-Za-z0-9_\-]{4,60}$/)
+    gads: rawGads,
+    glabel: cfg(rawGlabel, /^AW-\d{4,20}\/[A-Za-z0-9_\-]{4,60}$/)
   };
   var wcsReady = false, wcsQ = [];
   function onWcs(fn) { if (wcsReady) { try { fn(); } catch (e) {} } else wcsQ.push(fn); }
