@@ -158,10 +158,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     <div class="pane" id="pane-o" hidden>
       <div class="sec">
         <div class="sec-h"><h2>주문 내역</h2>
-          <div class="filters"><div class="seg" id="oSeg"><button class="on" data-f="all">전체</button><button data-f="paid">결제완료</button><button data-f="partner">파트너경유</button><button data-f="refunded">환불됨</button></div><input class="search" id="oQ" placeholder="이메일 · 주문번호 · 코드 검색"></div>
+          <div class="filters"><div class="seg" id="oSeg"><button class="on" data-f="all">전체</button><button data-f="paid">결제완료</button><button data-f="partner">파트너경유</button><button data-f="refunded">환불됨</button></div><input class="search" id="oQ" placeholder="이메일 · 주문번호 · 코드 · 소재 · 키워드 검색"></div>
         </div>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>일시</th><th>주문번호</th><th>구매자</th><th>플랜</th><th class="r">정가</th><th class="r">할인</th><th class="r">실결제액</th><th>추천코드 · 쿠폰</th><th class="r">커미션</th><th>상태</th><th>정산</th><th></th></tr></thead>
+          <thead><tr><th>일시</th><th>주문번호</th><th>구매자</th><th>플랜</th><th class="r">정가</th><th class="r">할인</th><th class="r">실결제액</th><th>추천코드 · 쿠폰</th><th>유입 · 소재 / 키워드</th><th class="r">커미션</th><th>상태</th><th>정산</th><th></th></tr></thead>
           <tbody id="oBody"></tbody>
         </table></div>
         <div class="empty" id="oEmpty" hidden>조건에 맞는 주문이 없습니다.</div>
@@ -172,15 +172,23 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     <!-- 탭 3 -->
     <div class="pane" id="pane-u" hidden>
       <div class="sec">
-        <div class="sec-h"><h2>유입 채널별 성과</h2>
+        <div class="sec-h"><h2>유입 채널 · 캠페인 · 소재별 성과</h2>
           <div class="seg" id="uSeg"><button class="on" data-d="0">전체</button><button data-d="7">최근 7일</button><button data-d="30">최근 30일</button><button data-d="1">오늘</button></div>
         </div>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>유입 채널 (utm_source)</th><th>캠페인 (utm_campaign)</th><th class="r">결제 시도</th><th class="r">결제 완료</th><th class="r">전환율</th><th class="r">매출</th></tr></thead>
+          <thead><tr><th>유입 채널 (utm_source)</th><th>캠페인 (utm_campaign)</th><th>소재 · 검색 키워드 (utm_content / utm_term)</th><th class="r">결제 시도</th><th class="r">결제 완료</th><th class="r">전환율</th><th class="r">매출</th></tr></thead>
           <tbody id="uBody"></tbody>
         </table></div>
         <div class="empty" id="uEmpty" hidden>이 기간의 주문이 없습니다.</div>
-        <p class="muted" style="margin-top:10px">결제 시도는 결제창에서 주문이 만들어진 건수입니다. utm 이 없는 주문은 직접 유입으로 묶습니다.</p>
+        <p class="muted" style="margin-top:10px">결제 시도는 결제창에서 주문이 만들어진 건수입니다. utm 이 없는 주문은 직접 유입(또는 파트너 추천)으로 묶습니다.</p>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><h2>광고 소재 · 검색 키워드별 결제 승패 집계</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>구분</th><th>소재 · 키워드 한글명</th><th>원본 코드 (utm_content / utm_term)</th><th class="r">결제 시도</th><th class="r">결제 완료</th><th class="r">전환율</th><th class="r">매출</th></tr></thead>
+          <tbody id="uCrBody"></tbody>
+        </table></div>
+        <div class="empty" id="uCrEmpty" hidden>집계된 광고 소재 · 검색 키워드 주문이 아직 없습니다.</div>
       </div>
     </div>
 
@@ -367,6 +375,74 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       if(!d||!d.ok) return toast((d&&d.error)||'처리하지 못했습니다.'); sel={}; toast('주문 '+d.orders+'건 · 보너스 '+d.bonuses+'건을 지급 완료로 마감했습니다'); load(); });
   };
 
+  /* ---------- UTM 한글 별칭 사전 (매체 · 캠페인 · 배너 소재) ---------- */
+  var SRC_ALIAS={
+    meta:'메타 광고 (인스타 · 페북)',
+    instagram:'인스타그램',
+    ig:'인스타그램',
+    facebook:'페이스북',
+    fb:'페이스북',
+    naver_gfa:'네이버 성과형 DA (GFA)',
+    naver:'네이버 파워링크 (검색광고)',
+    naver_sa:'네이버 파워링크 (검색광고)',
+    powerlink:'네이버 파워링크 (검색광고)',
+    google:'구글 애즈 · 유튜브',
+    google_ads:'구글 애즈',
+    youtube:'유튜브',
+    kakao:'카카오톡 · 플러스친구'
+  };
+  var MED_ALIAS={
+    paid_social:'유료 소셜',
+    display:'디스플레이 배너',
+    cpc:'검색 CPC',
+    ppc:'검색 CPC',
+    video:'영상 광고',
+    retargeting:'리타겟팅',
+    organic:'자연 유입'
+  };
+  var CAMP_ALIAS={
+    launch_79k:'79,000원 특가 런칭 배너 캠페인',
+    naver_gfa:'네이버 성과형 DA (GFA) 배너 캠페인',
+    gfa_launch_79k:'네이버 GFA · 79,000원 런칭 배너',
+    meta_sales_79k:'메타 매출 전환 · 79,000원 런칭',
+    pw_g1_speak:'네이버 파워링크 · 그룹1 (스픽/어학앱 스틸)',
+    pw_g2_inst:'네이버 파워링크 · 그룹2 (인강/강사 핀셋 스틸)',
+    pw_g3_core:'네이버 파워링크 · 그룹3 (정면 오픽 구매층)',
+    pw_g4_local:'네이버 파워링크 · 그룹4 (지역 학원 대조)',
+    pw_sublink:'네이버 파워링크 · 확장 서브링크',
+    brand_search:'네이버 브랜드검색 간판',
+    pw_brand_def:'네이버 파워링크 · 자사명 방어',
+    yt_pin_inst:'유튜브 핀셋배치 · 경쟁 인강 영상 앞/밑',
+    yt_pin_mock:'유튜브 핀셋배치 · 모의고사 영상 앞/밑',
+    google_geofence_1km:'구글/유튜브 · 주말 고사장 1km 핀셋',
+    meta_cold_f:'인스타 릴스/피드 · 원거리 여성 트랙',
+    meta_cold_m:'인스타 릴스/피드 · 원거리 남성 트랙',
+    retarget_7d:'메타/구글 GDN · 7일 미결제 가두리 추격'
+  };
+  var CONTENT_ALIAS={
+    table_v1:'소재 1 · 직각 5열 비교표',
+    receipt_v1:'소재 2 · 재응시료 영수증 79,000원',
+    diagnosis_v1:'소재 3 · AI 7문항 진단 목업',
+    sc_table_v1:'스마트채널 · 소재 1 (직각 비교표)',
+    sc_receipt_v1:'스마트채널 · 소재 2 (영수증 79,000원)',
+    sc_diagnosis_v1:'스마트채널 · 소재 3 (AI 진단 목업)',
+    banner_v1:'GFA 기본 배너 (소재 1 · 직각 비교표)'
+  };
+  function aliasOf(map,v){ var k=String(v==null?'':v).trim(); return Object.prototype.hasOwnProperty.call(map,k)?map[k]:''; }
+  function srcLabel(s,m){ var sl=aliasOf(SRC_ALIAS,s), ml=aliasOf(MED_ALIAS,m); return sl?(ml?sl+' · '+ml:sl):(ml||''); }
+  function campLabel(c){ return aliasOf(CAMP_ALIAS,c); }
+  function contentLabel(c){ return aliasOf(CONTENT_ALIAS,c); }
+  function orderUtm(o){
+    var uc=String(o.utm_content||'').trim(), ut=String(o.utm_term||'').trim();
+    if((!uc||!ut)&&o.landing_page&&o.landing_page.indexOf('?')>=0){
+      try{ var uq=new URLSearchParams(o.landing_page.split('?')[1]||'');
+        if(!uc) uc=String(uq.get('utm_content')||'').trim();
+        if(!ut) ut=String(uq.get('utm_term')||uq.get('n_keyword')||uq.get('n_query')||'').trim();
+      }catch(e){}
+    }
+    return {source:String(o.utm_source||'').trim(),medium:String(o.utm_medium||'').trim(),campaign:String(o.utm_campaign||'').trim(),content:uc,term:ut};
+  }
+
   /* ---------- 탭 2: 주문 ---------- */
   function paintO(){
     var q=$('oQ').value.trim().toLowerCase();
@@ -374,7 +450,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       if(oF==='paid'&&o.status!=='paid') return false;
       if(oF==='partner'&&!o.partner_code) return false;
       if(oF==='refunded'&&o.status!=='refunded') return false;
-      if(q&&[o.id,o.buyer_email,o.partner_code,o.coupon_code,o.buyer_phone].join(' ').toLowerCase().indexOf(q)<0) return false;
+      if(q){
+        var u=orderUtm(o);
+        var hay=[o.id,o.buyer_email,o.partner_code,o.coupon_code,o.buyer_phone,u.source,u.medium,u.campaign,u.content,u.term,srcLabel(u.source,u.medium),campLabel(u.campaign),contentLabel(u.content)].join(' ').toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
       return true;
     }).slice(0,500);
     $('oEmpty').hidden=!!os.length;
@@ -382,9 +462,21 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       var codes=[];
       if(o.partner_code) codes.push(esc(o.partner_code)+'<span class="two">'+(o.attribution_type==='manual_code'?'추천 입력':'링크 유입')+'</span>');
       if(o.coupon_code) codes.push('<span class="chip">쿠폰 '+esc(o.coupon_code)+'</span>');
+      var u=orderUtm(o), attrHtml='<span class="muted">직접 유입</span>';
+      if(u.source||u.campaign||u.content||u.term){
+        var top=srcLabel(u.source,u.medium)||u.source||campLabel(u.campaign)||u.campaign;
+        var sub=[];
+        if(u.campaign) sub.push(campLabel(u.campaign)||u.campaign);
+        if(u.content) sub.push((contentLabel(u.content)||u.content)+' ['+u.content+']');
+        if(u.term) sub.push('키워드: '+u.term);
+        attrHtml='<span class="chip">'+esc(top)+'</span>'+(sub.length?'<span class="two">'+esc(sub.join(' · '))+'</span>':'');
+      } else if(o.partner_code){
+        attrHtml='<span class="chip">파트너 추천</span><span class="two">'+esc(o.partner_code)+'</span>';
+      }
       return '<tr><td>'+dt(o.paid_at||o.created_at)+'</td><td><span class="muted">'+esc(o.id)+'</span></td><td>'+esc(o.buyer_email||'-')+'</td><td>'+esc(PLAN[o.plan]||o.plan)+'</td>'
         +'<td class="r">'+won(o.base_amount||o.amount)+'</td><td class="r">'+(o.discount_amount?'-'+won(o.discount_amount):'-')+'</td><td class="r"><b>'+won(o.amount)+'</b></td>'
         +'<td>'+(codes.length?codes.join(''):'-')+'</td>'
+        +'<td>'+attrHtml+'</td>'
         +'<td class="r">'+(o.commission_amount?won(o.commission_amount):'-')+'</td>'
         +'<td><span class="st '+esc(o.status)+'"><i></i>'+(OST[o.status]||esc(o.status))+'</span></td>'
         +'<td><span class="st '+esc(o.settlement_status)+'"><i></i>'+(SST[o.settlement_status]||esc(o.settlement_status))+'</span></td>'
@@ -401,39 +493,66 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   });
 
   /* ---------- 탭 3: 유입 채널 ---------- */
-  /* 2026-12-02 표준 캠페인 코드 → 한글 별칭 (표시 전용, 집계는 그대로) */
-  var CAMP_ALIAS={
-    pw_g1_speak:'네이버 파워링크 · 그룹1 (스픽/어학앱 스틸)',
-    pw_g2_inst:'네이버 파워링크 · 그룹2 (인강/강사 핀셋 스틸)',
-    pw_g3_core:'네이버 파워링크 · 그룹3 (정면 오픽 구매층)',
-    pw_g4_local:'네이버 파워링크 · 그룹4 (지역 학원 대조)',
-    pw_sublink:'네이버 파워링크 · 확장 서브링크',
-    brand_search:'네이버 브랜드검색 간판',
-    pw_brand_def:'네이버 파워링크 · 자사명 방어',
-    yt_pin_inst:'유튜브 핀셋배치 · 경쟁 인강 영상 앞/밑',
-    yt_pin_mock:'유튜브 핀셋배치 · 모의고사 영상 앞/밑',
-    google_geofence_1km:'구글/유튜브 · 주말 고사장 1km 핀셋',
-    meta_cold_f:'인스타 릴스/피드 · 원거리 여성 트랙',
-    meta_cold_m:'인스타 릴스/피드 · 원거리 남성 트랙',
-    retarget_7d:'메타/구글 GDN · 7일 미결제 가두리 추격'
-  };
-  function campLabel(c){ c=String(c||'').trim(); return Object.prototype.hasOwnProperty.call(CAMP_ALIAS,c)?CAMP_ALIAS[c]:''; }
   function paintU(){
     var H9=9*3600e3, from=0;
     if(uD===1) from=Math.floor((Date.now()+H9)/864e5)*864e5-H9; else if(uD) from=Date.now()-uD*864e5;
-    var g={};
+    var g={}, cr={};
     (D.orders||[]).forEach(function(o){
       if(new Date(o.created_at).getTime()<from) return;
-      var s=o.utm_source||'', c=o.utm_campaign||'';
-      if(s&&o.landing_page){ try{ var uq=new URLSearchParams((o.landing_page.split('?')[1]||'')); var uc=uq.get('utm_content'); if(uc) c=(c?c+' · ':'')+uc; }catch(e){} }
-      if(!s&&o.partner_code){ s='파트너 추천'; c=o.partner_code+(o.attribution_type==='manual_code'?' (코드입력)':' (링크유입)'); }
-      var k=s+'\u0001'+c;
-      var x=g[k]||(g[k]={s:s,c:c,uc:o.utm_source?(o.utm_campaign||''):'',t:0,p:0,r:0}); x.t++; if(o.status==='paid'){ x.p++; x.r+=o.amount||0; }
+      var u=orderUtm(o);
+      var s=u.source, m=u.medium, c=u.campaign, ct=u.content, tm=u.term;
+      if(!s&&!c&&!ct&&!tm&&o.partner_code){
+        s='partner_ref'; c=o.partner_code; ct=o.attribution_type==='manual_code'?'추천코드 직접입력':'파트너 링크유입';
+      }
+      var detailKey=ct+(tm?(ct?' | ':'')+'kw:'+tm:'');
+      var k=s+'\u0001'+m+'\u0001'+c+'\u0001'+detailKey;
+      var x=g[k]||(g[k]={s:s,m:m,c:c,ct:ct,tm:tm,t:0,p:0,r:0});
+      x.t++; if(o.status==='paid'){ x.p++; x.r+=o.amount||0; }
+
+      if(u.content){
+        var ck='c\u0001'+u.content;
+        var cx=cr[ck]||(cr[ck]={kind:'배너 소재',label:contentLabel(u.content)||u.content,raw:u.content,t:0,p:0,r:0});
+        cx.t++; if(o.status==='paid'){ cx.p++; cx.r+=o.amount||0; }
+      }
+      if(u.term){
+        var tk='t\u0001'+u.term;
+        var tx=cr[tk]||(cr[tk]={kind:'검색 키워드',label:u.term,raw:u.term,t:0,p:0,r:0});
+        tx.t++; if(o.status==='paid'){ tx.p++; tx.r+=o.amount||0; }
+      }
     });
     var rows=Object.keys(g).map(function(k){ return g[k]; }).sort(function(a,b){ return b.r-a.r||b.p-a.p||b.t-a.t; });
     $('uEmpty').hidden=!!rows.length;
     $('uBody').innerHTML=rows.map(function(x){
-      return '<tr><td>'+(x.s?esc(x.s):'<span class="muted">직접 유입</span>')+'</td><td>'+(x.c?esc(x.c)+(campLabel(x.uc)?'<div class="chip">'+esc(campLabel(x.uc))+'</div>':''):'<span class="muted">-</span>')+'</td>'
+      var sHtml;
+      if(x.s==='partner_ref') sHtml='<b>파트너 추천</b>';
+      else if(x.s){
+        var sl=srcLabel(x.s,x.m);
+        sHtml=(sl?'<b>'+esc(sl)+'</b><span class="two">'+esc(x.s+(x.m?' / '+x.m:''))+'</span>':'<b>'+esc(x.s+(x.m?' / '+x.m:''))+'</b>');
+      } else sHtml='<span class="muted">직접 유입</span>';
+
+      var cHtml;
+      if(x.s==='partner_ref') cHtml='<b>'+esc(x.c)+'</b>';
+      else if(x.c){
+        var cl=campLabel(x.c);
+        cHtml=(cl?'<b>'+esc(cl)+'</b><span class="two">'+esc(x.c)+'</span>':esc(x.c));
+      } else cHtml='<span class="muted">-</span>';
+
+      var dParts=[];
+      if(x.ct){
+        var ctl=contentLabel(x.ct);
+        dParts.push(ctl?'<b>'+esc(ctl)+'</b><span class="two">'+esc(x.ct)+'</span>':esc(x.ct));
+      }
+      if(x.tm) dParts.push('<span class="chip">키워드: '+esc(x.tm)+'</span>');
+      var dHtml=dParts.length?dParts.join(''):'<span class="muted">-</span>';
+
+      return '<tr><td>'+sHtml+'</td><td>'+cHtml+'</td><td>'+dHtml+'</td>'
+        +'<td class="r">'+n(x.t)+'</td><td class="r">'+n(x.p)+'</td><td class="r">'+(x.t?(Math.round(x.p/x.t*1000)/10).toFixed(1):'0.0')+'%</td><td class="r"><b>'+won(x.r)+'</b></td></tr>';
+    }).join('');
+
+    var crRows=Object.keys(cr).map(function(k){ return cr[k]; }).sort(function(a,b){ return b.r-a.r||b.p-a.p||b.t-a.t; });
+    $('uCrEmpty').hidden=!!crRows.length;
+    $('uCrBody').innerHTML=crRows.map(function(x){
+      return '<tr><td><span class="chip">'+esc(x.kind)+'</span></td><td><b>'+esc(x.label)+'</b></td><td><span class="muted">'+esc(x.raw)+'</span></td>'
         +'<td class="r">'+n(x.t)+'</td><td class="r">'+n(x.p)+'</td><td class="r">'+(x.t?(Math.round(x.p/x.t*1000)/10).toFixed(1):'0.0')+'%</td><td class="r"><b>'+won(x.r)+'</b></td></tr>';
     }).join('');
   }
