@@ -124,7 +124,7 @@ td.r,th.r{text-align:right}
         <div class="lk"><b>홈페이지 이동 링크</b><code id="lHome"></code><button class="btn line sm" data-copy="home">링크 복사</button></div>
         <div class="lk"><b>결제창 직행 링크</b><code id="lBuy"></code><button class="btn line sm" data-copy="buy">링크 복사</button></div>
       </div>
-      <p class="note">링크 클릭 후 7일 이내 웹 결제 시 자동으로 파트너님의 실적으로 집계됩니다</p>
+      <p class="note">링크 클릭 후 7일 이내 웹에서 [오캔 다이나믹 플러스] 결제 시 자동으로 파트너님의 실적으로 집계됩니다.<br>※ 입구 상품인 [오캔 14일 패스] 단독 결제는 추천코드 할인 및 파트너 커미션 정산 대상에서 제외됩니다. (결제창에서 14일 패스 선택 시 주력 플랜 전환 유도 스위치가 자동 노출됩니다.)</p>
     </div>
 
     <div class="sec">
@@ -165,7 +165,7 @@ td.r,th.r{text-align:right}
   'use strict';
   var C=window.OCAN_CONFIG||{}, BASE=C.BASE||'https://www.ocanspic.com', SK='ocan_partner_s1', S=null, D=null;
   var $=function(id){ return document.getElementById(id); };
-  var PLAN={dyn:'오캔 다이나믹 플러스',plus:'오캔플러스','3m':'3개월 이용권(구)'}, ATT={manual_code:'추천코드 입력',ref_link:'링크 유입'};
+  var PLAN={dyn:'오캔 다이나믹 플러스',pass14:'오캔 14일 패스',up14:'다이나믹 플러스 전환(14일)',plus:'오캔플러스(구)','3m':'3개월 이용권(구)'}, ATT={manual_code:'추천코드 입력',ref_link:'링크 유입'};
   var ST={pending:'7일 환불대기',confirmed:'정산 확정',paid_out:'지급 완료',canceled:'환불 취소',none:'-'};
   function won(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -185,8 +185,8 @@ td.r,th.r{text-align:right}
     $('hSub').textContent=(p.category==='advisor'?'일반인 자문단':p.category==='house'?'본사 프로모션 코드':'모델 부문')+(p.active?'':' · 현재 일시 중지된 코드입니다');
     $('bonus').hidden=!p.test_bonus_paid;
     $('myCode').textContent=code;
-    $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 적용됩니다';
-    $('lHome').textContent=BASE+'/?ref='+code; $('lBuy').textContent=BASE+'/buy?ref='+code;
+    $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 [오캔 다이나믹 플러스] 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 적용됩니다 (카카오 플친 쿠폰과 중복 할인 가능)';
+    $('lHome').textContent=BASE+'/?ref='+code; $('lBuy').textContent=BASE+'/start?ref='+code;
     $('kClicks').innerHTML=(s.clicks||0).toLocaleString('ko-KR')+'<i>회</i>';
     $('kPaid').innerHTML=(s.paid_count||0).toLocaleString('ko-KR')+'<i>건</i>';
     $('kPending').innerHTML=(m.pending_sum||0).toLocaleString('ko-KR')+'<i>원</i>';
@@ -217,7 +217,7 @@ td.r,th.r{text-align:right}
   $('logout').onclick=function(){ ss(null); S=null; D=null; $('lp').value=''; show(false); };
   $('refresh').onclick=function(){ if(S) load(S,false).then(function(){ toast('최신 실적으로 갱신했습니다'); }); };
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-copy]'); if(!b||!D) return; var c=D.profile.code, k=b.dataset.copy;
-    copy(k==='code'?c:k==='home'?BASE+'/?ref='+c:BASE+'/buy?ref='+c); });
+    copy(k==='code'?c:k==='home'?BASE+'/?ref='+c:BASE+'/start?ref='+c); });
   ['bName','bHolder','bAcc','bPhone'].forEach(function(id){ $(id).addEventListener('input',function(){ $('bf').dataset.dirty='1'; }); });
   $('bSave').onclick=function(){ if(!S) return; var b=this, m=$('bankMsg');
     var acc=$('bAcc').value.replace(/[^\d-]/g,''); if(!$('bName').value.trim()||!acc||!$('bHolder').value.trim()){ m.className='bad'; m.textContent='은행명 · 계좌번호 · 예금주를 모두 입력해 주세요.'; return; }

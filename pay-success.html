@@ -323,9 +323,9 @@ body.own #stage{display:none}body.own main{padding-top:15px}
         /* 2026-12-02 광고 전환: 승인 성공 직후 주문당 1회 (금액은 서버 응답 → 토스가 돌려준 amount 순서, 숫자가 아니면 보내지 않는다. 중복 방지는 tracker.js 의 ocan_conv_fired_{orderId}) */
         try{ if(window.OCAN_TRACKER&&OCAN_TRACKER.fireConversion){ var cvAmt=[d.amount,d.paidAmount,d.payment&&d.payment.amount,lic.amount,q.get('amount')].map(Number).filter(function(n){ return isFinite(n)&&n>0; })[0]; OCAN_TRACKER.fireConversion(oid,cvAmt); } }catch(e){}
         var tier=lic.tier||lic.plan;
-        var dynP=(tier==='dyn'||tier==='3m')?Promise.resolve(true):(tier==='plus')?Promise.resolve(false):(Number(q.get('amount'))===146700)?Promise.resolve(true)
-          :OC.rpc('my_license').then(function(r){ var l=r.data||{}; return l.tier==='dyn'||l.plan==='dyn'||l.plan==='3m'; }).catch(function(){ return false; });
-        dynP.then(function(isDyn){ paint(isDyn); });
+        var planP=(tier==='dyn'||tier==='3m'||tier==='up14'||tier==='up')?Promise.resolve('dyn'):(tier==='pass14'||tier==='plus')?Promise.resolve(tier):(Number(q.get('amount'))>=130000)?Promise.resolve('dyn')
+          :OC.rpc('my_license').then(function(r){ var l=r.data||{}; return (l.tier==='dyn'||l.plan==='dyn'||l.plan==='3m')?'dyn':(l.plan||'pass14'); }).catch(function(){ return 'pass14'; });
+        planP.then(function(pCode){ paint(pCode); });
       });
   }).catch(function(e){ head('no','오류가 발생했습니다',esc(e)); });
 
@@ -346,6 +346,15 @@ body.own #stage{display:none}body.own main{padding-top:15px}
       +'<p class="ow2-p">'+nm+'<br>'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일까지</p>'
       +'<p class="ow2-s">바로 로그인 하고 이용해주세요!</p>'+acts+'<span class="ow2-wm" aria-hidden="true">오캔스픽</span></div>';
   }
+  function goWebAppWithSession(e, rawUrl){
+    if(!window.OC||!OC.sb||!OC.sb.auth) return;
+    e.preventDefault();
+    OC.sb.auth.getSession().then(function(r){
+      var s=r&&r.data&&r.data.session;
+      var u=rawUrl+(s&&s.access_token&&s.refresh_token?'#at='+encodeURIComponent(s.access_token)+'&rt='+encodeURIComponent(s.refresh_token):'');
+      location.href=u;
+    }).catch(function(){ location.href=rawUrl; });
+  }
   function ow2Wire(root){
     var ua=navigator.userAgent, os=/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':null, msg=root.querySelector('#ow2Msg');
     [].forEach.call(root.querySelectorAll('.ow2-c'),function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
@@ -353,10 +362,12 @@ body.own #stage{display:none}body.own main{padding-top:15px}
       if(t==='android'&&os==='android'){ e.preventDefault(); location.href='intent://ocanspic-app.vercel.app/?src=twa#Intent;scheme=https;package=kr.co.vibivi.ocanspic;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'; return; }
       if(t==='windows'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='mac'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Mac에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
+      if(t==='web'){ goWebAppWithSession(e, a.href); return; }
       if(msg) msg.textContent=''; }; });
   }
   function owned2(l){
-    var nm=(l.tier||l.plan)==='plus'?'오캔플러스':'오캔 다이나믹 플러스';
+    var pl=l.plan||l.tier;
+    var nm=pl==='pass14'?'오캔 14일 패스':pl==='plus'?'오캔플러스':'오캔 다이나믹 플러스';
     document.body.classList.add('own'); S.innerHTML=''; B.innerHTML=ow2HTML(nm,new Date(l.ends_at),OC.HO?OC.appBack(false):null); ow2Wire(B);
     try{ localStorage.removeItem('ocan_app_handoff'); sessionStorage.removeItem('ocan_app_handoff'); }catch(e){}
   }
@@ -371,13 +382,18 @@ body.own #stage{display:none}body.own main{padding-top:15px}
     var t=setInterval(function(){ n--; var e=document.getElementById('adT'); if(e) e.textContent=String(Math.max(n,1)); if(n<=0){ clearInterval(t); OC.handoff.clear(); location.href=url; } },1000);
     document.getElementById('adGo').onclick=function(){ clearInterval(t); OC.handoff.clear(); };
   }
-  function paint(isDyn){
+  function paint(pCode){
     if(OC.HO){ appDone(); return; }
+    var isDyn=(pCode==='dyn'||pCode==='3m'||pCode==='up14'||pCode==='up');
     var mail='mailto:wichonl@vibivi.co.kr?subject=';
-    var rows='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg></span><span class="rt"><b>수강 기간 무제한 얼리기(일시정지) 안심 보험</b><span>갑자기 바빠져도 앱 설정과 오달이 상담실에서 남은 기간을 언제든 얼려두고 원하는 날 다시 이어갈 수 있습니다.</span></span></div>';
-    rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></span><span class="rt"><b>영어면접 변환 마스터북</b><span>오픽 대본을 대기업 · 외국계 영어면접 답변으로 바꿔 쓰는 오캔플러스 · 오캔 다이나믹 플러스 공통 제공 부록입니다. 앱 <b>설정 › 이용권 › 영어면접 변환 마스터북 열람 · 저장</b>에서 바로 읽고, PC 앱에서는 인쇄 · PDF 저장이 됩니다. 첫 열람 때 환불 기준 제외 안내에 동의하면 열립니다.</span></span></div>';
+    var rows='';
     if(isDyn){
-      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9.5 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 14.5 9 12 9z"/></svg></span><span class="rt"><b>응시료 장학금 50,000원</b><span>90일 이내 IH · AL 성적표와 합격 후기 1건을 <a href="'+mail+encodeURIComponent('장학금 신청 '+(oid||''))+'">wichonl@vibivi.co.kr</a> 로 보내 주시면 확인 후 지급합니다. 자세한 기준은 <a href="./terms">이용약관 제6조</a>.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg></span><span class="rt"><b>[구매자 전용 히든 혜택] 수강 기간 무제한 얼리기(일시정지)</b><span>갑자기 시험 일정이 밀리거나 바빠져도 앱 설정과 오달이 상담창에서 남은 기간을 언제든 얼려두고 원하는 날 다시 이어갈 수 있습니다.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg></span><span class="rt"><b>영어면접 변환 마스터북(PDF)</b><span>오픽 대본을 대기업 · 외국계 영어면접 답변으로 바꿔 쓰는 다이나믹 플러스 전용 부록입니다. 앱 <b>설정 · 이용권 · 영어면접 변환 마스터북 열람 · 저장</b>에서 바로 읽고, PC 앱에서는 인쇄 · PDF 저장이 됩니다. 첫 열람 때 환불 기준 제외 안내에 동의하면 열립니다.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11M12 9c-1.5-3-5-3.5-5-1.2C7 9 9.5 9 12 9zm0 0c1.5-3 5-3.5 5-1.2C17 9 14.5 9 12 9z"/></svg></span><span class="rt"><b>응시료 장학금 50,000원 페이백 &amp; 오캔토스 평생 무료 해금</b><span>90일 이내 IH · AL 성적표와 합격 후기 1건을 <a href="'+mail+encodeURIComponent('장학금 신청 '+(oid||''))+'">wichonl@vibivi.co.kr</a> 로 보내 주시면 확인 후 지급합니다(자세한 기준은 <a href="./terms">이용약관 제6조</a>). 차후 오캔토스 정식 출시 시에도 이 계정으로 평생 무료 자동 해금됩니다.</span></span></div>';
+    } else {
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="rt"><b>수강 2주 차 +7일 무료 연장권 안내</b><span>수강 8일 차부터 14일 차 사이에 앱 <b>설정 · 이용권</b> 메뉴에 <b>+7일 무료 연장권 사용하기</b> 버튼이 열립니다. 기간이 부족할 때 클릭 한 번으로 최대 21일까지 연장해 완주하세요.</span></span></div>';
+      rows+='<div class="rw"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="rt"><b>14일 이내 다이나믹 플러스 차액 전환 가능</b><span>모의고사 30회 풀세트, 오달이 무제한 첨삭, 50,000원 페이백 및 영어면접 마스터북이 필요해지면 결제 후 14일 이내에 앱 설정 · 이용권에서 차액만 결제해 총 90일 과정으로 전환할 수 있습니다.</span></span></div>';
     }
     /* 2026-11-25: 결제에 쓴 로그인 수단과 같은 계정으로 앱에 로그인하라는 안내 + 기기별 앱 설치 버튼 */
     var ua=navigator.userAgent, os=/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':null;
@@ -396,6 +412,7 @@ body.own #stage{display:none}body.own main{padding-top:15px}
     B.querySelectorAll('.dls a').forEach(function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
       if(t==='windows'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
       if(t==='mac'&&(os==='android'||os==='ios')){ e.preventDefault(); msg.textContent='Mac에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
+      if(t==='web'){ goWebAppWithSession(e, a.href); return; }
       msg.textContent=''; }; });
     /* 이번 결제에 쓴 로그인 수단과 계정을 그대로 보여 준다 */
     OC.user().then(function(u){ if(!u) return; var pv=(u.app_metadata&&u.app_metadata.provider)||'', nm={google:'Google',kakao:'카카오',apple:'Apple',email:'이메일',naver:'네이버'}[pv]||pv;

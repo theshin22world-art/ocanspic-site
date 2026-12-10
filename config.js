@@ -10,5 +10,6 @@ window.OCAN_CONFIG = {
   NAVER_WCS_ID: '',        // 네이버 공통유입/전환 스크립트 계정 ID (wcs_add["wa"] 값, 예: s_1a2b3c4d5e)
   META_PIXEL_ID: '',       // 메타(인스타그램/페이스북) 픽셀 ID (숫자)
   GOOGLE_ADS_ID: '',       // 구글 애즈 AW-XXXXXXXXX 또는 GA4 G-XXXXXXXXX 태그 ID
-  GOOGLE_CONV_LABEL: ''    // 구글 애즈 구매 전환 라벨 AW-XXXXXXXXX/YYYYYYYYYYY (GOOGLE_ADS_ID 도 함께 채워야 전환이 나갑니다)
+  GOOGLE_CONV_LABEL: '',   // 구글 애즈 구매 전환 라벨 AW-XXXXXXXXX/YYYYYYYYYYY (GOOGLE_ADS_ID 도 함께 채워야 전환이 나갑니다)
+  KAKAO_CHANNEL_URL: ''    // 카카오톡 플러스친구 채널 주소 (예: https://pf.kakao.com/_xxxx · 비워 두면 admin 통합 관제실 설정값을 자동 사용)
 };
