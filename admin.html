@@ -83,6 +83,9 @@ tr.off td{color:var(--muted)}
 .st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .st.paid i,.st.confirmed i{background:var(--accent)}.clk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2E9E5B;margin-right:5px;vertical-align:middle}.st.pending i{background:#C9A227}.st.paid_out i{background:var(--olive)}.st.refunded i,.st.canceled i,.st.failed i{background:var(--red)}
 .chip{display:inline-block;font-size:12px;font-weight:600;color:var(--sub)}
+.tier-tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.tier-tog button{height:24px;padding:0 10px;border:0;border-radius:999px;background:none;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+.tier-tog button.on{background:var(--ink);color:#fff}
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
@@ -131,7 +134,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         <div class="sec-h"><h2 id="fTitle">새 파트너 등록</h2><button class="btn line sm" id="fReset" hidden>새로 등록으로 돌아가기</button></div>
         <form class="form" id="pf" autocomplete="off">
           <div><label class="l" for="fName">이름</label><input id="fName" maxlength="60" placeholder="예: 김오캔"></div>
-          <div><label class="l" for="fCat">부문</label><select id="fCat"><option value="model">모델 부문</option><option value="advisor">일반인 자문단</option><option value="house">본사 시크릿코드</option></select></div>
+          <div><label class="l" for="fCat">부문 (개통 보너스 구분)</label><select id="fCat"><option value="model">모델 부문 (보너스 1.5만)</option><option value="student">학생 부문 (보너스 1만)</option><option value="house">본사 시크릿코드 (보너스 없음)</option></select></div>
           <div><label class="l" for="fCode">추천코드</label><div class="inline"><input id="fCode" maxlength="24" autocapitalize="characters" spellcheck="false" placeholder="영문 대문자 · 숫자"><button type="button" class="btn line sm" id="fSug">추천</button></div></div>
           <div><label class="l" for="fPin">조회 PIN</label><input id="fPin" inputmode="numeric" maxlength="6" placeholder="비우면 자동"></div>
           <div><label class="l" for="fMail">파트너 가입 이메일</label><input id="fMail" type="email" maxlength="120" placeholder="본인 코드 사용 차단 · 무료권 발급용"></div>
@@ -143,7 +146,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 
       <div class="sec">
         <div class="sec-h"><h2>파트너 목록</h2>
-          <div class="acts"><button class="btn line sm" id="csv">정산 확정분 이체용 CSV 다운로드</button><button class="btn sm" id="payDone">선택 파트너 지급완료 마감</button></div>
+          <div class="filters">
+            <div class="seg" id="pSeg"><button class="on" data-c="all">전체</button><button data-c="model">모델 (1.5만)</button><button data-c="student">학생 (1만)</button><button data-c="house">본사코드</button></div>
+            <div class="acts"><button class="btn line sm" id="csv">정산 확정분 이체용 CSV 다운로드</button><button class="btn sm" id="payDone">선택 파트너 지급완료 마감</button></div>
+          </div>
         </div>
         <div class="tbl-wrap"><table>
           <thead><tr><th><input type="checkbox" id="chkAll" aria-label="전체 선택"></th><th>파트너</th><th>부문</th><th class="r">클릭 (오늘)</th><th class="r">결제</th><th class="r">경유 매출</th><th class="r">정산 대기</th><th class="r">정산 확정</th><th class="r">지급 완료</th><th>계좌</th><th>빠른 처리</th></tr></thead>
@@ -223,9 +229,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 <script>
 (function(){
   'use strict';
-  var C=window.OCAN_CONFIG||{}, BASE=C.BASE||'https://www.ocanspic.com', SK='ocan_admin_s1', KEY='', D=null, editing=null, oF='all', uD=0, sel={};
+  var C=window.OCAN_CONFIG||{}, BASE=C.BASE||'https://www.ocanspic.com', SK='ocan_admin_s1', KEY='', D=null, editing=null, pF='all', oF='all', uD=0, sel={};
   var $=function(id){ return document.getElementById(id); };
-  var CAT={model:'모델 부문',advisor:'일반인 자문단',house:'본사 시크릿코드'};
+  var CAT={model:'모델 부문',student:'학생 부문',advisor:'학생 · 자문단',house:'본사 시크릿코드'};
+  function isStu(cat){ return cat==='student'||cat==='advisor'; }
+  function bonusTarget(cat){ return isStu(cat)?10000:(cat==='house'?0:15000); }
+  function bonusMan(v){ return (v===10000?'1만':v===15000?'1.5만':won(v)); }
   var PLAN={dyn:'다이나믹 플러스',pass14:'14일 패스',up14:'차액 전환(14일)',plus:'오캔플러스(구)','3m':'3개월(구)',up:'업그레이드(구)'};
   var OST={ready:'결제 대기',paid:'결제 완료',waiting_deposit:'입금 대기',canceled:'취소',failed:'실패',refunded:'환불됨'};
   var SST={none:'-',pending:'7일 환불대기',confirmed:'정산 확정',paid_out:'지급 완료',canceled:'커미션 취소'};
@@ -262,19 +271,33 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 
   /* ---------- 탭 1: 파트너 ---------- */
   function paintP(){
-    var ps=D.partners||[];
+    var all=D.partners||[];
+    var ps=all.filter(function(p){
+      if(pF==='model') return p.category==='model';
+      if(pF==='student') return isStu(p.category);
+      if(pF==='house') return p.category==='house';
+      return true;
+    });
     $('pEmpty').hidden=!!ps.length;
     $('pBody').innerHTML=ps.map(function(p){
-      var c=esc(p.code), bon=due(p);
+      var c=esc(p.code), bon=due(p), stu=isStu(p.category), bAmt=p.test_bonus_paid?(p.test_bonus_amount||bonusTarget(p.category)):bonusTarget(p.category);
+      var catCell=p.category==='house'
+        ?'<span class="chip">'+(CAT[p.category]||p.category)+'</span><span class="two">커미션 · 보너스 없음</span>'
+        :'<div class="tier-tog" role="group" aria-label="학생 · 모델 구분">'
+          +'<button type="button" class="'+(p.category==='model'?'on':'')+'" data-act="setCat" data-cat="model" data-code="'+c+'">모델 1.5만</button>'
+          +'<button type="button" class="'+(stu?'on':'')+'" data-act="setCat" data-cat="student" data-code="'+c+'">학생 1만</button>'
+        +'</div><span class="two">커미션 '+Math.round(p.commission_rate*1000)/10+'% · 보너스 '+bonusMan(bonusTarget(p.category))+'</span>';
+      var bonBtn=p.category==='house'?''
+        :'<button class="btn line sm'+(p.test_bonus_paid?' on':'')+'" data-act="bonus" data-code="'+c+'">'+(p.test_bonus_paid?'보너스 '+bonusMan(bAmt)+' 승인됨':'테스트 '+bonusMan(bAmt)+' 승인')+'</button>';
       return '<tr class="'+(p.active?'':'off')+'"><td><input type="checkbox" data-sel="'+c+'"'+(sel[p.code]?' checked':'')+' aria-label="선택"></td>'
         +'<td><b>'+esc(p.name)+'</b><span class="two">'+c+' · PIN '+esc(p.access_pin)+(p.active?'':' · 중지됨')+'</span></td>'
-        +'<td><span class="chip">'+(CAT[p.category]||p.category)+'</span><span class="two">'+(p.category==='house'?'커미션 없음':'커미션 '+Math.round(p.commission_rate*1000)/10+'%')+'</span></td>'
+        +'<td>'+catCell+'</td>'
         +'<td class="r">'+(p.clicks>0?'<i class="clk-dot" title="클릭 수신됨"></i>':'')+n(p.clicks)+' <span class="muted">('+n(p.today_clicks)+')</span>'+(p.last_click_at?'<span class="two">최근 '+ago(p.last_click_at)+'</span>':'')+'</td>'
         +'<td class="r">'+n(p.paid_count)+'건</td><td class="r">'+won(p.paid_amount)+'</td>'
-        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(p.confirmed_sum)+'</b>'+(bon?'<span class="two">보너스 +'+won(bon)+'</span>':'')+'</td><td class="r">'+won(p.paid_out_sum)+'</td>'
+        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(p.confirmed_sum)+'</b>'+(bon?'<span class="two">보너스 +'+won(bon)+' (실입금 '+won(net(bon))+')</span>':'')+'</td><td class="r">'+won(p.paid_out_sum)+'</td>'
         +'<td>'+(p.bank_ready?esc(p.bank_name)+'<span class="two">'+esc(p.account_holder)+'</span>':'<span class="muted">미등록</span>')+'</td>'
         +'<td class="acts">'
-          +'<button class="btn line sm'+(p.test_bonus_paid?' on':'')+'" data-act="bonus" data-code="'+c+'">'+(p.test_bonus_paid?'테스트 보너스 승인됨':'테스트 1.5만 승인')+'</button>'
+          +bonBtn
           +(p.test_bonus_paid?'<button class="btn line sm'+(p.test_bonus_settled?' on':'')+'" data-act="bonusPaid" data-code="'+c+'">'+(p.test_bonus_settled?'보너스 이체 완료':'보너스 이체 전')+'</button>':'')
           +(p.pass_state==='granted'?'<button class="btn line sm warn" data-act="revoke" data-code="'+c+'">무료권 즉시 회수</button>':'<button class="btn line sm" data-act="grant" data-code="'+c+'">30일 무료권 부여</button>')
           +'<button class="btn line sm" data-act="msg" data-code="'+c+'">안내문 복사</button>'
@@ -296,14 +319,14 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   }
   function normCode(v){ return String(v||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,24); }
   function suggest(){
-    var pre={model:'M',advisor:'A',house:'OC'}[$('fCat').value]||'M', taken={};
+    var pre={model:'M',student:'S',advisor:'A',house:'OC'}[$('fCat').value]||'M', taken={};
     (D&&D.partners||[]).forEach(function(p){ taken[p.code]=1; });
     var base=pre+'CAN', i=1, c; do{ c=base+(i<10?'0':'')+i; i++; }while(taken[c]&&i<999);
     $('fCode').value=c;
   }
   function resetForm(){ editing=null; $('pf').reset(); $('fCode').disabled=false; $('fTitle').textContent='새 파트너 등록'; $('fSave').textContent='파트너 등록'; $('fReset').hidden=true; $('formMsg').textContent=''; }
   function editForm(p){
-    editing=p.code; $('fName').value=p.name; $('fCat').value=p.category; $('fCode').value=p.code; $('fCode').disabled=true;
+    editing=p.code; $('fName').value=p.name; $('fCat').value=(p.category==='advisor'?'student':p.category); $('fCode').value=p.code; $('fCode').disabled=true;
     $('fPin').value=p.access_pin; $('fMail').value=p.partner_email||''; $('fMemo').value=p.memo||'';
     $('fTitle').textContent=p.name+' 파트너 수정'; $('fSave').textContent='수정 저장'; $('fReset').hidden=false; $('made').hidden=true; $('formMsg').textContent='';
     window.scrollTo({top:$('pane-p').offsetTop-80,behavior:'smooth'});
@@ -330,14 +353,37 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     });
   };
   $('madeCopy').onclick=function(){ copy($('madeTxt').textContent); };
+  $('pSeg').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-c]'); if(!b) return;
+    pF=b.dataset.c; [].forEach.call($('pSeg').querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+    paintP();
+  });
   $('pBody').addEventListener('change',function(e){ var c=e.target.getAttribute('data-sel'); if(c!=null){ if(e.target.checked) sel[c]=1; else delete sel[c]; $('chkAll').checked=(D.partners||[]).every(function(p){ return sel[p.code]; }); } });
-  $('chkAll').onchange=function(){ var on=this.checked; sel={}; if(on) (D.partners||[]).forEach(function(p){ sel[p.code]=1; }); paintP(); };
+  $('chkAll').onchange=function(){
+    var on=this.checked; sel={};
+    if(on) (D.partners||[]).forEach(function(p){
+      if(pF==='model'&&p.category!=='model') return;
+      if(pF==='student'&&!isStu(p.category)) return;
+      if(pF==='house'&&p.category!=='house') return;
+      sel[p.code]=1;
+    });
+    paintP();
+  };
   $('pBody').addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-act]'); if(!b) return; var p=byCode(b.dataset.code); if(!p) return; var a=b.dataset.act;
     if(a==='msg') return copy(guide(p));
     if(a==='edit') return editForm(p);
     var req;
-    if(a==='bonus'){ if(p.test_bonus_paid&&!confirm(p.name+' 님의 테스트 보너스 승인을 취소할까요?')) return; req={action:'approve_test_bonus',code:p.code,on:!p.test_bonus_paid}; }
+    if(a==='setCat'){
+      var nc=b.dataset.cat;
+      if((nc==='student'&&isStu(p.category))||(nc==='model'&&p.category==='model')) return;
+      req={action:'upsert_partner',partner:{code:p.code,category:nc}};
+    }
+    else if(a==='bonus'){
+      var amt=bonusTarget(p.category);
+      if(p.test_bonus_paid&&!confirm(p.name+' 님의 테스트 보너스 승인을 취소할까요?')) return;
+      req={action:'approve_test_bonus',code:p.code,on:!p.test_bonus_paid,amount:amt};
+    }
     else if(a==='bonusPaid') req={action:'set_bonus_settled',code:p.code,on:!p.test_bonus_settled};
     else if(a==='grant'){ if(!p.partner_email) return toast('파트너 가입 이메일을 먼저 저장해 주세요.'); if(!confirm(p.partner_email+' 계정에 다이나믹 플러스 30일 이용권을 부여할까요?')) return; req={action:'grant_partner_pass',code:p.code}; }
     else if(a==='revoke'){ if(!confirm(p.name+' 님의 무료 이용권을 지금 회수할까요?')) return; req={action:'revoke_partner_pass',code:p.code}; }

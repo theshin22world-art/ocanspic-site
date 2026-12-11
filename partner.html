@@ -114,7 +114,7 @@ td.r,th.r{text-align:right}
       <div><h1 id="hName"></h1><p class="sub" id="hSub"></p></div>
       <button class="btn line sm" id="refresh">새로고침</button>
     </div>
-    <div class="banner" id="bonus" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></svg><span>블로그 추적 파라미터 개통 테스트 통과 · 첫 축하 보너스 15,000원이 적립되었습니다</span></div>
+    <div class="banner" id="bonus" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.6"/></svg><span id="bonusTxt">블로그 추적 파라미터 개통 테스트 통과 · 첫 축하 보너스가 적립되었습니다</span></div>
 
     <div class="sec">
       <div class="sec-h"><h2>내 추천코드와 홍보 링크</h2></div>
@@ -182,8 +182,9 @@ td.r,th.r{text-align:right}
   function paint(){
     var p=D.profile, s=D.stats, m=D.settlement, code=p.code;
     $('hName').textContent=p.name+' 파트너님';
-    $('hSub').textContent=(p.category==='advisor'?'일반인 자문단':p.category==='house'?'본사 프로모션 코드':'모델 부문')+(p.active?'':' · 현재 일시 중지된 코드입니다');
+    $('hSub').textContent=((p.category==='student'||p.category==='advisor')?'학생 부문':p.category==='house'?'본사 프로모션 코드':'모델 부문')+(p.active?'':' · 현재 일시 중지된 코드입니다');
     $('bonus').hidden=!p.test_bonus_paid;
+    if(p.test_bonus_paid){ $('bonusTxt').textContent='블로그 추적 파라미터 개통 테스트 통과 · 첫 축하 보너스 '+won(p.test_bonus_amount||((p.category==='student'||p.category==='advisor')?10000:15000))+'이 적립되었습니다'; }
     $('myCode').textContent=code;
     $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 [오캔 다이나믹 플러스] 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 적용됩니다 (카카오 플친 쿠폰과 중복 할인 가능)';
     $('lHome').textContent=BASE+'/?ref='+code; $('lBuy').textContent=BASE+'/start?ref='+code;
