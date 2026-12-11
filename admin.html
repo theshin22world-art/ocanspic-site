@@ -455,7 +455,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         +'<td class="acts">'
           +bonBtn
           +(p.test_bonus_paid?'<button class="btn line sm'+(p.test_bonus_settled?' on':'')+'" data-act="bonusPaid" data-code="'+c+'">'+(p.test_bonus_settled?'보너스 이체 완료':'보너스 이체 전')+'</button>':'')
-          +(p.pass_state==='granted'?'<button class="btn line sm warn" data-act="revoke" data-code="'+c+'">무료권 즉시 회수</button>':'<button class="btn line sm" data-act="grant" data-code="'+c+'">30일 무료권 부여</button>')
+          +(p.pass_state==='granted'?'<button class="btn line sm warn" data-act="revoke" data-code="'+c+'">무료권 즉시 회수</button>':'<button class="btn line sm" data-act="grant" data-code="'+c+'">오다플 3개월 부여</button>')
           +'<button class="btn line sm" data-act="msg" data-code="'+c+'">안내문 복사</button>'
           +'<button class="btn line sm" data-act="edit" data-code="'+c+'">수정</button>'
           +'<button class="btn line sm'+(p.active?' warn':'')+'" data-act="active" data-code="'+c+'">'+(p.active?'중지':'활성')+'</button>'
@@ -541,13 +541,13 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       req={action:'approve_test_bonus',code:p.code,on:!p.test_bonus_paid,amount:amt};
     }
     else if(a==='bonusPaid') req={action:'set_bonus_settled',code:p.code,on:!p.test_bonus_settled};
-    else if(a==='grant'){ if(!p.partner_email) return toast('파트너 가입 이메일을 먼저 저장해 주세요.'); if(!confirm(p.partner_email+' 계정에 다이나믹 플러스 30일 이용권을 부여할까요?')) return; req={action:'grant_partner_pass',code:p.code}; }
+    else if(a==='grant'){ if(!p.partner_email) return toast('파트너 가입 이메일을 먼저 저장해 주세요.'); if(!confirm(p.partner_email+' 계정에 오캔 다이나믹 플러스 3개월(90일) 무료 이용권을 부여할까요?')) return; req={action:'grant_partner_pass',code:p.code}; }
     else if(a==='revoke'){ if(!confirm(p.name+' 님의 무료 이용권을 지금 회수할까요?')) return; req={action:'revoke_partner_pass',code:p.code}; }
     else if(a==='active'){ if(p.active&&!confirm(p.code+' 코드를 중지할까요? 중지하면 할인 · 실적 집계가 멈춥니다.')) return; req={action:'upsert_partner',partner:{code:p.code,active:!p.active}}; }
     if(!req) return;
     b.disabled=true;
     api(req).then(function(d){ b.disabled=false; if(!d||!d.ok) return toast((d&&d.error)||'처리하지 못했습니다.');
-      toast(a==='grant'?'30일 이용권을 부여했습니다'+(d.ends_at?' ('+dt(d.ends_at)+' 까지)':''):'처리했습니다'); load(); });
+      toast(a==='grant'?'오캔 다이나믹 플러스 3개월(90일) 이용권을 부여했습니다'+(d.ends_at?' ('+dt(d.ends_at)+' 까지)':''):'처리했습니다'); load(); });
   });
   function payTargets(){
     var ps=D.partners||[], picked=ps.filter(function(p){ return sel[p.code]; });
