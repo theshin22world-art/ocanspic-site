@@ -287,7 +287,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   function byCode(c){ return (D.partners||[]).filter(function(p){ return p.code===c; })[0]; }
   function guide(p){
     return '[오캔파트너스] '+p.name+'님 환영합니다.\n'
-      +'추천코드: '+p.code+' ([오캔 다이나믹 플러스] 전용 '+n(p.discount_amount||10000)+'원 단독 즉시 할인 · 카카오 쿠폰 중복 불가)\n'
+      +'추천코드: '+p.code+' ([오캔 다이나믹 플러스] 구매자 '+n(p.discount_amount||10000)+'원 즉시 할인 · 카카오 플친 쿠폰 중복 가능)\n'
       +'홈페이지 링크: '+BASE+'/?ref='+p.code+'\n'
       +'결제창 링크: '+BASE+'/start?ref='+p.code+'\n'
       +'실적 · 정산 조회: '+BASE+'/partner\n'

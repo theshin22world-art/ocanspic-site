@@ -185,7 +185,7 @@ td.r,th.r{text-align:right}
     $('hSub').textContent=(p.category==='advisor'?'일반인 자문단':p.category==='house'?'본사 프로모션 코드':'모델 부문')+(p.active?'':' · 현재 일시 중지된 코드입니다');
     $('bonus').hidden=!p.test_bonus_paid;
     $('myCode').textContent=code;
-    $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 [오캔 다이나믹 플러스] 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 단독 적용됩니다 (14일 패스 적용 불가 · 카카오 쿠폰과 중복 불가)';
+    $('codeNote').textContent='결제창 추천코드 입력란에 입력 시 [오캔 다이나믹 플러스] 구매자에게 '+won(p.discount_amount)+' 즉시 할인이 적용됩니다 (카카오 플친 쿠폰과 중복 할인 가능)';
     $('lHome').textContent=BASE+'/?ref='+code; $('lBuy').textContent=BASE+'/start?ref='+code;
     $('kClicks').innerHTML=(s.clicks||0).toLocaleString('ko-KR')+'<i>회</i>';
     $('kPaid').innerHTML=(s.paid_count||0).toLocaleString('ko-KR')+'<i>건</i>';

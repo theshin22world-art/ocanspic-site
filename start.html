@@ -584,10 +584,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var ME=null, REF=null, COUPON=null, SEL='card', PROMO={channel_url:C.KAKAO_CHANNEL_URL||'',coupon_hint:''};
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
   function refOff(p){ return (p==='dyn'&&REF)?REF.discount:0; }
-  function cpOff(p){
-    if(p==='dyn'&&REF) return 0;
-    return ((p==='dyn'||p==='pass14')&&COUPON&&(!COUPON.plans||COUPON.plans.indexOf(p)>=0))?COUPON.discount:0;
-  }
+  function cpOff(p){ return ((p==='dyn'||p==='pass14')&&COUPON&&(!COUPON.plans||COUPON.plans.indexOf(p)>=0))?COUPON.discount:0; }
   function fin(p){ return (p==='up'||p==='up14')?PLANS[p].amount:Math.max(1000,PLANS[p].amount-refOff(p)-cpOff(p)); }
   function dispName(u){ var m=(u&&u.user_metadata)||{}; return String(m.full_name||m.name||((u&&u.email)||'').split('@')[0]||'회원').trim(); }
   function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):(location.hostname==='www.ocanspic.com'?'https://ocanspic-app.vercel.app/':'/app/'); }
@@ -705,12 +702,10 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var tkP=(!PREVIEW&&window.OC&&OC.sb)?OC.token().catch(function(){ return null; }):Promise.resolve(null);
     return tkP.then(function(tk){ return papi({action:'validate_coupon',code:code,plan:pCheck},tk); }).then(function(d){
       if(d&&d.ok){
-        var swappedRef=false;
-        if(pid==='dyn'&&REF){ REF=null; $('refIn').value=''; refMsg('',''); swappedRef=true; }
         COUPON={code:d.code,discount:Number(d.discount_amount)||5000,label:d.label||'카카오 플러스친구 쿠폰',plans:d.allowed_plans||['pass14','dyn']};
         openAcc('cpTg','cpB',true);
         paintPlans(); paintCheckout();
-        cpMsg(COUPON.label+'이 단독 적용되어 '+won(COUPON.discount)+'이 할인됩니다.'+(swappedRef?' (추천코드와 중복 적용 불가)':''),'ok');
+        cpMsg(COUPON.label+'이 적용되어 '+won(COUPON.discount)+'이 할인됩니다.'+(pid==='dyn'&&REF?' (추천코드와 중복 할인 적용)':''),'ok');
         if(TR) TR.tag('coupon_code',d.code);
         return true;
       }
@@ -726,7 +721,6 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function applyRef(code,type,quiet){ code=normRef(code); if(!code||!C.SUPABASE_URL) return Promise.resolve(false);
     return papi({action:'validate_code',code:code,userEmail:(ME&&ME.email&&!PREVIEW)?ME.email:undefined}).then(function(d){
       if(d&&d.ok){
-        if(pid==='dyn'&&COUPON&&!quiet){ COUPON=null; $('cpIn').value=''; cpMsg('',''); }
         REF={code:d.code,discount:Number(d.discount_amount)||10000,type:type};
         openAcc('rfTg','rfB',true);
         paintPlans(); paintCheckout();
@@ -740,7 +734,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('rfTg').onclick=function(){ var on=this.getAttribute('aria-expanded')!=='true'; openAcc('rfTg','rfB',on); if(on) setTimeout(function(){ if(!$('refIn').readOnly) $('refIn').focus(); },360); };
   $('refGo').onclick=function(){ if(REF){ clearRef(); $('refIn').value=''; $('refIn').focus(); return; } var v=$('refIn').value; if(!normRef(v)){ refMsg('추천코드를 입력해 주세요.','bad'); return; } applyRef(v,'manual_code',false); };
   $('refIn').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); $('refGo').click(); } };
-  $('refSwBtn').onclick=function(){ if(COUPON){ COUPON=null; $('cpIn').value=''; cpMsg('',''); } pid='dyn'; ssPlan('dyn'); if(TR) TR.tag('plan','dyn'); history.replaceState({step:'checkout',plan:'dyn'},'',urlFor('checkout')); paintPlans(); paintCheckout(); };
+  $('refSwBtn').onclick=function(){ pid='dyn'; ssPlan('dyn'); if(TR) TR.tag('plan','dyn'); history.replaceState({step:'checkout',plan:'dyn'},'',urlFor('checkout')); paintPlans(); paintCheckout(); };
 
   /* ---------- Step 2: 요금제 ---------- */
   var CK='<svg class="ck" viewBox="0 0 16 16" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="포함"><path d="m3.5 8.3 2.8 2.8 6.2-6.2"/></svg>';
@@ -766,7 +760,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var PICK=(PLANS[rawQPlan]&&rawQPlan!=='up'&&rawQPlan!=='up14')?rawQPlan:null;
   function paintPlans(){ if(PICK){ [].forEach.call(document.querySelectorAll('.pc'),function(c){ c.classList.toggle('sel',c.classList.contains(PICK)); }); }
     $('prDyn').innerHTML=priceHTML('dyn'); $('prPass14').innerHTML=priceHTML('pass14');
-    $('moDyn').textContent='월 환산 '+won(PLANS.dyn.monthly);
+    $('moDyn').textContent='월 환산 '+won(PLANS.dyn.monthly)+' · 추천코드 + 플친 쿠폰 중복 시 최저 ₩131,700';
     $('moPass14').textContent='오픽 1회 응시료 동가 · 카카오 플친 쿠폰 단독 적용 시 ₩79,000'; }
   $('cyTg').onclick=function(){ var on=this.getAttribute('aria-checked')!=='true'; this.setAttribute('aria-checked',on?'true':'false');
     $('cyA').classList.toggle('on',!on); $('cyB').classList.toggle('on',on); $('moDyn').classList.toggle('hl',on); $('moPass14').classList.toggle('hl',on); };
@@ -806,13 +800,12 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       openAcc('rfTg','rfB',true);
       if(is14){
         refMsg('','');
-        var dynWithRef=Math.max(1000,PLANS.dyn.amount-REF.discount);
-        swTxt.textContent='보유하신 '+Number(REF.discount).toLocaleString('ko-KR')+'원 추천코드는 [오캔 다이나믹 플러스] 전용입니다. 지금 주력 플랜으로 변경 시 '+Number(dynWithRef).toLocaleString('ko-KR')+'원 즉시 할인 및 50,000원 페이백 자격이 활성화됩니다.';
+        var dynFin=fin('dyn');
+        swTxt.textContent='보유하신 '+Number(REF.discount).toLocaleString('ko-KR')+'원 추천코드는 [오캔 다이나믹 플러스] 전용입니다. 지금 주력 플랜으로 변경 시 '+Number(dynFin).toLocaleString('ko-KR')+'원'+(cOff?'(추천코드 + 플친 쿠폰 총 '+Number(REF.discount+cOff).toLocaleString('ko-KR')+'원 중복 할인)':' 즉시 할인')+' 및 50,000원 페이백 자격이 활성화됩니다.';
         sw.hidden=false;
       } else {
         sw.hidden=true;
-        if(COUPON) cpMsg('추천코드('+won(rOff)+')가 우선 단독 적용되었습니다. (플친 쿠폰과 중복 적용 불가)','ok');
-        refMsg('결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다. (추천코드 · 쿠폰 중 1종 단독 적용)','ok');
+        refMsg(cOff?'추천코드('+won(rOff)+') + 카카오 플친 쿠폰('+won(cOff)+') 중복 할인이 적용되었습니다.':'결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다. (카카오 플친 쿠폰과 중복 가능)','ok');
       }
     } else {
       inp.readOnly=false; b.textContent='적용'; b.className=''; sw.hidden=true;
@@ -832,7 +825,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var at=(TR&&TR.getValidAttr())||{}, utm={}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(at[k]) utm[k]=at[k]; });
     OC.token().then(function(tk){ if(!tk) throw new Error('로그인이 풀렸습니다. 다시 로그인해 주세요.');
       var useRef=(P.id==='dyn'&&REF)?REF:null;
-      var useCp=((P.id==='pass14'||(P.id==='dyn'&&!useRef))&&COUPON)?COUPON:null;
+      var useCp=((P.id==='dyn'||P.id==='pass14')&&COUPON)?COUPON:null;
       return papi({action:'create_order',plan:P.id,partnerCode:useRef?useRef.code:undefined,attributionType:useRef?useRef.type:undefined,couponCode:useCp?useCp.code:undefined,utm:utm,landingPage:at.landing_page||'',referrer:at.referrer||document.referrer||'',phone:tel},tk); }).then(function(d){
       if(!d||d.error||!d.orderId){ var er=(d&&d.error)||'주문 생성 실패';
         if(d&&d.reason==='user'){ pMsg(er,true); OC.sb.auth.signOut().finally(function(){ location.reload(); }); return; }
