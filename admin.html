@@ -86,6 +86,27 @@ tr.off td{color:var(--muted)}
 .tier-tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
 .tier-tog button{height:24px;padding:0 10px;border:0;border-radius:999px;background:none;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
 .tier-tog button.on{background:var(--ink);color:#fff}
+.fin-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fin-kpi{padding:16px 18px}
+.fin-kpi+.fin-kpi{border-left:1px solid var(--line)}
+.fin-kpi small{display:block;font-size:12.5px;color:var(--sub);font-weight:600}
+.fin-kpi strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.fin-kpi strong i{font-style:normal;font-size:13.5px;font-weight:650;margin-left:2px}
+.fin-kpi .subline{display:block;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.fin-pos{color:var(--olive)}
+.fin-neg{color:var(--red)}
+.bep-bar{padding:16px 0 4px}
+.bep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+.bep-track{height:10px;background:#F1F1F8;overflow:hidden}
+.bep-fill{height:100%;background:var(--ink);transition:width .25s}
+.bep-fill.ok{background:var(--olive)}
+.cash-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.in-num{height:32px;width:118px;padding:0 8px;font-size:13px;text-align:right;border:1px solid var(--line);border-radius:0;background:#fff}
+.in-txt{height:32px;width:100%;min-width:140px;padding:0 8px;font-size:13px;border:1px solid var(--line);border-radius:0;background:#fff}
+.sub-sum{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0 0;font-size:13px;color:var(--sub)}
+.sub-sum b{color:var(--ink)}
+.ext-a{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.ext-a:hover{text-decoration:underline}
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
@@ -97,9 +118,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:900px){
   main{padding:24px 16px 64px}
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}
-  .form{grid-template-columns:1fr 1fr}
+  .kpis,.fin-kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3),.fin-kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3),.fin-kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .form,.cash-grid{grid-template-columns:1fr 1fr}
   .tab{padding:0 10px;font-size:14px}
 }
 </style>
@@ -126,7 +147,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       <div class="kpi"><small>오늘 파트너 링크 총 클릭수</small><strong id="kClk">0<i>회</i></strong></div>
     </div>
 
-    <nav class="tabs"><button class="tab on" data-tab="p">파트너 관리 · 정산</button><button class="tab" data-tab="o">주문 · 환불</button><button class="tab" data-tab="u">유입 채널 분석</button><button class="tab" data-tab="c">카카오 플친 쿠폰</button></nav>
+    <nav class="tabs"><button class="tab on" data-tab="p">파트너 관리 · 정산</button><button class="tab" data-tab="o">주문 · 환불</button><button class="tab" data-tab="u">유입 채널 분석</button><button class="tab" data-tab="c">카카오 플친 쿠폰</button><button class="tab" data-tab="f">자금 · 광고 관제</button></nav>
 
     <!-- 탭 1 -->
     <div class="pane" id="pane-p">
@@ -223,6 +244,134 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         </table></div>
       </div>
     </div>
+
+    <!-- 탭 5: 자금 · 광고 관제 (광고비 vs 고정비 완전 분리) -->
+    <div class="pane" id="pane-f" hidden>
+      <div class="sec">
+        <div class="sec-h">
+          <h2>자금 · 광고 · 고정비 통합 계기판</h2>
+          <div class="filters">
+            <label class="muted" for="fnMonth" style="font-weight:600;color:var(--sub)">집계 기준월</label>
+            <input type="month" id="fnMonth" style="height:32px;width:142px;border-radius:0;font-size:13px">
+            <button type="button" class="btn line sm" id="fnReset">기본 프리셋 복원</button>
+            <button type="button" class="btn sm" id="fnSave">자금 설정 서버 저장</button>
+          </div>
+        </div>
+
+        <div class="fin-kpis">
+          <div class="fin-kpi">
+            <small>숨만 쉬어도 나가는 월 고정비</small>
+            <strong id="fkFixed">0<i>원</i></strong>
+            <span class="subline" id="fkFixedSub">구독 0원 · API 0원 · 운영 0원</span>
+          </div>
+          <div class="fin-kpi">
+            <small>켜진(ON) 월 광고비 예산 (분리 집계)</small>
+            <strong id="fkAds">0<i>원</i></strong>
+            <span class="subline" id="fkAdsSub">ON 0개 채널 · 실집행 0원</span>
+          </div>
+          <div class="fin-kpi">
+            <small id="fkPnlTitle">기준월 순손익 (매출 vs 총원가)</small>
+            <strong id="fkPnl">0<i>원</i></strong>
+            <span class="subline" id="fkPnlSub">실수령 매출 0원 · 총원가 0원</span>
+          </div>
+          <div class="fin-kpi">
+            <small>가용 현금 + 선충전 실탄 (생존 일수)</small>
+            <strong id="fkRunway">0<i>원</i></strong>
+            <span class="subline" id="fkRunwaySub">통장 0원 · 선충전 0원</span>
+          </div>
+        </div>
+
+        <div class="bep-bar">
+          <div class="bep-head">
+            <span id="fkBepLeft"><b>손익분기점(BEP) 진도</b> : 0건 / 목표 0건</span>
+            <span class="muted" id="fkBepRight">하루 평균 0.0건 결제 시 광고비 + 고정비 100% 회수</span>
+          </div>
+          <div class="bep-track"><div class="bep-fill" id="fkBepFill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h">
+          <h2>주 1회 잔액 점검 · 생명줄 API 지갑 바로가기</h2>
+          <div class="acts">
+            <a class="btn line sm" href="https://platform.deepseek.com/top_up" target="_blank" rel="noopener" style="text-decoration:none">DeepSeek 지갑 열기</a>
+            <a class="btn line sm" href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener" style="text-decoration:none">OpenAI 빌링 열기</a>
+            <a class="btn line sm" href="https://console.groq.com/settings/billing" target="_blank" rel="noopener" style="text-decoration:none">Groq 빌링 열기</a>
+            <a class="btn line sm" href="https://searchad.naver.com" target="_blank" rel="noopener" style="text-decoration:none">네이버 비즈머니</a>
+          </div>
+        </div>
+        <div class="cash-grid">
+          <div><label class="l" for="fcBank">사업 통장 현재 잔액(원)</label><input id="fcBank" inputmode="numeric" style="border-radius:0;height:36px"></div>
+          <div><label class="l" for="fcBiz">네이버 비즈머니 잔액(원)</label><input id="fcBiz" inputmode="numeric" style="border-radius:0;height:36px"></div>
+          <div><label class="l" for="fcGpre">구글 선결제 잔여액(원)</label><input id="fcGpre" inputmode="numeric" style="border-radius:0;height:36px"></div>
+          <div><label class="l" for="fcDs">DeepSeek 잔액($ USD)</label><input id="fcDs" inputmode="decimal" style="border-radius:0;height:36px"></div>
+          <div><label class="l" for="fcOa">OpenAI 백업 잔액($ USD)</label><input id="fcOa" inputmode="decimal" style="border-radius:0;height:36px"></div>
+          <div><label class="l" for="fcUnit">1건 평균 실입금 기준(원)</label><input id="fcUnit" inputmode="numeric" style="border-radius:0;height:36px"></div>
+        </div>
+        <p class="muted" style="margin-top:8px" id="fcApiWarn">매주 일요일 밤 통장 잔액과 비즈머니 숫자만 고치고 [자금 설정 서버 저장]을 누르면 PC와 스마트폰에서 동일하게 유지됩니다.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h">
+          <h2>광고비 전용 관제 (채널별 ON · 대기 스위치 · 유입 매출 · ROAS 자동 대조)</h2>
+          <div class="acts"><button type="button" class="btn line sm" id="fnAddAd">광고 채널 추가</button></div>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>상태</th>
+            <th>광고 채널명 · 과금 방식</th>
+            <th class="r">일 예산(원)</th>
+            <th class="r">30일 정액(원)</th>
+            <th class="r">월 예정 예산</th>
+            <th class="r">당월 실소진액(원)</th>
+            <th class="r">관제실 결제(매출)</th>
+            <th class="r">ROAS</th>
+            <th>비고 · 현금 유출 메모</th>
+            <th>매체</th>
+          </tr></thead>
+          <tbody id="fnAdBody"></tbody>
+        </table></div>
+        <div class="sub-sum" id="fnAdSum"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h">
+          <h2>고정비 전용 관제 (AI 구독 · 생명줄 API · 사무실/세무 분리)</h2>
+          <div class="acts"><button type="button" class="btn line sm" id="fnAddFix">고정비 항목 추가</button></div>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>상태</th>
+            <th>분류</th>
+            <th>고정비 항목명</th>
+            <th>결제일 · 방식</th>
+            <th class="r">월 고정 금액(원)</th>
+            <th>누락 방지 메모</th>
+            <th></th>
+          </tr></thead>
+          <tbody id="fnFixBody"></tbody>
+        </table></div>
+        <div class="sub-sum" id="fnFixSum"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h">
+          <h2>일회성 · 파트너 · 선택 스위치 예산 (확정 ON vs 보류 동결)</h2>
+          <div class="acts"><button type="button" class="btn line sm" id="fnAddSw">일회성 항목 추가</button></div>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>스위치</th>
+            <th>예산 항목명</th>
+            <th class="r">예상 금액(원)</th>
+            <th>집행 조건 · 사령탑 통제 메모</th>
+            <th></th>
+          </tr></thead>
+          <tbody id="fnSwBody"></tbody>
+        </table></div>
+        <div class="sub-sum" id="fnSwSum"></div>
+      </div>
+    </div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -265,7 +414,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     var k=D.kpi;
     $('kRev').innerHTML=n(k.revenue)+'<i>원</i>'; $('kPRev').innerHTML=n(k.partner_revenue)+'<i>원</i>';
     $('kCom').innerHTML=n(k.confirmed_commission)+'<i>원</i>'; $('kClk').innerHTML=n(k.today_clicks)+'<i>회</i>';
-    paintP(); paintO(); paintU(); paintC();
+    paintP(); paintO(); paintU(); paintC(); paintF();
   }
   function due(p){ return (p.test_bonus_paid&&!p.test_bonus_settled)?(p.test_bonus_amount||0):0; }
 
@@ -649,10 +798,326 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     });
   });
 
+  /* ---------- 탭 5: 자금 · 광고 관제 ---------- */
+  function curKstMonth(){
+    var d=new Date(Date.now()+9*3600e3);
+    return d.getUTCFullYear()+'-'+((d.getUTCMonth()+1<10?'0':'')+(d.getUTCMonth()+1));
+  }
+  function defaultFinance(){
+    return {
+      cash:{
+        target_month:curKstMonth(),
+        bank_balance:2300000,
+        naver_bizmoney:569149,
+        google_prepaid:200000,
+        deepseek_usd:30,
+        openai_usd:15,
+        avg_net_margin:112000
+      },
+      ads:[
+        {id:'naver_brand',name:'네이버 브랜드검색 (PC + 모바일)',billing:'30일 정액 선납 (비즈머니 기차감)',status:'on',daily:0,fixed30:1100000,actual:1100000,match:'naver_brand',memo:'30일분 선납 완료 (연말 추가 현금유출 0원 · 만기 갱신 시 110만)',url:'https://searchad.naver.com'},
+        {id:'naver_sa',name:'네이버 파워링크 (192개 구매 키워드)',billing:'비즈머니 차감 CPC',status:'on',daily:20000,fixed30:0,actual:0,match:'naver_sa',memo:'보유 비즈머니 56.9만에서 우선 차감',url:'https://searchad.naver.com'},
+        {id:'google_yt',name:'구글 유튜브 디맨드젠 (하이재킹 배너)',billing:'카드 후불 / 선결제 차감',status:'on',daily:30000,fixed30:0,actual:200000,match:'google',memo:'12/11 20만 선결제 완료 · 60만 소진 시 60만 크레딧',url:'https://ads.google.com'},
+        {id:'meta_sales',name:'메타 인스타 · 페북 매출 캠페인',billing:'카드 후불 (비씨 6213)',status:'ready',daily:30000,fixed30:0,actual:0,match:'meta',memo:'초안 100% 완료 · 게시 버튼 클릭 즉시 과금 시작',url:'https://adsmanager.facebook.com'},
+        {id:'retarget_7d',name:'7일 미결제 이탈자 가두리 리타겟팅',billing:'메타 + 구글 GDN 소액 추격',status:'ready',daily:10000,fixed30:0,actual:0,match:'retarget',memo:'트래픽 유입 48시간 뒤 가동',url:'https://adsmanager.facebook.com'},
+        {id:'naver_gfa',name:'네이버 성과형 배너 GFA (스마트채널)',billing:'비즈머니 / 카드 CPC',status:'ready',daily:20000,fixed30:0,actual:0,match:'naver_gfa',memo:'강남구청 상호 변경 승인 즉시 개통',url:'https://gfa.naver.com'}
+      ],
+      fixed:[
+        {id:'f1',group:'AI 고정구독',name:'Google AI Ultra (30TB)',pay:'매월 10일',amount:300000,active:true,memo:'네이버페이 정기결제 (사령탑 · 스토리지)'},
+        {id:'f2',group:'AI 고정구독',name:'ChatGPT Pro',pay:'매월 3일',amount:159000,active:true,memo:'네이버페이 정기결제 (API 별도)'},
+        {id:'f3',group:'AI 고정구독',name:'Claude Max',pay:'매월 24일',amount:154000,active:true,memo:'카드 6213 ($110 · VAT 포함)'},
+        {id:'f4',group:'AI 고정구독',name:'Supabase Pro + Compute',pay:'매월 9일',amount:67648,active:true,memo:'오캔스픽 실서버 DB · 엣지 함수'},
+        {id:'f5',group:'AI 고정구독',name:'미리캔버스 Pro',pay:'매월 6일',amount:14900,active:true,memo:'네이버페이 정기결제'},
+        {id:'f6',group:'AI 고정구독',name:'가비아 하이웍스 메일',pay:'매월 26일',amount:3190,active:true,memo:'vibivi.co.kr 공식 기업 메일'},
+        {id:'f7',group:'생명줄 API',name:'DeepSeek API (채점 · 오달이 채팅)',pay:'선불 충전식',amount:70000,active:true,memo:'$30 상시 유지 · $10 이하 충전 알림 필수'},
+        {id:'f8',group:'생명줄 API',name:'Groq Cloud API (음성인식 1순위)',pay:'종량제 후불',amount:28000,active:true,memo:'유료 카드 Pay-as-you-go 등록 (429 방지)'},
+        {id:'f9',group:'생명줄 API',name:'OpenAI Platform API (음성인식 백업)',pay:'자동 충전식',amount:28000,active:true,memo:'$15 유지 · $5 이하 자동충전 ON'},
+        {id:'f10',group:'생명줄 API',name:'Gemini GCP 로컬 배치 API',pay:'수동 승인제',amount:0,active:true,memo:'무단 전수 배치 스크립트 호출 금지 (0원 통제)'},
+        {id:'f11',group:'사업장 운영',name:'역삼동 수양빌딩 사무실 임대료',pay:'월 환산',amount:33000,active:true,memo:'비상주 사업장 주소지'},
+        {id:'f12',group:'사업장 운영',name:'세무 신고 앱 SSEM (셀프 신고)',pay:'매월',amount:33000,active:true,memo:'세무사 기장 대신 고정비 압축 (3.3% · 부가세)'},
+        {id:'f13',group:'사업장 운영',name:'S23 테더링 알뜰유심 · 시딩 유지',pay:'매월',amount:37000,active:true,memo:'블로그 IP 분리 회선 및 계정 유지'}
+      ],
+      switches:[
+        {id:'s1',name:'오캔파트너스 일반인 4명 완주 활동비 + 개통 보너스',amount:440000,status:'on',memo:'12월 말 14일 완주 직후 지급 (원천세 3.3% 포함)'},
+        {id:'s2',name:'파트너 실제 오픽 응시료 실비 지원 (예비 1인 기준)',amount:84000,status:'on',memo:'수험표 + 3차 후기 인증 인원만 실비 지급 (최대 4인 33.6만)'},
+        {id:'s3',name:'첫 실결제 고객(박희원님) 사용기 장학금',amount:50000,status:'on',memo:'블로그 링크 회신 당일 지급 약속분'},
+        {id:'s4',name:'특허청 상표 출원 관납료 (오캔스픽 09+41류 단독)',amount:92000,status:'on',memo:'본진 상표 우선 출원'},
+        {id:'s5',name:'강남구청 통신판매업 정기분 등록면허세 (1월 고지)',amount:40500,status:'hold',memo:'1월 중순 고지서 수령 달에만 ON 전환'},
+        {id:'s6',name:'[선택 동결] 필름메이커스 리뷰 모델 5인 선발',amount:1075000,status:'hold',memo:'일 1.7건 결제 ROAS 검증 전까지 전면 보류 (0원)'},
+        {id:'s7',name:'[선택 동결] 0단계 성적표 영점조절 유료 섭외',amount:600000,status:'hold',memo:'실결제 수험생 페이백 인증 데이터로 대체 (0원)'},
+        {id:'s8',name:'[선택 동결] 2순위 잉룸(Engroom) 상표 동시 출원',amount:92000,status:'hold',memo:'오캔스픽 손익분기점 돌파 후 집행 (0원)'}
+      ]
+    };
+  }
+  var FB=null, fbDirty=false;
+  function cloneObj(o){ return JSON.parse(JSON.stringify(o)); }
+  function numVal(v){ var x=Number(String(v==null?'':v).replace(/[^0-9.-]/g,'')); return isFinite(x)?x:0; }
+  function ensureFB(){
+    if(FB&&fbDirty) return;
+    var raw=D&&D.finance_board;
+    if(raw&&raw.cash&&Array.isArray(raw.ads)&&Array.isArray(raw.fixed)&&Array.isArray(raw.switches)){
+      FB=cloneObj(raw);
+      if(!FB.cash.target_month) FB.cash.target_month=curKstMonth();
+    } else {
+      FB=defaultFinance();
+    }
+  }
+  function orderMonthKst(o){
+    var ts=o.paid_at||o.created_at; if(!ts) return '';
+    var d=new Date(new Date(ts).getTime()+9*3600e3);
+    if(isNaN(d.getTime())) return '';
+    return d.getUTCFullYear()+'-'+((d.getUTCMonth()+1<10?'0':'')+(d.getUTCMonth()+1));
+  }
+  function matchAdKey(o){
+    var u=orderUtm(o), s=u.source.toLowerCase(), m=u.medium.toLowerCase(), c=u.campaign.toLowerCase();
+    if(c==='retarget_7d'||m==='retarget'||m==='retargeting') return 'retarget';
+    if(c==='brand_search'||m==='brand') return 'naver_brand';
+    if(s==='naver_gfa'||c.indexOf('gfa')>=0) return 'naver_gfa';
+    if(s==='naver'||s==='naver_sa'||s==='powerlink'||c.indexOf('pw_')===0) return 'naver_sa';
+    if(s==='google'||s==='google_ads'||s==='youtube'||c.indexOf('yt_')===0||c.indexOf('google_')===0) return 'google';
+    if(s==='meta'||s==='instagram'||s==='ig'||s==='facebook'||s==='fb'||c.indexOf('meta_')===0) return 'meta';
+    return '';
+  }
+  function calcAdMonthly(a){ return (Number(a.fixed30)||0)>0?(Number(a.fixed30)||0):(Number(a.daily)||0)*30; }
+  function recalcFinance(){
+    if(!FB) return;
+    var ym=FB.cash.target_month||curKstMonth();
+    var mPaid=(D&&D.orders||[]).filter(function(o){ return o.status==='paid'&&orderMonthKst(o)===ym; });
+    var grossRev=0, pgFee=0, commSum=0, byMatch={};
+    mPaid.forEach(function(o){
+      var amt=Number(o.amount)||0;
+      grossRev+=amt;
+      pgFee+=Math.round(amt*0.036);
+      commSum+=Number(o.commission_amount)||0;
+      var mk=matchAdKey(o);
+      if(mk){
+        var b=byMatch[mk]||(byMatch[mk]={cnt:0,rev:0});
+        b.cnt++; b.rev+=amt;
+      }
+    });
+    var netRev=grossRev-pgFee-commSum;
+
+    var subAi=0, subApi=0, subOps=0;
+    FB.fixed.forEach(function(f){
+      if(!f.active) return;
+      var a=Number(f.amount)||0;
+      if(f.group==='AI 고정구독') subAi+=a;
+      else if(f.group==='생명줄 API') subApi+=a;
+      else subOps+=a;
+    });
+    var fixedTot=subAi+subApi+subOps;
+
+    var adOnCnt=0, adPlanOn=0, adPlanAll=0, adActualTot=0, adMatchedRev=0;
+    FB.ads.forEach(function(a){
+      var mp=calcAdMonthly(a);
+      adPlanAll+=mp;
+      if(a.status==='on'){ adOnCnt++; adPlanOn+=mp; }
+      adActualTot+=Number(a.actual)||0;
+      var st=byMatch[a.match];
+      if(st) adMatchedRev+=st.rev;
+      var cell=$('adRev_'+a.id), roasCell=$('adRoas_'+a.id), planCell=$('adPlan_'+a.id);
+      var cnt=st?st.cnt:0, rev=st?st.rev:0;
+      var baseCost=(Number(a.actual)||0)>0?(Number(a.actual)||0):(a.status==='on'?mp:0);
+      var roas=baseCost>0?Math.round(rev/baseCost*100)+'%':'-';
+      if(planCell) planCell.innerHTML=a.status==='on'?'<b>'+won(mp)+'</b>':'<span class="muted">대기 ('+won(mp)+')</span>';
+      if(cell) cell.innerHTML=cnt>0?'<b>'+n(cnt)+'건</b> · '+won(rev):'<span class="muted">0건</span>';
+      if(roasCell) roasCell.innerHTML=baseCost>0&&rev>0?'<b>'+roas+'</b>':'<span class="muted">'+roas+'</span>';
+    });
+
+    var swOnTot=0, swHoldTot=0;
+    FB.switches.forEach(function(s){
+      var a=Number(s.amount)||0;
+      if(s.status==='on') swOnTot+=a; else swHoldTot+=a;
+    });
+
+    var totalCost=fixedTot+adPlanOn+swOnTot;
+    var pnl=netRev-totalCost;
+    var unit=Math.max(10000,Number(FB.cash.avg_net_margin)||112000);
+    var bepCnt=Math.ceil(totalCost/unit);
+    var dailyNeed=(bepCnt/30).toFixed(1);
+    var pct=bepCnt>0?Math.min(100,Math.round(mPaid.length/bepCnt*100)):0;
+
+    $('fkFixed').innerHTML=n(fixedTot)+'<i>원</i>';
+    $('fkFixedSub').textContent='구독 '+won(subAi)+' · API '+won(subApi)+' · 운영 '+won(subOps);
+    $('fkAds').innerHTML=n(adPlanOn)+'<i>원</i>';
+    $('fkAdsSub').textContent='ON '+adOnCnt+'개 채널 (전부 가동 시 '+won(adPlanAll)+') · 실소진 입력합 '+won(adActualTot);
+    $('fkPnlTitle').textContent=ym+' 순손익 (실수령 매출 vs 총원가)';
+    $('fkPnl').className=pnl>=0?'fin-pos':'fin-neg';
+    $('fkPnl').innerHTML=(pnl>=0?'+':'-')+n(Math.abs(pnl))+'<i>원</i>';
+    $('fkPnlSub').textContent='실수령 '+won(netRev)+' (결제 '+mPaid.length+'건) · 총원가 '+won(totalCost);
+
+    var bank=Number(FB.cash.bank_balance)||0, biz=Number(FB.cash.naver_bizmoney)||0, gpre=Number(FB.cash.google_prepaid)||0;
+    var totalBullets=bank+biz+gpre;
+    var dailyCashBurn=Math.max(1,Math.round((fixedTot+Math.max(0,adPlanOn-1100000)+swOnTot)/30));
+    var runwayDays=Math.floor(totalBullets/dailyCashBurn);
+    $('fkRunway').innerHTML=n(totalBullets)+'<i>원</i>';
+    $('fkRunwaySub').textContent='통장 '+won(bank)+' + 선충전 '+won(biz+gpre)+' · 매출 0원 가정 약 '+n(runwayDays)+'일 생존';
+
+    $('fkBepLeft').innerHTML='<b>'+esc(ym)+' 손익분기점(BEP) 진도</b> : 현재 <b>'+n(mPaid.length)+'건</b> / 월 목표 <b>'+n(bepCnt)+'건</b> ('+pct+'%)';
+    $('fkBepRight').textContent='하루 평균 '+dailyNeed+'건 결제 시 광고비('+won(adPlanOn)+') + 고정비('+won(fixedTot)+') + 확정예산('+won(swOnTot)+') 전액 회수';
+    var fill=$('fkBepFill'); fill.style.width=pct+'%'; fill.className='bep-fill'+(pct>=100?' ok':'');
+
+    var ds=Number(FB.cash.deepseek_usd)||0, oa=Number(FB.cash.openai_usd)||0;
+    var warns=[];
+    if(ds<10) warns.push('경고: DeepSeek 잔액이 $'+ds+' 입니다. 즉시 $30 이상 충전하세요 (채점 · 오달이 채팅 중단 위험).');
+    if(oa<5) warns.push('경고: OpenAI 백업 잔액이 $'+oa+' 입니다. $15 충전 및 자동충전을 켜세요.');
+    if(biz<100000) warns.push('주의: 네이버 비즈머니 잔액이 '+won(biz)+' 입니다. 파워링크 노출 중단 전 충전하세요.');
+    var warnEl=$('fcApiWarn');
+    if(warns.length){ warnEl.style.color='var(--red)'; warnEl.textContent=warns.join(' / '); }
+    else { warnEl.style.color=''; warnEl.textContent='생명줄 API 지갑 정상 (DeepSeek $'+ds+' · OpenAI $'+oa+') · 매주 일요일 잔액 수정 후 [자금 설정 서버 저장]을 눌러 주세요.'; }
+
+    $('fnAdSum').innerHTML='<span>켜진(ON) 월 광고비 합계: <b>'+won(adPlanOn)+'</b></span>'
+      +'<span>대기 포함 전체 풀가동 시: <b>'+won(adPlanAll)+'</b></span>'
+      +'<span>당월 실소진 입력 합계: <b>'+won(adActualTot)+'</b></span>'
+      +'<span>광고 매칭 실결제 매출('+esc(ym)+'): <b>'+won(adMatchedRev)+'</b></span>';
+
+    $('fnFixSum').innerHTML='<span>AI 고정구독 소계: <b>'+won(subAi)+'</b></span>'
+      +'<span>생명줄 API 월 예산 소계: <b>'+won(subApi)+'</b></span>'
+      +'<span>사무실 · 세무 · 시딩 소계: <b>'+won(subOps)+'</b></span>'
+      +'<span>월 총 고정 유지비: <b>'+won(fixedTot)+'</b></span>';
+
+    $('fnSwSum').innerHTML='<span>이번 달 집행 확정(ON) 합계: <b>'+won(swOnTot)+'</b></span>'
+      +'<span>동결 · 보류(0원 방어) 합계: <b>'+won(swHoldTot)+'</b></span>';
+  }
+
+  function paintF(){
+    ensureFB();
+    $('fnMonth').value=FB.cash.target_month||curKstMonth();
+    $('fcBank').value=n(FB.cash.bank_balance);
+    $('fcBiz').value=n(FB.cash.naver_bizmoney);
+    $('fcGpre').value=n(FB.cash.google_prepaid);
+    $('fcDs').value=FB.cash.deepseek_usd;
+    $('fcOa').value=FB.cash.openai_usd;
+    $('fcUnit').value=n(FB.cash.avg_net_margin);
+
+    $('fnAdBody').innerHTML=FB.ads.map(function(a,idx){
+      var on=a.status==='on', mp=calcAdMonthly(a);
+      return '<tr class="'+(on?'':'off')+'">'
+        +'<td><div class="tier-tog"><button type="button" class="'+(on?'on':'')+'" data-fn="adSt" data-i="'+idx+'" data-v="on">ON</button><button type="button" class="'+(!on?'on':'')+'" data-fn="adSt" data-i="'+idx+'" data-v="ready">대기</button></div></td>'
+        +'<td><input class="in-txt" data-fn="adName" data-i="'+idx+'" value="'+esc(a.name)+'"><span class="two">'+esc(a.billing||'일예산 / CPC')+'</span></td>'
+        +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="adDaily" data-i="'+idx+'" value="'+n(a.daily)+'"></td>'
+        +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="adFix30" data-i="'+idx+'" value="'+n(a.fixed30)+'"></td>'
+        +'<td class="r" id="adPlan_'+esc(a.id)+'">'+(on?'<b>'+won(mp)+'</b>':'<span class="muted">대기 ('+won(mp)+')</span>')+'</td>'
+        +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="adAct" data-i="'+idx+'" value="'+n(a.actual)+'"></td>'
+        +'<td class="r" id="adRev_'+esc(a.id)+'">-</td>'
+        +'<td class="r" id="adRoas_'+esc(a.id)+'">-</td>'
+        +'<td><input class="in-txt" data-fn="adMemo" data-i="'+idx+'" value="'+esc(a.memo||'')+'"></td>'
+        +'<td>'+(a.url?'<a class="ext-a" href="'+esc(a.url)+'" target="_blank" rel="noopener">열기</a> ':'')+'<button type="button" class="btn line sm warn" data-fn="adDel" data-i="'+idx+'">삭제</button></td>'
+        +'</tr>';
+    }).join('');
+
+    $('fnFixBody').innerHTML=FB.fixed.map(function(f,idx){
+      var on=!!f.active;
+      return '<tr class="'+(on?'':'off')+'">'
+        +'<td><div class="tier-tog"><button type="button" class="'+(on?'on':'')+'" data-fn="fxSt" data-i="'+idx+'" data-v="1">활성</button><button type="button" class="'+(!on?'on':'')+'" data-fn="fxSt" data-i="'+idx+'" data-v="0">중지</button></div></td>'
+        +'<td><select data-fn="fxGrp" data-i="'+idx+'" style="height:32px;width:116px;border-radius:0;font-size:12.5px;padding:0 6px">'
+          +['AI 고정구독','생명줄 API','사업장 운영'].map(function(g){ return '<option value="'+g+'"'+(f.group===g?' selected':'')+'>'+g+'</option>'; }).join('')
+        +'</select></td>'
+        +'<td><input class="in-txt" data-fn="fxName" data-i="'+idx+'" value="'+esc(f.name)+'"></td>'
+        +'<td><input class="in-txt" style="min-width:105px;width:115px" data-fn="fxPay" data-i="'+idx+'" value="'+esc(f.pay||'')+'"></td>'
+        +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="fxAmt" data-i="'+idx+'" value="'+n(f.amount)+'"></td>'
+        +'<td><input class="in-txt" data-fn="fxMemo" data-i="'+idx+'" value="'+esc(f.memo||'')+'"></td>'
+        +'<td><button type="button" class="btn line sm warn" data-fn="fxDel" data-i="'+idx+'">삭제</button></td>'
+        +'</tr>';
+    }).join('');
+
+    $('fnSwBody').innerHTML=FB.switches.map(function(s,idx){
+      var on=s.status==='on';
+      return '<tr class="'+(on?'':'off')+'">'
+        +'<td><div class="tier-tog"><button type="button" class="'+(on?'on':'')+'" data-fn="swSt" data-i="'+idx+'" data-v="on">집행 ON</button><button type="button" class="'+(!on?'on':'')+'" data-fn="swSt" data-i="'+idx+'" data-v="hold">보류 0원</button></div></td>'
+        +'<td><input class="in-txt" data-fn="swName" data-i="'+idx+'" value="'+esc(s.name)+'"></td>'
+        +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="swAmt" data-i="'+idx+'" value="'+n(s.amount)+'"></td>'
+        +'<td><input class="in-txt" data-fn="swMemo" data-i="'+idx+'" value="'+esc(s.memo||'')+'"></td>'
+        +'<td><button type="button" class="btn line sm warn" data-fn="swDel" data-i="'+idx+'">삭제</button></td>'
+        +'</tr>';
+    }).join('');
+
+    recalcFinance();
+  }
+
+  $('fnMonth').onchange=function(){ if(!FB) return; FB.cash.target_month=this.value||curKstMonth(); fbDirty=true; recalcFinance(); };
+  [['fcBank','bank_balance',1],['fcBiz','naver_bizmoney',1],['fcGpre','google_prepaid',1],['fcDs','deepseek_usd',0],['fcOa','openai_usd',0],['fcUnit','avg_net_margin',1]].forEach(function(cfg){
+    var el=$(cfg[0]);
+    el.addEventListener('input',function(){
+      if(!FB) return;
+      FB.cash[cfg[1]]=numVal(this.value);
+      fbDirty=true;
+      recalcFinance();
+    });
+    if(cfg[2]) el.addEventListener('blur',function(){ if(FB) this.value=n(FB.cash[cfg[1]]); });
+  });
+
+  $('pane-f').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button[data-fn]'); if(!b||!FB) return;
+    var act=b.dataset.fn, i=+b.dataset.i;
+    if(act==='adSt'){ FB.ads[i].status=b.dataset.v; fbDirty=true; paintF(); }
+    else if(act==='adDel'){ if(!confirm('이 광고 채널 행을 삭제할까요?')) return; FB.ads.splice(i,1); fbDirty=true; paintF(); }
+    else if(act==='fxSt'){ FB.fixed[i].active=b.dataset.v==='1'; fbDirty=true; paintF(); }
+    else if(act==='fxDel'){ if(!confirm('이 고정비 항목을 삭제할까요?')) return; FB.fixed.splice(i,1); fbDirty=true; paintF(); }
+    else if(act==='swSt'){ FB.switches[i].status=b.dataset.v; fbDirty=true; paintF(); }
+    else if(act==='swDel'){ if(!confirm('이 예산 항목을 삭제할까요?')) return; FB.switches.splice(i,1); fbDirty=true; paintF(); }
+  });
+  $('pane-f').addEventListener('input',function(e){
+    var t=e.target, fn=t&&t.dataset&&t.dataset.fn; if(!fn||!FB) return;
+    var i=+t.dataset.i; fbDirty=true;
+    if(fn==='adName') FB.ads[i].name=t.value;
+    else if(fn==='adDaily'){ FB.ads[i].daily=numVal(t.value); recalcFinance(); }
+    else if(fn==='adFix30'){ FB.ads[i].fixed30=numVal(t.value); recalcFinance(); }
+    else if(fn==='adAct'){ FB.ads[i].actual=numVal(t.value); recalcFinance(); }
+    else if(fn==='adMemo') FB.ads[i].memo=t.value;
+    else if(fn==='fxGrp'){ FB.fixed[i].group=t.value; recalcFinance(); }
+    else if(fn==='fxName') FB.fixed[i].name=t.value;
+    else if(fn==='fxPay') FB.fixed[i].pay=t.value;
+    else if(fn==='fxAmt'){ FB.fixed[i].amount=numVal(t.value); recalcFinance(); }
+    else if(fn==='fxMemo') FB.fixed[i].memo=t.value;
+    else if(fn==='swName') FB.switches[i].name=t.value;
+    else if(fn==='swAmt'){ FB.switches[i].amount=numVal(t.value); recalcFinance(); }
+    else if(fn==='swMemo') FB.switches[i].memo=t.value;
+  });
+  $('pane-f').addEventListener('focusout',function(e){
+    var t=e.target, fn=t&&t.dataset&&t.dataset.fn; if(!fn||!FB) return;
+    var i=+t.dataset.i;
+    if(fn==='adDaily') t.value=n(FB.ads[i].daily);
+    else if(fn==='adFix30') t.value=n(FB.ads[i].fixed30);
+    else if(fn==='adAct') t.value=n(FB.ads[i].actual);
+    else if(fn==='fxAmt') t.value=n(FB.fixed[i].amount);
+    else if(fn==='swAmt') t.value=n(FB.switches[i].amount);
+  });
+  $('fnAddAd').onclick=function(){
+    if(!FB) return;
+    FB.ads.push({id:'ad_'+Date.now(),name:'신규 광고 채널',billing:'일예산 과금',status:'ready',daily:10000,fixed30:0,actual:0,match:'',memo:'',url:''});
+    fbDirty=true; paintF();
+  };
+  $('fnAddFix').onclick=function(){
+    if(!FB) return;
+    FB.fixed.push({id:'fx_'+Date.now(),group:'AI 고정구독',name:'신규 고정비 항목',pay:'매월',amount:0,active:true,memo:''});
+    fbDirty=true; paintF();
+  };
+  $('fnAddSw').onclick=function(){
+    if(!FB) return;
+    FB.switches.push({id:'sw_'+Date.now(),name:'신규 일회성 예산',amount:0,status:'hold',memo:''});
+    fbDirty=true; paintF();
+  };
+  $('fnReset').onclick=function(){
+    if(!confirm('자금 · 광고 · 고정비 표를 2026-12-12 사령탑 기본 프리셋 값으로 초기화할까요?')) return;
+    FB=defaultFinance(); fbDirty=true; paintF(); toast('기본 프리셋으로 복원했습니다. 서버 저장을 눌러 확정하세요.');
+  };
+  $('fnSave').onclick=function(){
+    if(!FB) return;
+    var b=this; b.disabled=true;
+    api({action:'set_finance_board',board:FB}).then(function(d){
+      b.disabled=false;
+      if(!d||!d.ok) return toast((d&&d.error)||'자금 설정을 저장하지 못했습니다.');
+      fbDirty=false;
+      if(D) D.finance_board=d.finance_board;
+      toast('자금 · 광고 · 고정비 설정을 서버에 저장했습니다');
+    });
+  };
+
   /* ---------- 공통 ---------- */
   [].forEach.call(document.querySelectorAll('.tab'),function(t){ t.onclick=function(){
     [].forEach.call(document.querySelectorAll('.tab'),function(x){ x.classList.toggle('on',x===t); });
-    ['p','o','u','c'].forEach(function(k){ $('pane-'+k).hidden=k!==t.dataset.tab; }); }; });
+    ['p','o','u','c','f'].forEach(function(k){ $('pane-'+k).hidden=k!==t.dataset.tab; }); }; });
   $('lf').onsubmit=function(e){ e.preventDefault(); var v=$('pw').value; if(!v){ $('lockErr').textContent='비밀번호를 입력해 주세요.'; return; }
     KEY=v; $('lb').disabled=true; $('lockErr').textContent='';
     api({action:'ping'}).then(function(d){ $('lb').disabled=false; if(!d||!d.ok){ if(KEY){ lock((d&&d.error)||'열지 못했습니다.'); } return; } ss(KEY); $('pw').value=''; load(); }); };
