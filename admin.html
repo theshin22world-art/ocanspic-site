@@ -314,12 +314,19 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       <div class="sec">
         <div class="sec-h">
           <h2>광고비 전용 관제 (채널별 ON · 대기 스위치 · 유입 매출 · ROAS 자동 대조)</h2>
-          <div class="acts"><button type="button" class="btn line sm" id="fnAddAd">광고 채널 추가</button></div>
+          <div class="acts">
+            <a class="btn sm" href="https://ads.google.com/aw/campaigns" target="_blank" rel="noopener" style="text-decoration:none">구글 애즈 (401-145-5746)</a>
+            <a class="btn sm" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2235923167254430&business_id=1030832063312233" target="_blank" rel="noopener" style="text-decoration:none">메타 광고관리자</a>
+            <a class="btn sm" href="https://manage.searchad.naver.com/customers/2601577/campaigns" target="_blank" rel="noopener" style="text-decoration:none">네이버 파워링크 · 브검</a>
+            <a class="btn sm" href="https://gfa.naver.com" target="_blank" rel="noopener" style="text-decoration:none">네이버 GFA</a>
+            <button type="button" class="btn line sm" id="fnAddAd">광고 채널 추가</button>
+          </div>
         </div>
         <div class="tbl-wrap"><table>
           <thead><tr>
             <th>상태</th>
             <th>광고 채널명 · 과금 방식</th>
+            <th>애즈 바로가기</th>
             <th class="r">일 예산(원)</th>
             <th class="r">30일 정액(원)</th>
             <th class="r">월 예정 예산</th>
@@ -327,7 +334,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
             <th class="r">관제실 결제(매출)</th>
             <th class="r">ROAS</th>
             <th>비고 · 현금 유출 메모</th>
-            <th>매체</th>
+            <th>링크 · 관리</th>
           </tr></thead>
           <tbody id="fnAdBody"></tbody>
         </table></div>
@@ -815,12 +822,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         avg_net_margin:112000
       },
       ads:[
-        {id:'naver_brand',name:'네이버 브랜드검색 (PC + 모바일)',billing:'30일 정액 선납 (비즈머니 기차감)',status:'on',daily:0,fixed30:1100000,actual:1100000,match:'naver_brand',memo:'30일분 선납 완료 (연말 추가 현금유출 0원 · 만기 갱신 시 110만)',url:'https://searchad.naver.com'},
-        {id:'naver_sa',name:'네이버 파워링크 (192개 구매 키워드)',billing:'비즈머니 차감 CPC',status:'on',daily:20000,fixed30:0,actual:0,match:'naver_sa',memo:'보유 비즈머니 56.9만에서 우선 차감',url:'https://searchad.naver.com'},
-        {id:'google_yt',name:'구글 유튜브 디맨드젠 (하이재킹 배너)',billing:'카드 후불 / 선결제 차감',status:'on',daily:30000,fixed30:0,actual:200000,match:'google',memo:'12/11 20만 선결제 완료 · 60만 소진 시 60만 크레딧',url:'https://ads.google.com'},
-        {id:'meta_sales',name:'메타 인스타 · 페북 매출 캠페인',billing:'카드 후불 (비씨 6213)',status:'ready',daily:30000,fixed30:0,actual:0,match:'meta',memo:'초안 100% 완료 · 게시 버튼 클릭 즉시 과금 시작',url:'https://adsmanager.facebook.com'},
-        {id:'retarget_7d',name:'7일 미결제 이탈자 가두리 리타겟팅',billing:'메타 + 구글 GDN 소액 추격',status:'ready',daily:10000,fixed30:0,actual:0,match:'retarget',memo:'트래픽 유입 48시간 뒤 가동',url:'https://adsmanager.facebook.com'},
-        {id:'naver_gfa',name:'네이버 성과형 배너 GFA (스마트채널)',billing:'비즈머니 / 카드 CPC',status:'ready',daily:20000,fixed30:0,actual:0,match:'naver_gfa',memo:'강남구청 상호 변경 승인 즉시 개통',url:'https://gfa.naver.com'}
+        {id:'naver_brand',name:'네이버 브랜드검색 (PC + 모바일)',billing:'30일 정액 선납 (비즈머니 기차감)',status:'on',daily:0,fixed30:1100000,actual:1100000,match:'naver_brand',memo:'30일분 선납 완료 (연말 추가 현금유출 0원 · 만기 갱신 시 110만)',url:'https://manage.searchad.naver.com/customers/2601577/campaigns',btn:'네이버 애즈 진입'},
+        {id:'naver_sa',name:'네이버 파워링크 (192개 구매 키워드)',billing:'비즈머니 차감 CPC',status:'on',daily:20000,fixed30:0,actual:0,match:'naver_sa',memo:'보유 비즈머니 56.9만에서 우선 차감',url:'https://manage.searchad.naver.com/customers/2601577/campaigns',btn:'네이버 애즈 진입'},
+        {id:'google_yt',name:'구글 유튜브 디맨드젠 (하이재킹 배너)',billing:'카드 후불 / 선결제 차감',status:'on',daily:30000,fixed30:0,actual:200000,match:'google',memo:'12/11 20만 선결제 완료 · 60만 소진 시 60만 크레딧',url:'https://ads.google.com/aw/campaigns',btn:'구글 애즈 진입'},
+        {id:'meta_sales',name:'메타 인스타 · 페북 매출 캠페인',billing:'카드 후불 (비씨 6213)',status:'ready',daily:30000,fixed30:0,actual:0,match:'meta',memo:'초안 100% 완료 · 게시 버튼 클릭 즉시 과금 시작',url:'https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2235923167254430&business_id=1030832063312233',btn:'메타 애즈 진입'},
+        {id:'retarget_7d',name:'7일 미결제 이탈자 가두리 리타겟팅',billing:'메타 + 구글 GDN 소액 추격',status:'ready',daily:10000,fixed30:0,actual:0,match:'retarget',memo:'트래픽 유입 48시간 뒤 가동',url:'https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2235923167254430&business_id=1030832063312233',btn:'메타 애즈 진입'},
+        {id:'naver_gfa',name:'네이버 성과형 배너 GFA (스마트채널)',billing:'비즈머니 / 카드 CPC',status:'ready',daily:20000,fixed30:0,actual:0,match:'naver_gfa',memo:'강남구청 상호 변경 승인 즉시 개통',url:'https://gfa.naver.com',btn:'GFA 애즈 진입'}
       ],
       fixed:[
         {id:'f1',group:'AI 고정구독',name:'Google AI Ultra (30TB)',pay:'매월 10일',amount:300000,active:true,memo:'네이버페이 정기결제 (사령탑 · 스토리지)'},
@@ -852,12 +859,30 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   var FB=null, fbDirty=false;
   function cloneObj(o){ return JSON.parse(JSON.stringify(o)); }
   function numVal(v){ var x=Number(String(v==null?'':v).replace(/[^0-9.-]/g,'')); return isFinite(x)?x:0; }
+  function adDefaultUrl(id){
+    var map={
+      naver_brand:['https://manage.searchad.naver.com/customers/2601577/campaigns','네이버 애즈 진입'],
+      naver_sa:['https://manage.searchad.naver.com/customers/2601577/campaigns','네이버 애즈 진입'],
+      google_yt:['https://ads.google.com/aw/campaigns','구글 애즈 진입'],
+      meta_sales:['https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2235923167254430&business_id=1030832063312233','메타 애즈 진입'],
+      retarget_7d:['https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2235923167254430&business_id=1030832063312233','메타 애즈 진입'],
+      naver_gfa:['https://gfa.naver.com','GFA 애즈 진입']
+    };
+    return map[id]||null;
+  }
   function ensureFB(){
     if(FB&&fbDirty) return;
     var raw=D&&D.finance_board;
     if(raw&&raw.cash&&Array.isArray(raw.ads)&&Array.isArray(raw.fixed)&&Array.isArray(raw.switches)){
       FB=cloneObj(raw);
       if(!FB.cash.target_month) FB.cash.target_month=curKstMonth();
+      FB.ads.forEach(function(a){
+        var def=adDefaultUrl(a.id);
+        if(def){
+          if(!a.url||a.url==='https://searchad.naver.com'||a.url==='https://ads.google.com'||a.url==='https://adsmanager.facebook.com') a.url=def[0];
+          if(!a.btn) a.btn=def[1];
+        }
+      });
     } else {
       FB=defaultFinance();
     }
@@ -991,10 +1016,15 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     $('fcUnit').value=n(FB.cash.avg_net_margin);
 
     $('fnAdBody').innerHTML=FB.ads.map(function(a,idx){
-      var on=a.status==='on', mp=calcAdMonthly(a);
+      var on=a.status==='on', mp=calcAdMonthly(a), jumpLabel=a.btn||'애즈 바로가기';
+      var jumpBtn=a.url
+        ?'<a class="btn line sm" href="'+esc(a.url)+'" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700">'+esc(jumpLabel)+'</a>'
+          +(a.id==='retarget_7d'?' <a class="btn line sm" href="https://ads.google.com/aw/campaigns" target="_blank" rel="noopener" style="text-decoration:none">구글 애즈</a>':'')
+        :'<button type="button" class="btn line sm" data-fn="adUrl" data-i="'+idx+'">링크 입력</button>';
       return '<tr class="'+(on?'':'off')+'">'
         +'<td><div class="tier-tog"><button type="button" class="'+(on?'on':'')+'" data-fn="adSt" data-i="'+idx+'" data-v="on">ON</button><button type="button" class="'+(!on?'on':'')+'" data-fn="adSt" data-i="'+idx+'" data-v="ready">대기</button></div></td>'
         +'<td><input class="in-txt" data-fn="adName" data-i="'+idx+'" value="'+esc(a.name)+'"><span class="two">'+esc(a.billing||'일예산 / CPC')+'</span></td>'
+        +'<td>'+jumpBtn+'</td>'
         +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="adDaily" data-i="'+idx+'" value="'+n(a.daily)+'"></td>'
         +'<td class="r"><input class="in-num" inputmode="numeric" data-fn="adFix30" data-i="'+idx+'" value="'+n(a.fixed30)+'"></td>'
         +'<td class="r" id="adPlan_'+esc(a.id)+'">'+(on?'<b>'+won(mp)+'</b>':'<span class="muted">대기 ('+won(mp)+')</span>')+'</td>'
@@ -1002,7 +1032,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         +'<td class="r" id="adRev_'+esc(a.id)+'">-</td>'
         +'<td class="r" id="adRoas_'+esc(a.id)+'">-</td>'
         +'<td><input class="in-txt" data-fn="adMemo" data-i="'+idx+'" value="'+esc(a.memo||'')+'"></td>'
-        +'<td>'+(a.url?'<a class="ext-a" href="'+esc(a.url)+'" target="_blank" rel="noopener">열기</a> ':'')+'<button type="button" class="btn line sm warn" data-fn="adDel" data-i="'+idx+'">삭제</button></td>'
+        +'<td><button type="button" class="btn line sm" data-fn="adUrl" data-i="'+idx+'">주소변경</button> <button type="button" class="btn line sm warn" data-fn="adDel" data-i="'+idx+'">삭제</button></td>'
         +'</tr>';
     }).join('');
 
@@ -1051,6 +1081,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     var b=e.target.closest&&e.target.closest('button[data-fn]'); if(!b||!FB) return;
     var act=b.dataset.fn, i=+b.dataset.i;
     if(act==='adSt'){ FB.ads[i].status=b.dataset.v; fbDirty=true; paintF(); }
+    else if(act==='adUrl'){
+      var u=prompt('이 광고 채널의 애즈 관리자 바로가기 URL을 입력해 주세요.', FB.ads[i].url||'https://');
+      if(u===null) return;
+      FB.ads[i].url=u.trim(); fbDirty=true; paintF();
+    }
     else if(act==='adDel'){ if(!confirm('이 광고 채널 행을 삭제할까요?')) return; FB.ads.splice(i,1); fbDirty=true; paintF(); }
     else if(act==='fxSt'){ FB.fixed[i].active=b.dataset.v==='1'; fbDirty=true; paintF(); }
     else if(act==='fxDel'){ if(!confirm('이 고정비 항목을 삭제할까요?')) return; FB.fixed.splice(i,1); fbDirty=true; paintF(); }
@@ -1085,7 +1120,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   });
   $('fnAddAd').onclick=function(){
     if(!FB) return;
-    FB.ads.push({id:'ad_'+Date.now(),name:'신규 광고 채널',billing:'일예산 과금',status:'ready',daily:10000,fixed30:0,actual:0,match:'',memo:'',url:''});
+    FB.ads.push({id:'ad_'+Date.now(),name:'신규 광고 채널',billing:'일예산 과금',status:'ready',daily:10000,fixed30:0,actual:0,match:'',memo:'',url:'https://ads.google.com/aw/campaigns',btn:'애즈 바로가기'});
     fbDirty=true; paintF();
   };
   $('fnAddFix').onclick=function(){
