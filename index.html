@@ -282,16 +282,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* 휴대폰 브라�
 .oh .totop i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
 .oh .totop svg{transition:transform .3s}
 .oh .totop:hover i svg{transform:translateY(-2px)}
-/* 사업자 정보 (footer.foot) : ocanspic-home 의 .biz 톤 */
-footer.foot{background:#fff;color:#9aa0ab;padding:clamp(28px,3vw,44px) var(--pad) clamp(20px,2.4vw,32px);margin-top:max(10px,calc(var(--pad) * .3));font-family:var(--font)}
-footer.foot .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
-footer.foot .in>b{color:#8b919c}
-footer.foot .in>a{color:#9aa0ab;text-decoration:none}
-footer.foot .in>a:hover{color:#5b6775}
-footer.foot .biz{display:block;width:100%;margin-top:14px;font-size:14px;line-height:1.95}
-footer.foot .biz>span{margin-right:16px}
-footer.foot .biz a{color:inherit}
-footer.foot .cp{display:block;width:100%;margin-top:6px;font-size:14px}
+/* 사업자 정보 (footer.foot) : 토스페이먼츠형 정돈 위계 · 명시적 px 하드락 */
+footer.foot{background:#FFFFFF;color:#6B7684;padding:44px 24px 52px;margin-top:12px;font-family:var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+footer.foot .in{max-width:1040px;margin:0 auto;display:block}
+footer.foot .ft-groups{display:flex;gap:84px;align-items:flex-start}
+footer.foot .ft-h{margin:0 0 10px;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-0.2px;color:#333D4B}
+footer.foot .ft-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+footer.foot .ft-ul li{font-size:13px;font-weight:400;line-height:1.55;letter-spacing:-0.15px;color:#6B7684}
+footer.foot .ft-ul a{color:#6B7684;text-decoration:none;transition:color .16s ease}
+footer.foot .ft-ul a:hover{color:#333D4B}
+footer.foot .ft-corp{margin-top:34px;padding-top:26px;border-top:1px solid #F2F4F6}
+footer.foot .ft-copy{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-0.2px;color:#333D4B}
+footer.foot .ft-biz{font-size:12px;font-weight:400;line-height:1.72;letter-spacing:-0.1px;color:#8B95A1}
+footer.foot .ft-biz p{margin:0}
+footer.foot .ft-biz a{color:#8B95A1;text-decoration:none}
+footer.foot .ft-biz a:hover{color:#4E5968;text-decoration:underline}
+footer.foot .ft-sep{display:inline-block;margin:0 6px;color:#D1D6DB;font-style:normal}
+footer.foot .ft-terms{margin-top:22px}
+footer.foot .ft-terms-btn{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font-family:inherit;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-0.2px;color:#333D4B;cursor:pointer}
+footer.foot .ft-terms-btn svg{width:12px;height:12px;stroke:#8B95A1;transition:transform .18s ease;flex:0 0 auto}
+footer.foot .ft-terms-btn[aria-expanded="false"] svg{transform:rotate(-90deg)}
+footer.foot .ft-terms-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;line-height:1.5;letter-spacing:-0.1px}
+footer.foot .ft-terms-links[hidden]{display:none!important}
+footer.foot .ft-terms-links a{color:#8B95A1;text-decoration:none;transition:color .16s ease}
+footer.foot .ft-terms-links a:hover{color:#333D4B}
+footer.foot .ft-terms-links a.em{color:#4E5968;font-weight:600}
+footer.foot .ft-channels{margin-top:20px;display:flex;align-items:center;gap:10px}
+footer.foot .ft-ch{width:34px;height:34px;border-radius:50%;background:#B0B8C1;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background-color .16s ease}
+footer.foot .ft-ch:hover{background:#8B95A1}
 
 /* ---------- 중간 폭 ---------- */
 @media (max-width:1199px){
@@ -364,7 +382,18 @@ footer.foot .cp{display:block;width:100%;margin-top:6px;font-size:14px}
   .oh .sc-panel.dv .sc-body p{font-size:calc(13px + 1pt)}
   .oh .sc-tx .sc-body{margin-top:10px;padding-top:10px}
   .oh .foot-b{flex-direction:column;align-items:flex-start}
-  footer.foot .biz>span{display:block;margin-right:0}
+  footer.foot{padding:32px 20px 44px;margin-top:8px}
+  footer.foot .ft-groups{flex-direction:column;gap:24px}
+  footer.foot .ft-h{font-size:13px;margin-bottom:8px}
+  footer.foot .ft-ul{gap:6px}
+  footer.foot .ft-ul li{font-size:12.5px}
+  footer.foot .ft-corp{margin-top:28px;padding-top:0;border-top:0}
+  footer.foot .ft-copy{font-size:13.5px;margin-bottom:9px}
+  footer.foot .ft-biz{font-size:11.5px;line-height:1.68}
+  footer.foot .ft-terms{margin-top:22px}
+  footer.foot .ft-terms-btn{font-size:12.5px}
+  footer.foot .ft-terms-links{font-size:11.5px;gap:8px 18px}
+  footer.foot .ft-channels{margin-top:18px}
 }
 @media (max-width:399px){
   .oh .dlb{gap:8px}
@@ -847,15 +876,65 @@ footer.foot .cp{display:block;width:100%;margin-top:6px;font-size:14px}
   <div class="foot-b"><a class="totop" href="#top">맨 위로 <i><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
 </section>
 </div>
-<footer class="foot"><div class="in">
-  <b>오캔스픽 · OCansPic</b>
-  <a href="terms">이용약관</a><a href="privacy">개인정보처리방침</a><a href="https://www.vibivi.co.kr/engroom">영어 일기 앱 Engroom</a><a href="mailto:wichonl@vibivi.co.kr">문의하기</a>
-  <span class="cp biz">
-    <span>상호 바이비바이 사이언스랩 (ViBiVi Science Lab)</span><span>대표 전유진</span><span>사업자등록번호 321-47-00921</span><span>통신판매업신고 2023-서울강남-03393</span><br>
-    <span>서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩)</span><span>대표 이메일 <a href="mailto:wichonl@vibivi.co.kr" style="text-decoration:underline">wichonl@vibivi.co.kr</a></span><span>대표 전화 010-7107-0246</span><span><a href="https://www.vibivi.co.kr/" style="text-decoration:underline">vibivi.co.kr</a></span>
-  </span>
-  <span class="cp">© 2026 ViBiVi Science Lab. All rights reserved.</span>
+<footer class="foot" id="siteFoot"><div class="in">
+  <div class="ft-groups">
+    <div class="ft-col">
+      <h3 class="ft-h">고객센터</h3>
+      <ul class="ft-ul">
+        <li><a href="tel:010-7107-0246">전화: 010-7107-0246</a></li>
+        <li><a href="mailto:wichonl@vibivi.co.kr">이메일: wichonl@vibivi.co.kr</a></li>
+        <li><a data-pf-link href="https://pf.kakao.com/_FJPxeX" target="_blank" rel="noopener">1:1 카카오톡 채널 상담</a></li>
+        <li><a href="mailto:wichonl@vibivi.co.kr">이메일 문의하기</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h3 class="ft-h">서비스</h3>
+      <ul class="ft-ul">
+        <li><a href="textbook">오캔오픽 2주스퍼트 교재구성</a></li>
+        <li><a href="#launch">앱 · PC 프로그램 다운로드</a></li>
+        <li><a href="https://www.vibivi.co.kr/engroom" target="_blank" rel="noopener">영어 일기 앱 Engroom</a></li>
+        <li><a href="https://www.vibivi.co.kr/" target="_blank" rel="noopener">ViBiVi Science Lab</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-corp">
+    <p class="ft-copy">Copyright © 2026 ViBiVi Science Lab. All Rights Reserved</p>
+    <div class="ft-biz">
+      <p>사업자등록번호 : 321-47-00921<i class="ft-sep" aria-hidden="true">|</i>대표 : 전유진</p>
+      <p>상호 : 바이비바이 사이언스랩 (ViBiVi Science Lab)<i class="ft-sep" aria-hidden="true">|</i>통신판매업신고번호 : 제2023-서울강남-03393호</p>
+      <p>대표 이메일 : <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a><i class="ft-sep" aria-hidden="true">|</i>대표 전화 : 010-7107-0246</p>
+      <p>서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩)</p>
+    </div>
+  </div>
+  <div class="ft-terms">
+    <button type="button" class="ft-terms-btn" id="ftTermsBtn" aria-expanded="true" aria-controls="ftTermsLinks">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+      <span>오캔스픽 기본약관</span>
+    </button>
+    <div class="ft-terms-links" id="ftTermsLinks">
+      <a href="terms">서비스 이용약관</a>
+      <a href="privacy" class="em">개인정보 처리방침</a>
+      <a href="delete-account">계정 및 데이터 삭제 안내</a>
+    </div>
+  </div>
+  <div class="ft-channels">
+    <a class="ft-ch" data-pf-link href="https://pf.kakao.com/_FJPxeX" target="_blank" rel="noopener" aria-label="오캔스픽 카카오톡 채널">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M12 4.2c-4.97 0-9 3.16-9 7.05 0 2.52 1.69 4.73 4.23 5.97l-.92 3.35c-.08.28.24.51.49.34l3.98-2.65c.4.04.81.06 1.22.06 4.97 0 9-3.16 9-7.07 0-3.89-4.03-7.05-9-7.05z"/><text x="12" y="13.1" text-anchor="middle" fill="#B0B8C1" font-size="4.8" font-weight="800" font-family="Pretendard,Arial,sans-serif" letter-spacing="-0.2">TALK</text></svg>
+    </a>
+    <a class="ft-ch" href="mailto:wichonl@vibivi.co.kr" aria-label="대표 이메일 문의">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+    </a>
+    <a class="ft-ch" href="https://www.vibivi.co.kr/" target="_blank" rel="noopener" aria-label="ViBiVi Science Lab 공식 웹사이트">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.5 2.4 3.9 5.6 3.9 9s-1.4 6.6-3.9 9c-2.5-2.4-3.9-5.6-3.9-9S9.5 5.4 12 3z"/></svg>
+    </a>
+  </div>
 </div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('ftTermsBtn'), box=document.getElementById('ftTermsLinks');
+  if(btn&&box){ btn.addEventListener('click',function(){ var open=btn.getAttribute('aria-expanded')==='true'; btn.setAttribute('aria-expanded',String(!open)); box.hidden=open; }); }
+})();
+</script>
 <script>
 (function(){
   var box=document.getElementById('launch'); if(!box) return;
@@ -998,9 +1077,9 @@ footer.foot .cp{display:block;width:100%;margin-top:6px;font-size:14px}
   function ss(k,v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){ return null; } }
   /* 하단 탭: 처음부터 보임 · 요금제나 맨 아래 설치 화면이 보이면 숨김 · 자정까지 카운트다운 */
   var bar=document.getElementById('ocBar'), hide={};
-  function paint(){ var on=!hide.p&&!hide.b; bar.classList.toggle('show',on); bar.setAttribute('aria-hidden',String(!on)); }
+  function paint(){ var on=!hide.p&&!hide.b&&!hide.f; bar.classList.toggle('show',on); bar.setAttribute('aria-hidden',String(!on)); }
   if('IntersectionObserver' in window){
-    [['p','pricing'],['b','launch']].forEach(function(x){ var t=document.getElementById(x[1]); if(t) new IntersectionObserver(function(es){ es.forEach(function(e){ hide[x[0]]=e.isIntersecting; paint(); }); }).observe(t); });
+    [['p','pricing'],['b','launch'],['f','siteFoot']].forEach(function(x){ var t=document.getElementById(x[1]); if(t) new IntersectionObserver(function(es){ es.forEach(function(e){ hide[x[0]]=e.isIntersecting; paint(); }); }).observe(t); });
   }
   function p2(n){ return (n<10?'0':'')+n; }
   var cd=document.getElementById('ocCd');
