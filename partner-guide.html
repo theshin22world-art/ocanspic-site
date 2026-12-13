@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오캔파트너스 1기 공식 활동 안내서 | OCansPic.</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #F7F8FA;
+    color: #181A20;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: -0.3px;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #E6E8EC;
+  }
+  .top-in {
+    max-width: 760px;
+    margin: 0 auto;
+    height: 60px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    color: #20213B;
+  }
+  .brand i {
+    font-style: normal;
+    color: #98D84E;
+  }
+  .top-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #20213B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 88px;
+  }
+
+  .hero {
+    background: #FFFFFF;
+    padding: 34px 28px 30px;
+    box-shadow: 0 2px 14px rgba(17, 19, 28, 0.06), 0 0 1px rgba(17, 19, 28, 0.08);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6E52AE 0%, #98D84E 100%);
+  }
+  .hero-tag {
+    display: inline-block;
+    height: 26px;
+    line-height: 26px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #181A20;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 27px;
+    line-height: 36px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #181A20;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 15px;
+    line-height: 24px;
+    color: #4E5260;
+  }
+  .hero p b {
+    color: #181A20;
+    background: linear-gradient(transparent 58%, #FFF29C 58%);
+    padding: 0 2px;
+  }
+
+  .sec {
+    background: #FFFFFF;
+    padding: 28px;
+    box-shadow: 0 2px 14px rgba(17, 19, 28, 0.06), 0 0 1px rgba(17, 19, 28, 0.08);
+    margin-bottom: 18px;
+  }
+  .sec-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #ECEEF2;
+  }
+  .sec-hd h2 {
+    font-size: 19px;
+    line-height: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #181A20;
+  }
+  .sec-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: #6E52AE;
+    letter-spacing: 0.4px;
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .b-card {
+    background: #FAF8F3;
+    border: 0.75px solid #E2E2E2;
+    padding: 18px;
+  }
+  .b-card.wide {
+    grid-column: 1 / -1;
+  }
+  .b-label {
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 700;
+    color: #6E52AE;
+    margin-bottom: 6px;
+  }
+  .b-val {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 800;
+    color: #181A20;
+    margin-bottom: 6px;
+  }
+  .b-desc {
+    font-size: 13.5px;
+    line-height: 21px;
+    color: #555968;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .step-item {
+    border-bottom: 1px solid #ECEEF2;
+    padding-bottom: 16px;
+  }
+  .step-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .step-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #20213B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .step-when {
+    font-size: 13px;
+    font-weight: 700;
+    color: #6E52AE;
+  }
+  .step-title {
+    font-size: 16.5px;
+    line-height: 24px;
+    font-weight: 800;
+    color: #181A20;
+    margin-bottom: 8px;
+  }
+  .step-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-ul li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 14px;
+    line-height: 22px;
+    color: #383C4A;
+  }
+  .step-ul li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    font-weight: 800;
+    color: #181A20;
+  }
+
+  .app-box {
+    margin-top: 16px;
+    background: #FAF8F3;
+    border: 0.75px solid #E2E2E2;
+    padding: 18px;
+  }
+  .app-box h3 {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 800;
+    color: #181A20;
+    margin-bottom: 8px;
+  }
+  .app-box p {
+    font-size: 13.5px;
+    line-height: 21px;
+    color: #4E5260;
+    margin-bottom: 10px;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 0;
+    background: #20213B;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.lime {
+    background: #98D84E;
+    color: #181A20;
+  }
+  .pill-btn.outline {
+    background: #FFFFFF;
+    color: #20213B;
+    border: 1px solid #D0D4DC;
+  }
+
+  .copy-box {
+    background: #FAF8F3;
+    border: 0.75px solid #E2E2E2;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .copy-txt {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 700;
+    color: #181A20;
+  }
+
+  .tip-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tip-list li {
+    font-size: 14px;
+    line-height: 22px;
+    color: #383C4A;
+    padding-left: 14px;
+    position: relative;
+  }
+  .tip-list li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    font-weight: 800;
+  }
+
+  .cta-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .foot {
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 20px;
+    color: #7A7F8E;
+    margin-top: 26px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 26px 20px 24px; }
+    .hero h1 { font-size: 23px; line-height: 31px; }
+    .sec { padding: 22px 20px; }
+    .benefit-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">OCansPic<i>.</i></div>
+      <span class="top-badge">오캔파트너스 1기 공식 가이드</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-tag">STUDENT COHORT 01 · WELCOME GUIDE</span>
+      <h1>오캔파트너스 1기 합격을 축하합니다</h1>
+      <p>
+        딱딱한 광고 숙제 대신, 직접 오달이 14일 코칭으로 오픽을 공부하면서 느낀 <b>솔직한 경험담과 변화</b>를 기록하는 공식 서포터즈 프로그램입니다. 활동 혜택과 14일 진행 순서를 아래 한 장으로 확인해 주세요.
+      </p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-hd">
+        <h2>파트너님께 드리는 5가지 공식 혜택</h2>
+        <span class="sec-num">BENEFITS 01 ~ 05</span>
+      </div>
+      <div class="benefit-grid">
+        <div class="b-card">
+          <div class="b-label">01 · 프리미엄 수강권 무상 지원</div>
+          <div class="b-val">다이나믹 플러스 90일권 무료</div>
+          <div class="b-desc">정가 146,700원 풀트랙 이용권(실전 AI 모의고사 30회 · 오달이 무제한 질문)과 대기업 · 외국계 영어면접 변환 마스터북(PDF)을 모두 무료로 열어드립니다.</div>
+        </div>
+        <div class="b-card">
+          <div class="b-label">02 · 14일 필수 활동 완주 리워드</div>
+          <div class="b-val">활동비 110,000원 + 보증금 전액 환급</div>
+          <div class="b-desc">완주 활동비 100,000원과 링크 개통 보너스 10,000원(3.3% 원천세 공제 후 106,370원)에 예치 보증금 20,000원을 더해 <b>총 126,370원</b>을 지급합니다.</div>
+        </div>
+        <div class="b-card">
+          <div class="b-label">03 · 무제한 추천 수익 쉐어</div>
+          <div class="b-val">결제 확정 건마다 실결제액의 10%</div>
+          <div class="b-desc">파트너 전용 추천코드 입력 시 구매자에게는 다이나믹 플러스 10,000원 즉시 할인(플친 쿠폰 중복 가능)이 적용되고, 파트너님께는 10%가 계속 정산됩니다.</div>
+        </div>
+        <div class="b-card">
+          <div class="b-label">04 · 실제 오픽 응시료 전액 지원 (선택)</div>
+          <div class="b-val">점수 무관 응시료 84,000원 추가 지원</div>
+          <div class="b-desc">개통 후 60일 이내 실제 오픽 정기시험을 치르고 수험표 인증과 블로그 실전 응시 후기(3번째 글)를 남기시면 성적과 무관하게 응시료 전액을 지원합니다.</div>
+        </div>
+        <div class="b-card wide">
+          <div class="b-label">05 · 공식 이력 및 실시간 투명 정산</div>
+          <div class="b-val">오캔파트너스 1기 수료 확인서 발급 & 전용 파트너 대시보드 제공</div>
+          <div class="b-desc">필수 활동 완주 시 공식 수료 확인서를 발급해 드리며, 내 링크 클릭수와 적립 수익은 파트너 전용 대시보드(ocanspic.com/partner)에서 실시간으로 투명하게 조회하실 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-hd">
+        <h2>전체 진행 순서 (딱 3단계만 기억하세요)</h2>
+        <span class="sec-num">14-DAY ROADMAP</span>
+      </div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-top">
+            <span class="step-pill">STEP 01</span>
+            <span class="step-when">시작 세팅 · 이용권 즉시 개통</span>
+          </div>
+          <div class="step-title">전자서명 · 환급형 보증금 예치 · 최신 v1.7.9 앱 홈 화면 설치</div>
+          <ul class="step-ul">
+            <li>카카오톡으로 발송되는 <b>모두싸인 간편 활동 합의서</b>에 휴대폰으로 서명해 주세요.</li>
+            <li>무료 수강권만 수령 후 연락이 두절되는 노쇼 방지를 위한 <b>예치 보증금 20,000원</b>을 안내 계좌로 입금해 주세요. (14일 필수 활동 완주 시 1원도 공제 없이 100% 전액 환급됩니다.)</li>
+            <li>아래 최신 파트너 전용 앱에서 카카오 또는 구글로 3초 가입 후 <b>가입하신 이메일 주소</b>를 공식 카톡 채널에 남겨주시면 즉시 90일 이용권과 전용 추천코드를 세팅해 드립니다.</li>
+          </ul>
+          <div class="app-box">
+            <h3>스마트폰 · PC 최신 v1.7.9 설치 방법 (중요)</h3>
+            <p>현재 앱스토어 · 플레이스토어는 대규모 리뉴얼 버전 심사 반영 중이므로 스토어 구버전을 받지 마시고, 아래 1기 전용 최신 웹앱 주소를 기본 브라우저(아이폰 Safari · 갤럭시 Chrome/삼성인터넷)로 열어 <b>[홈 화면에 추가]</b> 를 눌러 설치해 주세요. 주소창 없는 풀스크린 정식 앱으로 작동하며 PC 버전과도 100% 연동됩니다.</p>
+            <div class="cta-bar">
+              <a class="pill-btn" href="https://ocanspic-app.vercel.app" target="_blank">최신 모바일 앱 열기 (ocanspic-app.vercel.app)</a>
+              <a class="pill-btn outline" href="https://www.ocanspic.com" target="_blank">PC · Mac 버전 다운로드 (공식 홈페이지)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top">
+            <span class="step-pill">STEP 02</span>
+            <span class="step-when">이용권 개통 후 4일 이내</span>
+          </div>
+          <div class="step-title">첫 진단 모의고사(Before) 응시 + 네이버 블로그 첫 번째 글 1편</div>
+          <ul class="step-ul">
+            <li>앱에서 첫 진단 모의고사(5문항 · 12분)를 1회 응시해 현재 내 출발선 기록을 남겨 주세요.</li>
+            <li>본인 네이버 블로그에 <b>전체 공개로 첫 번째 글 1편</b>(오픽 준비 시작 계기 · 직접 녹음해 본 솔직한 첫인상 + 직접 찍은 실사용 사진 1~2장 + 본인 전용 추천코드/링크)을 올리고 공식 카톡 채널로 링크를 공유해 주세요.</li>
+          </ul>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top">
+            <span class="step-pill">STEP 03</span>
+            <span class="step-when">이용권 개통 후 14일 이내 · 완주 정산</span>
+          </div>
+          <div class="step-title">오달이 14일 코칭 완주 + 블로그 두 번째 글 + 유튜브 3~5분 실사용 영상</div>
+          <ul class="step-ul">
+            <li>앱 내 <b>오달이 14일 일일 코칭(Day 0 ~ Day 14)</b>을 완주하고 실전 모의고사(After 기록)를 응시해 주세요.</li>
+            <li>본인 네이버 블로그에 <b>전체 공개로 두 번째 글 1편</b>(14일 훈련 전후 말하기 변화와 솔직 후기)을 올려 주세요.</li>
+            <li><b>3~5분 내외 가로형(16:9 · FHD 1080p 이상) 실사용 학습 후기 영상 1편</b>을 본인 유튜브 채널(협업용 신규 채널 가능)에 전체 공개로 업로드하고, 자막 · 효과음을 넣기 전 <b>무자막 원본 영상 파일</b>을 공식 이메일(<code>wichonl@vibivi.co.kr</code>)로 보내 주세요.</li>
+            <li>검수 완료일로부터 <b>5영업일 이내</b>에 완주 활동비 및 보증금 환급액 <b>총 126,370원</b>이 본인 계좌로 입금됩니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-hd">
+        <h2>후기 작성 꿀팁 및 공정위 필수 표기 문구</h2>
+        <span class="sec-num">WRITING GUIDE</span>
+      </div>
+      <div class="copy-box">
+        <div class="copy-txt" id="ftcText">오캔스픽 파트너스 활동을 통해 이용권 및 소정의 활동비·수수료를 지급받습니다.</div>
+        <button type="button" class="pill-btn lime" id="btnCopyFtc">공정위 필수 문구 복사</button>
+      </div>
+      <ul class="tip-list">
+        <li><b>공정위 문구 1줄 필수</b> : 모든 블로그 글(본문 상단 또는 하단)과 유튜브 영상(설명란 상단 또는 고정댓글)에 위 문구를 반드시 한 줄 포함해 주세요.</li>
+        <li><b>광고 같은 기계적 홍보글보다 내 평소 말투가 최고입니다</b> : 기능 설명서를 베껴 쓰기보다 "혼자 방에서 내 영어 녹음 다시 듣기가 민망했던 점", "입에서 I like 만 나오다가 고득점 표현으로 바뀐 느낌"처럼 실제 수험생 일기처럼 솔직하게 적어주실수록 훨씬 반응이 좋습니다.</li>
+        <li><b>이것만은 피해 주세요</b> : "100% 무조건 합격 보장", "공식 시험 채점기와 동일" 같은 단정적 허위 · 과장 표현은 법적 표시광고법 준수를 위해 사용하지 않습니다. 업로드된 콘텐츠는 정산 후 최소 1년간 전체 공개를 유지해 주세요.</li>
+      </ul>
+      <div class="cta-bar" style="margin-top:20px">
+        <a class="pill-btn" href="http://pf.kakao.com/_FJPxeX/chat" target="_blank">오캔스픽 공식 카톡 채널 문의 · 인증하기</a>
+        <a class="pill-btn outline" href="https://www.ocanspic.com/partner" target="_blank">파트너 실시간 정산 대시보드 열기</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      운영사 : 바이비바이 사이언스랩 (오캔스픽) · 대표 전유진 · 사업자등록번호 321-47-00921<br>
+      공식 문의 및 원본 제출 : wichonl@vibivi.co.kr
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('btnCopyFtc').addEventListener('click', function () {
+      var btn = this;
+      var txt = document.getElementById('ftcText').textContent.trim();
+      navigator.clipboard.writeText(txt).then(function () {
+        var prev = btn.textContent;
+        btn.textContent = '복사 완료 (본문에 붙여넣기)';
+        setTimeout(function () { btn.textContent = prev; }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
