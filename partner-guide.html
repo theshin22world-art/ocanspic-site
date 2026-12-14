@@ -358,10 +358,10 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="hero-tag">STUDENT COHORT 01 · WELCOME GUIDE</span>
-      <h1>오캔파트너스 1기 합격을 축하합니다</h1>
+      <span class="hero-tag">COHORT 01 · OFFICIAL PARTNER GUIDE</span>
+      <h1>오캔파트너스 1기에 참여해주셔서 감사합니다</h1>
       <p>
-        딱딱한 광고 숙제 대신, 직접 오달이 14일 코칭으로 오픽을 공부하면서 느낀 <b>솔직한 경험담과 변화</b>를 기록하는 공식 서포터즈 프로그램입니다. 활동 혜택과 14일 진행 순서를 아래 한 장으로 확인해 주세요.
+        딱딱한 광고 숙제 대신, 직접 오달이 14일 코칭으로 오픽을 공부하면서 느낀 <b>솔직한 경험담과 변화</b>를 기록하는 공식 파트너스 프로그램입니다. 활동 혜택과 14일 진행 순서를 아래 한 장으로 확인해 주세요.
       </p>
     </section>
 
@@ -410,12 +410,20 @@
             <span class="step-pill">STEP 01</span>
             <span class="step-when">시작 세팅 · 이용권 즉시 개통</span>
           </div>
-          <div class="step-title">전자서명 · 환급형 보증금 예치 · 최신 v1.7.9 앱 홈 화면 설치</div>
+          <div class="step-title">전자서명 · 환급형 보증금 예치 · 로그인 계정 접수 (3가지 완료 시 즉시 개통)</div>
           <ul class="step-ul">
-            <li>카카오톡으로 발송되는 <b>모두싸인 간편 활동 합의서</b>에 휴대폰으로 서명해 주세요.</li>
-            <li>무료 수강권만 수령 후 연락이 두절되는 노쇼 방지를 위한 <b>예치 보증금 20,000원</b>을 안내 계좌로 입금해 주세요. (14일 필수 활동 완주 시 1원도 공제 없이 100% 전액 환급됩니다.)</li>
-            <li>아래 최신 파트너 전용 앱에서 카카오 또는 구글로 3초 가입 후 <b>가입하신 이메일 주소</b>를 공식 카톡 채널에 남겨주시면 즉시 90일 이용권과 전용 추천코드를 세팅해 드립니다.</li>
+            <li>함께 안내드린 <b>모두싸인 간편 활동 합의서</b> 링크에서 휴대폰으로 1분 서명을 완료해 주세요.</li>
+            <li>무료 수강권만 수령 후 연락이 두절되는 노쇼 방지를 위해 아래 공식 기업계좌로 <b>환급형 예치 보증금 20,000원</b>을 본인 성함으로 입금해 주세요. (14일 필수 활동 완주 시 활동비와 함께 <b>1원도 공제 없이 100% 전액 환급</b>됩니다.)</li>
+            <li>최신 오캔스픽 앱에 접속해 카카오 또는 구글로 로그인하신 뒤, 공식 카톡 채널 <b>[오캔파트너스 1기 접수]</b> 메뉴를 통해 <b>성함 · 서명 및 보증금 입금 완료 여부 · 로그인하신 이메일 주소</b>를 남겨주시면 확인 즉시 해당 계정에 90일 풀코스 이용권과 전용 추천코드를 열어드립니다.</li>
           </ul>
+          <div class="copy-box" style="margin-top:14px;margin-bottom:14px">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:#6E52AE;margin-bottom:3px">환급형 예치 보증금 입금 계좌 (20,000원 · 본인 성함 입금)</div>
+              <div class="copy-txt" id="bankAcctText">IBK기업은행 306-128171-01-016</div>
+              <div style="font-size:12.5px;color:#555968;margin-top:3px">예금주 : <b>바이비바이 사이언스랩 (전유진)</b> · 개인사업자 기업계좌 특성상 송금 앱 확인 창에서는 대표자명(전유진)으로 표시됩니다.</div>
+            </div>
+            <button type="button" class="pill-btn" id="btnCopyBank">계좌번호 복사</button>
+          </div>
           <div class="app-box">
             <h3>스마트폰 · PC 최신 v1.7.9 설치 방법 (중요)</h3>
             <p>현재 앱스토어 · 플레이스토어는 대규모 리뉴얼 버전 심사 반영 중이므로 스토어 구버전을 받지 마시고, 아래 1기 전용 최신 웹앱 주소를 기본 브라우저(아이폰 Safari · 갤럭시 Chrome/삼성인터넷)로 열어 <b>[홈 화면에 추가]</b> 를 눌러 설치해 주세요. 주소창 없는 풀스크린 정식 앱으로 작동하며 PC 버전과도 100% 연동됩니다.</p>
@@ -490,6 +498,17 @@
         setTimeout(function () { btn.textContent = prev; }, 2200);
       });
     });
+    var btnBank = document.getElementById('btnCopyBank');
+    if (btnBank) {
+      btnBank.addEventListener('click', function () {
+        var btn = this;
+        navigator.clipboard.writeText('306-128171-01-016').then(function () {
+          var prev = btn.textContent;
+          btn.textContent = '계좌번호 복사 완료';
+          setTimeout(function () { btn.textContent = prev; }, 2200);
+        });
+      });
+    }
   </script>
 </body>
 </html>
