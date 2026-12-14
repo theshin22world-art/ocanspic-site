@@ -1015,8 +1015,8 @@ footer.foot .ft-ch:hover{background:#8B95A1}
 #ocSheet .rows b.k{font-weight:800;color:#20213B}
 #ocSheet .go{margin-top:20px}
 /* 카톡 로그인 중앙 카드형 팝업 (스크롤 30% 진입 시 반복 노출 · 하단 외부 1일 보지않기 텍스트) */
-#ocKakao .dim{background:rgba(15,18,30,.56);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#ocKakao .k-wrap{position:fixed;left:50%;top:50%;z-index:2;width:min(340px,calc(100vw - 40px));display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transform:translate(-50%,-47%) scale(.95);transition:transform .28s cubic-bezier(.2,.75,.2,1),opacity .22s ease}
+#ocKakao .dim{z-index:1;background:rgba(15,18,30,.56);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#ocKakao .k-wrap{position:fixed;left:50%;top:50%;z-index:5;width:min(340px,calc(100vw - 40px));display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transform:translate(-50%,-47%) scale(.95);transition:transform .28s cubic-bezier(.2,.75,.2,1),opacity .22s ease}
 #ocKakao.on .k-wrap{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 #ocKakao .panel{position:relative;left:auto;top:auto;bottom:auto;transform:none!important;opacity:1!important;pointer-events:auto;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:#FFFFFF;box-shadow:0 24px 64px rgba(15,18,34,.38)}
 #ocKakao .x{top:8px;right:8px;z-index:3;width:32px;height:32px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#4A4D6A}
