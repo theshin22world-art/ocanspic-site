@@ -927,7 +927,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       if(canUp14){ PLANS.up14.amount=Number(lic.up14_amount)||62700; PLANS.up14.paid=Number(lic.paid_amount)||84000; }
       if(canUp14&&q.get('plan')==='up14'){ pid='dyn'; history.replaceState({step:'own',plan:'dyn'},'',location.href); pid='up14'; go('checkout',true); return; }
       if(isPlus&&q.get('plan')==='up'){ pid='dyn'; history.replaceState({step:'own',plan:'dyn'},'',location.href); pid='up'; go('checkout',true); return; }
-      if(lic.active&&endMs-Date.now()>7*86400000){ var d=new Date(endMs), nm=isPass14?'오캔 14일 패스':isPlus?'오캔플러스':'오캔 다이나믹 플러스';
+      if(lic.active&&(canUp14||endMs-Date.now()>7*86400000)){ var d=new Date(endMs), nm=isPass14?'오캔 14일 패스':isPlus?'오캔플러스':'오캔 다이나믹 플러스';
         var upCode=canUp14?'up14':isPlus?'up':'';
         var ob=$('ownBox'); ob.innerHTML=ow2HTML(nm,d,OC.HO?OC.appBack(false):null,upCode); ow2Wire(ob); history.replaceState({step:'own',plan:'dyn'},'',location.href); show('own'); return; }
       var st=(FROM_APP||(q.get('step')==='checkout'&&PLANS[pid]))?'checkout':'plans';
