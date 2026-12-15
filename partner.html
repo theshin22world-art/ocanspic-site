@@ -75,6 +75,19 @@ td.r,th.r{text-align:right}
 .st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .st.pending i{background:#C9A227}.st.confirmed i{background:var(--accent)}.st.paid_out i{background:var(--olive)}.st.canceled{color:var(--muted)}.st.canceled i{background:var(--red)}
 .empty{padding:36px 0;text-align:center;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.wd-box{padding:20px 22px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.wd-rule{font-size:13.5px;color:var(--sub);line-height:1.6}
+.wd-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wd-amt small{display:block;font-size:12.5px;font-weight:600;color:var(--sub)}
+.wd-amt strong{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.wd-amt span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.wd-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.wd-act .btn{height:42px;padding:0 22px}
+.wd-sub{font-size:12.5px;color:var(--sub);font-weight:600}
+#wdMsg{font-size:13px;margin-top:10px}
+#wdMsg.ok{color:var(--olive)}#wdMsg.bad{color:var(--red)}
+.wd-hist{margin-top:18px}
+.wd-hist h3{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 8px}
 .bank{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px}
 .bank .full{grid-column:1/-1}
 .bank-act{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
@@ -92,6 +105,8 @@ td.r,th.r{text-align:right}
   .lk b{grid-column:1/-1}
   .code{font-size:28px}
   .bank{grid-template-columns:1fr}
+  .wd-act{align-items:stretch;width:100%}
+  .wd-act .btn{width:100%}
 }
 </style>
 </head>
@@ -147,6 +162,32 @@ td.r,th.r{text-align:right}
     </div>
 
     <div class="sec">
+      <div class="sec-h"><h2>오캔계좌 출금 신청 (월 1회)</h2><span class="muted" id="wdMonthTag"></span></div>
+      <div class="wd-box">
+        <p class="wd-rule">오캔계좌 정산금 인출 신청은 매월 1회 가능하며, 신청일로부터 영업일 기준 5일 이내 원천징수세액(3.3%) 공제 후 등록 계좌로 입금됩니다.</p>
+        <div class="wd-meta">
+          <div class="wd-amt">
+            <small>현재 출금 가능 확정액 (세전)</small>
+            <strong class="num" id="wdGross">0원</strong>
+            <span id="wdNetInfo">3.3% 원천징수 공제 후 실입금 예정액: 0원</span>
+          </div>
+          <div class="wd-act">
+            <button class="btn" type="button" id="btnWithdraw">출금 신청하기 (월 1회)</button>
+            <span class="wd-sub" id="wdSub"></span>
+          </div>
+        </div>
+        <p id="wdMsg" hidden></p>
+      </div>
+      <div class="wd-hist" id="wdHistWrap" hidden>
+        <h3>최근 출금 신청 내역</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>신청일시</th><th>귀속월</th><th>입금 계좌</th><th class="r">세전 신청액</th><th class="r">원천세(3.3%)</th><th class="r">실입금액</th><th>상태</th></tr></thead>
+          <tbody id="wdBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="sec">
       <div class="sec-h"><h2>정산 계좌 정보</h2><span class="muted" id="bankState"></span></div>
       <form class="bank" id="bf" autocomplete="off">
         <div><label class="l" for="bName">은행명</label><input id="bName" maxlength="40" placeholder="예: 국민은행"></div>
@@ -167,6 +208,8 @@ td.r,th.r{text-align:right}
   var $=function(id){ return document.getElementById(id); };
   var PLAN={dyn:'오캔 다이나믹 플러스',pass14:'오캔 14일 패스',up14:'다이나믹 플러스 전환(14일)',plus:'오캔플러스(구)','3m':'3개월 이용권(구)'}, ATT={manual_code:'추천코드 입력',ref_link:'링크 유입'};
   var ST={pending:'7일 환불대기',confirmed:'정산 확정',paid_out:'지급 완료',canceled:'환불 취소',none:'-'};
+  var WST={requested:'신청 접수',paid:'입금 완료',canceled:'신청 취소'};
+  var WCLS={requested:'pending',paid:'paid_out',canceled:'canceled'};
   function won(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function dt(s){ if(!s) return '-'; var d=new Date(s), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
@@ -202,6 +245,34 @@ td.r,th.r{text-align:right}
         +'<td class="r">'+won(o.amount)+'</td><td class="r">'+(o.status==='paid'?won(o.commission_amount):'0원')+'</td><td><span class="st '+st+'"><i></i>'+(ST[st]||st)+'</span></td></tr>'; }).join('');
     if(!$('bf').dataset.dirty){ $('bName').value=p.bank_name; $('bHolder').value=p.account_holder; $('bAcc').value=p.bank_account; $('bPhone').value=p.phone; }
     $('bankState').textContent=(p.bank_name&&p.bank_account&&p.account_holder)?'등록됨':'아직 등록되지 않았습니다';
+
+    var w=D.withdrawal||{}, hist=w.history||[], wb=$('btnWithdraw'), ws=$('wdSub'), wm=$('wdMsg');
+    wm.hidden=true; wm.textContent=''; wm.className='';
+    $('wdMonthTag').textContent=w.current_ym?(w.current_ym+' 기준 · 월 1회 인출 가능'):'월 1회 인출 가능';
+    $('wdGross').textContent=won(m.payable_sum||0);
+    var bankTxt=(p.bank_name&&p.bank_account&&p.account_holder)?(p.bank_name+' '+p.bank_account+' ('+p.account_holder+')'):'미등록 (아래 정산 계좌 정보를 먼저 저장해 주세요)';
+    $('wdNetInfo').textContent='3.3% 원천징수 공제 후 실입금 예정액: '+won(m.payable_net||0)+' · 입금 계좌: '+bankTxt;
+    if(w.used_this_month){
+      var tr=w.this_month_row||{}, tst=WST[tr.status]||tr.status||'신청 접수';
+      wb.disabled=true;
+      wb.textContent='이번 달 출금 신청 완료 ('+tst+')';
+      ws.textContent='다음 인출 신청 가능일: '+(w.next_available_label||'-')+(tr.net_amount?' · 이번 달 신청 실입금액 '+won(tr.net_amount):'');
+    } else if((m.payable_sum||0)<=0){
+      wb.disabled=true;
+      wb.textContent='출금 가능 확정액 0원 · 월 1회 인출 가능';
+      ws.textContent=(m.pending_sum>0?'정산 대기중 '+won(m.pending_sum)+' (결제 7일 경과 후 확정 전환) · ':'')+'이번 달 인출 가능 횟수 1회';
+    } else {
+      wb.disabled=false;
+      wb.textContent='출금 신청하기 (월 1회)';
+      ws.textContent='이번 달 신청 시 다음 인출 신청 가능일: '+(w.next_available_label||'익월 1일');
+    }
+    $('wdHistWrap').hidden=!hist.length;
+    $('wdBody').innerHTML=hist.map(function(h){
+      var cls=WCLS[h.status]||'pending', lbl=WST[h.status]||h.status;
+      return '<tr><td>'+dt(h.requested_at)+'</td><td>'+esc(h.request_ym||'-')+'</td><td>'+esc((h.bank_name||'')+' '+(h.bank_account||'')+' ('+(h.account_holder||'')+')')+'</td>'
+        +'<td class="r">'+won(h.gross_amount)+'</td><td class="r">'+won(h.tax_amount)+'</td><td class="r"><b>'+won(h.net_amount)+'</b></td>'
+        +'<td><span class="st '+cls+'"><i></i>'+esc(lbl)+(h.paid_at?' ('+dt(h.paid_at)+')':'')+'</span></td></tr>';
+    }).join('');
   }
   function show(on){ $('login').hidden=on; $('dash').hidden=!on; $('logout').hidden=!on; }
   function load(cred,fromForm){
@@ -226,6 +297,40 @@ td.r,th.r{text-align:right}
     api({action:'update_bank',code:S.code,pin:S.pin,bank_name:$('bName').value.trim(),bank_account:acc,account_holder:$('bHolder').value.trim(),phone:$('bPhone').value.trim()}).then(function(d){
       b.disabled=false; if(!d||!d.ok){ m.className='bad'; m.textContent=(d&&d.error)||'저장하지 못했습니다.'; return; }
       m.className='ok'; m.textContent='저장했습니다.'; delete $('bf').dataset.dirty; load(S,false); }).catch(function(){ b.disabled=false; m.className='bad'; m.textContent='서버에 연결하지 못했습니다.'; }); };
+  $('btnWithdraw').onclick=function(){
+    if(!S||!D) return;
+    var p=D.profile||{}, m=D.settlement||{}, w=D.withdrawal||{}, wm=$('wdMsg'), b=this;
+    wm.hidden=true; wm.textContent=''; wm.className='';
+    if(!p.bank_name||!p.bank_account||!p.account_holder){
+      wm.className='bad'; wm.textContent='먼저 아래 정산 계좌 정보를 저장한 뒤 출금을 신청해 주세요.'; wm.hidden=false;
+      toast('정산 계좌 정보를 먼저 저장해 주세요');
+      $('bName').focus();
+      return;
+    }
+    if(w.used_this_month||(m.payable_sum||0)<=0) return;
+    var tax=(m.payable_sum||0)-(m.payable_net||0);
+    var msg='이번 달('+(w.current_ym||'')+') 오캔계좌 출금을 신청할까요?\n\n'
+      +'· 세전 확정액: '+won(m.payable_sum)+'\n'
+      +'· 원천징수(3.3%): -'+won(tax)+'\n'
+      +'· 실입금 예정액: '+won(m.payable_net)+'\n'
+      +'· 입금 계좌: '+p.bank_name+' '+p.bank_account+' ('+p.account_holder+')\n\n'
+      +'오캔계좌 출금은 월 1회만 신청 가능하며, 신청 후 다음 신청 가능일은 '+(w.next_available_label||'익월 1일')+'입니다.';
+    if(!confirm(msg)) return;
+    b.disabled=true;
+    api({action:'request_withdrawal',code:S.code,pin:S.pin}).then(function(d){
+      if(!d||!d.ok){
+        b.disabled=false;
+        wm.className='bad'; wm.textContent=(d&&d.error)||'출금 신청을 처리하지 못했습니다.'; wm.hidden=false;
+        toast((d&&d.error)||'출금 신청 실패');
+        return;
+      }
+      toast('출금 신청이 접수되었습니다 (영업일 5일 이내 입금)');
+      load(S,false);
+    }).catch(function(){
+      b.disabled=false;
+      wm.className='bad'; wm.textContent='서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; wm.hidden=false;
+    });
+  };
   var saved=ss(); if(saved&&saved.code&&saved.pin) load(saved,false); else show(false);
 })();
 </script>

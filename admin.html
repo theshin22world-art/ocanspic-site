@@ -83,6 +83,9 @@ tr.off td{color:var(--muted)}
 .st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .st.paid i,.st.confirmed i{background:var(--accent)}.clk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2E9E5B;margin-right:5px;vertical-align:middle}.st.pending i{background:#C9A227}.st.paid_out i{background:var(--olive)}.st.refunded i,.st.canceled i,.st.failed i{background:var(--red)}
 .chip{display:inline-block;font-size:12px;font-weight:600;color:var(--sub)}
+.wd-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:6px;border-radius:999px;background:#FFF0ED;border:1px solid #E9B3AA;color:var(--red);font-size:11.5px;font-weight:750;vertical-align:middle}
+.wd-banner{margin-bottom:14px;padding:12px 16px;background:#FFF6F4;border:1px solid #EDD0CB;border-radius:6px;font-size:13.5px;color:var(--ink)}
+.wd-banner b{color:var(--red)}
 .tier-tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
 .tier-tog button{height:24px;padding:0 10px;border:0;border-radius:999px;background:none;font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
 .tier-tog button.on{background:var(--ink);color:#fff}
@@ -168,10 +171,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       <div class="sec">
         <div class="sec-h"><h2>파트너 목록</h2>
           <div class="filters">
-            <div class="seg" id="pSeg"><button class="on" data-c="all">전체</button><button data-c="model">모델 (1.5만)</button><button data-c="student">학생 (1만)</button><button data-c="house">본사코드</button></div>
+            <div class="seg" id="pSeg"><button class="on" data-c="all">전체</button><button data-c="wd" id="pSegWd">출금신청</button><button data-c="model">모델 (1.5만)</button><button data-c="student">학생 (1만)</button><button data-c="house">본사코드</button></div>
             <div class="acts"><button class="btn line sm" id="csv">정산 확정분 이체용 CSV 다운로드</button><button class="btn sm" id="payDone">선택 파트너 지급완료 마감</button></div>
           </div>
         </div>
+        <div class="wd-banner" id="wdBanner" hidden>현재 <b id="wdBannerCnt">0건</b>의 파트너 오캔계좌 출금신청이 접수되어 있습니다. 계좌 이체 완료 후 해당 파트너를 체크하고 <b>[선택 파트너 지급완료 마감]</b>을 눌러 주세요.</div>
         <div class="tbl-wrap"><table>
           <thead><tr><th><input type="checkbox" id="chkAll" aria-label="전체 선택"></th><th>파트너</th><th>부문</th><th class="r">클릭 (오늘)</th><th class="r">결제</th><th class="r">경유 매출</th><th class="r">정산 대기</th><th class="r">정산 확정</th><th class="r">지급 완료</th><th>계좌</th><th>빠른 처리</th></tr></thead>
           <tbody id="pBody"></tbody>
@@ -401,7 +405,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   function ago(s){ if(!s) return ''; var m=Math.floor((Date.now()-new Date(s).getTime())/60000); if(m<1) return '방금 전'; if(m<60) return m+'분 전'; var h=Math.floor(m/60); if(h<24) return h+'시간 전'; return Math.floor(h/24)+'일 전'; }
   function toast(t){ var x=$('toast'); x.textContent=t; x.classList.add('on'); clearTimeout(x._t); x._t=setTimeout(function(){ x.classList.remove('on'); },2200); }
   function ss(v){ try{ if(v===undefined) return sessionStorage.getItem(SK)||''; if(!v) sessionStorage.removeItem(SK); else sessionStorage.setItem(SK,v); }catch(e){ return ''; } }
-  function net(v){ return v-Math.floor(v*0.033/10)*10; }
+  function net(v){ return v-Math.floor(v*0.033); }
   function api(body){
     return fetch(C.SUPABASE_URL+'/functions/v1/admin-api',{method:'POST',headers:{'content-type':'application/json',apikey:C.SUPABASE_ANON_KEY,authorization:'Bearer '+C.SUPABASE_ANON_KEY,'x-admin-key':KEY},body:JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){ return {error:'서버 응답 오류 ('+r.status+')'}; }).then(function(d){ if(r.status===401){ lock(d.error); } return d; }); })
@@ -427,8 +431,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 
   /* ---------- 탭 1: 파트너 ---------- */
   function paintP(){
-    var all=D.partners||[];
+    var all=D.partners||[], wCnt=Number(D.pending_withdrawals_count)||0;
+    $('pSegWd').textContent=wCnt>0?'출금신청 ('+wCnt+')':'출금신청';
+    $('wdBanner').hidden=wCnt<=0;
+    if(wCnt>0) $('wdBannerCnt').textContent=wCnt+'건';
     var ps=all.filter(function(p){
+      if(pF==='wd') return !!p.pending_withdrawal;
       if(pF==='model') return p.category==='model';
       if(pF==='student') return isStu(p.category);
       if(pF==='house') return p.category==='house';
@@ -437,6 +445,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     $('pEmpty').hidden=!!ps.length;
     $('pBody').innerHTML=ps.map(function(p){
       var c=esc(p.code), bon=due(p), stu=isStu(p.category), bAmt=p.test_bonus_paid?(p.test_bonus_amount||bonusTarget(p.category)):bonusTarget(p.category);
+      var pw=p.pending_withdrawal;
+      var wdBadge=pw?'<span class="wd-badge">출금신청 접수</span>':'';
+      var wdLine=pw?'<span class="two" style="color:var(--red);font-weight:650">출금신청 실입금 '+won(pw.net_amount)+' ('+dt(pw.requested_at)+')</span>':(p.last_withdrawal_ym?'<span class="two">최근 출금월 '+esc(p.last_withdrawal_ym)+'</span>':'');
       var catCell=p.category==='house'
         ?'<span class="chip">'+(CAT[p.category]||p.category)+'</span><span class="two">커미션 · 보너스 없음</span>'
         :'<div class="tier-tog" role="group" aria-label="학생 · 모델 구분">'
@@ -446,11 +457,11 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
       var bonBtn=p.category==='house'?''
         :'<button class="btn line sm'+(p.test_bonus_paid?' on':'')+'" data-act="bonus" data-code="'+c+'">'+(p.test_bonus_paid?'보너스 '+bonusMan(bAmt)+' 승인됨':'테스트 '+bonusMan(bAmt)+' 승인')+'</button>';
       return '<tr class="'+(p.active?'':'off')+'"><td><input type="checkbox" data-sel="'+c+'"'+(sel[p.code]?' checked':'')+' aria-label="선택"></td>'
-        +'<td><b>'+esc(p.name)+'</b><span class="two">'+c+' · PIN '+esc(p.access_pin)+(p.active?'':' · 중지됨')+'</span></td>'
+        +'<td><b>'+esc(p.name)+'</b>'+wdBadge+'<span class="two">'+c+' · PIN '+esc(p.access_pin)+(p.active?'':' · 중지됨')+'</span></td>'
         +'<td>'+catCell+'</td>'
         +'<td class="r">'+(p.clicks>0?'<i class="clk-dot" title="클릭 수신됨"></i>':'')+n(p.clicks)+' <span class="muted">('+n(p.today_clicks)+')</span>'+(p.last_click_at?'<span class="two">최근 '+ago(p.last_click_at)+'</span>':'')+'</td>'
         +'<td class="r">'+n(p.paid_count)+'건</td><td class="r">'+won(p.paid_amount)+'</td>'
-        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(p.confirmed_sum)+'</b>'+(bon?'<span class="two">보너스 +'+won(bon)+' (실입금 '+won(net(bon))+')</span>':'')+'</td><td class="r">'+won(p.paid_out_sum)+'</td>'
+        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(p.confirmed_sum)+'</b>'+(bon?'<span class="two">보너스 +'+won(bon)+' (실입금 '+won(net(bon))+')</span>':'')+wdLine+'</td><td class="r">'+won(p.paid_out_sum)+'</td>'
         +'<td>'+(p.bank_ready?esc(p.bank_name)+'<span class="two">'+esc(p.account_holder)+'</span>':'<span class="muted">미등록</span>')+'</td>'
         +'<td class="acts">'
           +bonBtn
@@ -518,6 +529,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   $('chkAll').onchange=function(){
     var on=this.checked; sel={};
     if(on) (D.partners||[]).forEach(function(p){
+      if(pF==='wd'&&!p.pending_withdrawal) return;
       if(pF==='model'&&p.category!=='model') return;
       if(pF==='student'&&!isStu(p.category)) return;
       if(pF==='house'&&p.category!=='house') return;
@@ -557,9 +569,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   $('csv').onclick=function(){
     if(!D) return; var ps=payTargets();
     if(!ps.length) return toast('지급할 확정 커미션이 있는 파트너가 없습니다.');
-    var head=['파트너코드','이름','구분','은행','계좌번호','예금주','연락처','확정커미션합계','미지급테스트보너스','세전총액','원천세3.3%','실입금액','대상주문건수'];
-    var rows=ps.map(function(p){ var g=p.confirmed_sum+due(p), nt=net(g);
-      return [p.code,p.name,CAT[p.category]||p.category,p.bank_name||'',p.bank_account||'',p.account_holder||'',p.phone||'',p.confirmed_sum,due(p),g,g-nt,nt,p.confirmed_count]; });
+    var head=['파트너코드','이름','구분','은행','계좌번호','예금주','연락처','확정커미션합계','미지급테스트보너스','세전총액','원천세3.3%','실입금액','대상주문건수','출금신청상태'];
+    var rows=ps.map(function(p){ var g=p.confirmed_sum+due(p), nt=net(g), pw=p.pending_withdrawal;
+      return [p.code,p.name,CAT[p.category]||p.category,p.bank_name||'',p.bank_account||'',p.account_holder||'',p.phone||'',p.confirmed_sum,due(p),g,g-nt,nt,p.confirmed_count,pw?('출금신청 접수('+pw.request_ym+')'):'']; });
     var q=function(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
     var csv='﻿'+[head].concat(rows).map(function(r){ return r.map(q).join(','); }).join('\r\n');
     var d=new Date(), p2=function(x){ return (x<10?'0':'')+x; };
@@ -574,7 +586,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     if(!confirm(ps.length+'명 · 세전 '+won(tot)+' 을 지급 완료로 마감할까요? 확정 커미션과 미지급 테스트 보너스가 지급 완료로 바뀝니다.')) return;
     var b=this; b.disabled=true;
     api({action:'mark_payout_done',codes:ps.map(function(p){ return p.code; })}).then(function(d){ b.disabled=false;
-      if(!d||!d.ok) return toast((d&&d.error)||'처리하지 못했습니다.'); sel={}; toast('주문 '+d.orders+'건 · 보너스 '+d.bonuses+'건을 지급 완료로 마감했습니다'); load(); });
+      if(!d||!d.ok) return toast((d&&d.error)||'처리하지 못했습니다.'); sel={}; toast('주문 '+d.orders+'건 · 보너스 '+d.bonuses+'건'+(d.withdrawals?' · 출금신청 '+d.withdrawals+'건':'')+'을 지급 완료로 마감했습니다'); load(); });
   };
 
   /* ---------- UTM 한글 별칭 사전 (매체 · 캠페인 · 배너 소재) ---------- */
