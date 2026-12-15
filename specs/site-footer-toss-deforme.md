@@ -23,8 +23,6 @@
 - **그룹 1 : `고객센터`**
   - 제목 `h3.ft-h`: `고객센터` (`13.5px` PC / `13px` 모바일, `font-weight: 700`, `color: #333D4B`, `margin: 0 0 10px`)
   - 목록 `ul.ft-ul` (`13px` PC / `12.5px` 모바일, `color: #6B7684`, `line-height: 1.55`, 항목 간 `gap: 7px`):
-    - `전화: 010-7107-0246` (`<a href="tel:010-7107-0246">전화: 010-7107-0246</a>`)
-    - `이메일: wichonl@vibivi.co.kr` (`<a href="mailto:wichonl@vibivi.co.kr">이메일: wichonl@vibivi.co.kr</a>`)
     - `<a data-pf-link href="https://pf.kakao.com/_FJPxeX" target="_blank" rel="noopener">1:1 카카오톡 채널 상담</a>`
     - `<a href="mailto:wichonl@vibivi.co.kr">이메일 문의하기</a>`
 - **그룹 2 : `서비스`**
@@ -46,7 +44,7 @@
   - 줄 구성 (모바일·PC 모두 자연스럽게 인라인 파이프로 흐르며, 옛날처럼 항목마다 강제 줄바꿈하지 않음):
     - 1줄(`p`): `사업자등록번호 : 321-47-00921` `|` `대표 : 전유진`
     - 2줄(`p`): `상호 : 바이비바이 사이언스랩 (ViBiVi Science Lab)` `|` `통신판매업신고번호 : 제2023-서울강남-03393호`
-    - 3줄(`p`): `대표 이메일 : <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a>` `|` `대표 전화 : 010-7107-0246`
+    - 3줄(`p`): `대표 이메일 : <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a>`
     - 4줄(`p`): `서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩)`
 
 ### 3-3. 기본약관 토글 영역 (`.ft-terms`)
