@@ -877,8 +877,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var card=function(os,ic,sm,big,href){ return '<a class="ow2-c" data-os="'+os+'" href="'+href+'"'+((os==='android'||os==='ios')?' target="_blank" rel="noopener"':'')+'>'+ic+'<span><small>'+sm+'</small><b>'+big+'</b></span></a>'; };
     var acts=appUrl?'<a class="ow2-go" id="ow2Go" href="'+appUrl.replace(/"/g,'&quot;')+'">앱으로 바로 이동</a>'
       :'<div class="ow2-g">'+card('android',I.and,'Google Play','Android','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic')
-        +card('windows',I.win,'Windows 10 · 11','Windows','https://get.microsoft.com/installer/download/9NL57SHQ2BJD?cid=ocanspic_web')
-        +card('mac',I.apl,'macOS 12+','Mac','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg')
+        +card('windows',I.win,'Windows 10 · 11','Windows','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe')
+        +card('mac',I.apl,'macOS 12+','Mac','https://github.com/theshin22world-art/ocanspic-desktop/releases/download/v1.8.2/OCansPic-mac-universal.dmg')
         +card('ios',I.apl,'App Store','iPhone','https://apps.apple.com/kr/app/id6816976757')+'</div><p class="ow2-msg" id="ow2Msg" role="status"></p>';
     var upBtn='';
     if(upPlan==='up14') upBtn='<button type="button" class="ow2-up" id="ow2Up" data-up="up14"><b>다이나믹 플러스로 업그레이드</b><span>차액 '+won(PLANS.up14.amount)+'만 결제 · 총 90일 + 모의고사 30회 + 5만 원 페이백 해금</span></button>';
