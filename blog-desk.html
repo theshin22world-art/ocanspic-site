@@ -414,7 +414,9 @@ p { margin: 0; }
 .st-pill.approved { background: var(--lime); color: #2B450E; }
 .st-pill.claimed { background: #EAE8FA; color: #3D3382; }
 .st-pill.verified_live { background: #E1F5EA; color: #16613A; }
+.st-pill.verified_pending_send { background: #E1F5EA; color: #16613A; }
 .st-pill.settled { background: #ECEEF2; color: #4A4E5E; }
+.st-pill.sent { background: #ECEEF2; color: #4A4E5E; }
 .st-pill.rejected { background: #FCECE9; color: var(--red); }
 
 .meta-tag {
@@ -722,6 +724,7 @@ p { margin: 0; }
         <button type="button" class="tab" data-st="verified_live">검수 통과 · 정산 대기 <span class="tab-cnt" id="tc_verified_live">0</span></button>
         <button type="button" class="tab" data-st="settled">정산 완료 <span class="tab-cnt" id="tc_settled">0</span></button>
         <button type="button" class="tab" data-st="rejected">보류 <span class="tab-cnt" id="tc_rejected">0</span></button>
+        <button type="button" class="tab" data-st="diag_rewards">진단 커피 기프티콘 <span class="tab-cnt" id="tc_diag_rewards">0</span></button>
       </nav>
     </div>
 
@@ -730,6 +733,13 @@ p { margin: 0; }
       <div class="ctx-acts">
         <button type="button" class="btn line sm" id="btnCopyAllTransfers">[전체 이체 목록 텍스트 복사]</button>
         <button type="button" class="btn approve sm" id="btnSettleAll">[현재 탭 전체 정산 완료 체크]</button>
+      </div>
+    </div>
+
+    <div class="ctx-bar" id="diagCtxBar" hidden>
+      <span class="muted" id="diagSumTxt">발송 대기 0건</span>
+      <div class="ctx-acts">
+        <button type="button" class="btn line sm" id="btnCopyAllDiagPhones">[발송 대기 번호 일괄 복사]</button>
       </div>
     </div>
 
@@ -763,6 +773,8 @@ p { margin: 0; }
   var curTab = 'pending_review';
   var allDrafts = [];
   var counts = { pending_review: 0, approved: 0, claimed: 0, verified_live: 0, settled: 0, rejected: 0 };
+  var diagItems = [];
+  var diagCounts = { total: 0, verified_pending_send: 0, sent: 0, rejected: 0 };
   var openPreviews = {};
 
   var STATUS_LABEL = {
@@ -772,6 +784,12 @@ p { margin: 0; }
     verified_live: '검수 통과 · 정산 대기',
     settled: '정산 완료',
     rejected: '보류'
+  };
+
+  var DIAG_STATUS_LABEL = {
+    verified_pending_send: '발송 대기',
+    sent: '발송 완료',
+    rejected: '반려'
   };
 
   var EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M10 14L20 4"></path><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path></svg>';
@@ -805,6 +823,12 @@ p { margin: 0; }
     var s = String(txt || '');
     var noSpace = s.replace(/\s+/g, '').length;
     return '공백 제외 ' + n(noSpace) + '자 · 전체 ' + n(s.length) + '자';
+  }
+  function fmtPhone(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(raw || '-');
   }
 
   function storedKey(val) {
@@ -883,6 +907,8 @@ p { margin: 0; }
     KEY = '';
     storedKey('');
     allDrafts = [];
+    diagItems = [];
+    diagCounts = { total: 0, verified_pending_send: 0, sent: 0, rejected: 0 };
     $('app').hidden = true;
     $('hact').hidden = true;
     $('lock').hidden = false;
@@ -937,6 +963,26 @@ p { margin: 0; }
     return local;
   }
 
+  function loadDiagRewards(silent) {
+    return api({ action: 'desk_diag_rewards' }).then(function(d) {
+      if (!d || !d.ok) {
+        if (!silent && KEY) toast((d && (d.error || d.message)) || '진단 커피 기프티콘 목록을 불러오지 못했습니다.');
+        return false;
+      }
+      diagItems = Array.isArray(d.items) ? d.items : [];
+      var c = d.counts || {};
+      diagCounts = {
+        total: Number(c.total != null ? c.total : diagItems.length),
+        verified_pending_send: Number(c.verified_pending_send || 0),
+        sent: Number(c.sent || 0),
+        rejected: Number(c.rejected || 0)
+      };
+      if (d.now) $('upd').textContent = dt(d.now) + ' 갱신';
+      paintAll();
+      return true;
+    });
+  }
+
   function loadList(statusOpt) {
     var payload = { action: 'desk_list' };
     if (statusOpt) payload.status = statusOpt;
@@ -958,9 +1004,15 @@ p { margin: 0; }
       $('hact').hidden = false;
       $('upd').textContent = dt(d.now || new Date().toISOString()) + ' 갱신';
 
-      var filtered = allDrafts.filter(function(item) { return item.status === curTab; });
-      if (!statusOpt && counts[curTab] > 0 && filtered.length === 0) {
-        return loadList(curTab);
+      if (!statusOpt) {
+        loadDiagRewards(true);
+      }
+
+      if (curTab !== 'diag_rewards') {
+        var filtered = allDrafts.filter(function(item) { return item.status === curTab; });
+        if (!statusOpt && counts[curTab] > 0 && filtered.length === 0) {
+          return loadList(curTab);
+        }
       }
       paintAll();
       return true;
@@ -979,12 +1031,27 @@ p { margin: 0; }
       var badge = $('tc_' + k);
       if (badge) badge.textContent = n(counts[k]);
     });
+    var diagBadge = $('tc_diag_rewards');
+    if (diagBadge) diagBadge.textContent = n(diagCounts.verified_pending_send > 0 ? diagCounts.verified_pending_send : diagCounts.total);
 
     var tabBtns = document.querySelectorAll('#tabs .tab');
     for (var i = 0; i < tabBtns.length; i++) {
       tabBtns[i].classList.toggle('on', tabBtns[i].getAttribute('data-st') === curTab);
     }
 
+    if (curTab === 'diag_rewards') {
+      $('btnApproveTab').disabled = true;
+      $('settleCtxBar').hidden = true;
+      $('diagCtxBar').hidden = false;
+      $('diagSumTxt').textContent = '발송 대기 ' + n(diagCounts.verified_pending_send) + '건 · 발송 완료 ' + n(diagCounts.sent) + '건 · 반려 ' + n(diagCounts.rejected) + '건 (전체 ' + n(diagCounts.total) + '건)';
+      $('btnCopyAllDiagPhones').disabled = diagCounts.verified_pending_send === 0;
+      $('emptyBox').textContent = '진단 커피 기프티콘 신청 내역이 없습니다.';
+      $('emptyBox').hidden = diagItems.length > 0;
+      $('cardList').innerHTML = diagItems.map(renderDiagCard).join('');
+      return;
+    }
+
+    $('diagCtxBar').hidden = true;
     var visible = allDrafts.filter(function(d) { return d.status === curTab; });
 
     var canApproveTab = (curTab === 'pending_review' || curTab === 'rejected') && visible.length > 0;
@@ -1001,6 +1068,7 @@ p { margin: 0; }
       $('settleCtxBar').hidden = true;
     }
 
+    $('emptyBox').textContent = '현재 탭에 해당하는 원고가 없습니다.';
     $('emptyBox').hidden = visible.length > 0;
     $('cardList').innerHTML = visible.map(renderCard).join('');
     resizeAllTextareas();
@@ -1040,6 +1108,63 @@ p { margin: 0; }
         + '</div>';
     }).join('');
     return '<div><div class="f-lbl"><span>첨부 실사용 사진 (' + imgs.length + '장 · 탭하면 크게 보기)</span></div><div class="thumb-strip">' + items + '</div></div>';
+  }
+
+  function renderDiagCard(item) {
+    var id = esc(item.id);
+    var st = item.status || 'verified_pending_send';
+    var stName = DIAG_STATUS_LABEL[st] || st;
+    var applicantName = item.user_name || '이름 미입력';
+    var applicantEmail = item.user_email || '';
+    var diagLevel = item.diag_level || '미표기';
+    var phoneFmt = fmtPhone(item.phone);
+    var vr = item.verify_result || {};
+    var textLen = Number(vr.textLength || 0);
+    var imgCnt = Number(vr.imgCount || 0);
+    var blogUrl = item.blog_url || '';
+    var rewardItem = item.reward_item || '스타벅스 아메리카노 기프티콘';
+
+    return '<article class="d-card" data-diag-id="' + id + '">'
+      + '<div class="d-head">'
+      + '<div class="d-meta">'
+      + '<span class="st-pill ' + esc(st) + '">' + esc(stName) + '</span>'
+      + '<span class="meta-tag">진단 등급 ' + esc(diagLevel) + '</span>'
+      + '<span class="meta-id">블로그 ID ' + esc(item.blog_id || '-') + '</span>'
+      + '</div>'
+      + '<span class="meta-tag">' + esc(rewardItem) + '</span>'
+      + '</div>'
+      + '<div class="field-grid">'
+      + '<div class="settle-box">'
+      + '<div class="settle-line">'
+      + '<span>신청자: <b>' + esc(applicantName) + '</b>' + (applicantEmail ? ' · ' + esc(applicantEmail) : '') + '</span>'
+      + '<span class="muted">신청 시각 ' + dt(item.created_at) + (item.sent_at ? ' · 발송 완료 ' + dt(item.sent_at) : '') + '</span>'
+      + '</div>'
+      + '<div class="settle-line">'
+      + '<span class="settle-bank num">' + esc(phoneFmt) + '</span>'
+      + '<span class="muted">자동 검수 결과 · 글자수 ' + n(textLen) + '자 · 이미지 ' + n(imgCnt) + '장</span>'
+      + '</div>'
+      + (blogUrl
+          ? '<div class="settle-line"><a class="ext-link" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">' + esc(blogUrl) + ' ' + EXT_SVG + '</a></div>'
+          : '<div class="settle-line"><span class="muted">블로그 URL 정보 없음</span></div>')
+      + (item.ceo_note
+          ? '<div class="settle-line"><span class="muted">메모: ' + esc(item.ceo_note) + '</span></div>'
+          : '')
+      + '</div>'
+      + '</div>'
+      + '<div class="d-foot">'
+      + '<div class="d-acts-main">'
+      + '<button type="button" class="btn line sm" data-act="copyDiagPhone" data-txt="' + esc(phoneFmt) + '">[번호 복사]</button>'
+      + (st === 'verified_pending_send'
+          ? '<button type="button" class="btn approve" data-act="diagMarkSent" data-id="' + id + '">[기프티콘 발송 완료]</button>'
+          : '')
+      + '</div>'
+      + '<div class="d-acts-sub">'
+      + (st === 'verified_pending_send'
+          ? '<button type="button" class="btn warn sm" data-act="diagReject" data-id="' + id + '">[반려]</button>'
+          : '')
+      + '</div>'
+      + '</div>'
+      + '</article>';
   }
 
   function renderCard(d) {
@@ -1345,6 +1470,42 @@ p { margin: 0; }
         toast('정산 완료로 마감했습니다.');
         loadList();
       });
+      return;
+    }
+
+    if (act === 'copyDiagPhone') {
+      copyText(btn.getAttribute('data-txt') || '', '휴대폰 번호를 복사했습니다.');
+      return;
+    }
+
+    if (act === 'diagMarkSent') {
+      if (!confirm('스타벅스 아메리카노 기프티콘 발송 완료로 처리할까요?')) return;
+      btn.disabled = true;
+      api({ action: 'desk_diag_mark_sent', id: id, status: 'sent' }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '발송 완료 처리에 실패했습니다.');
+          return;
+        }
+        toast('기프티콘 발송 완료로 처리했습니다.');
+        loadDiagRewards(false);
+      });
+      return;
+    }
+
+    if (act === 'diagReject') {
+      var rejNote = prompt('반려 사유 메모를 입력해 주세요 (선택):', '');
+      if (rejNote === null) return;
+      btn.disabled = true;
+      api({ action: 'desk_diag_mark_sent', id: id, status: 'rejected', ceo_note: rejNote.trim() }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '반려 처리에 실패했습니다.');
+          return;
+        }
+        toast('반려 상태로 전환했습니다.');
+        loadDiagRewards(false);
+      });
     }
   });
 
@@ -1354,6 +1515,11 @@ p { margin: 0; }
     var nextSt = b.getAttribute('data-st');
     if (!nextSt || nextSt === curTab) return;
     curTab = nextSt;
+    if (curTab === 'diag_rewards') {
+      paintAll();
+      loadDiagRewards(false);
+      return;
+    }
     var hasRows = allDrafts.some(function(d) { return d.status === curTab; });
     if (!hasRows && counts[curTab] > 0) {
       loadList(curTab);
@@ -1461,7 +1627,20 @@ p { margin: 0; }
     });
   };
 
+  $('btnCopyAllDiagPhones').onclick = function() {
+    var pending = diagItems.filter(function(item) { return item.status === 'verified_pending_send'; });
+    if (!pending.length) return toast('복사할 발송 대기 번호가 없습니다.');
+    var lines = pending.map(function(item) { return fmtPhone(item.phone); });
+    copyText(lines.join('\n'), '발송 대기 ' + pending.length + '건 번호를 복사했습니다.');
+  };
+
   $('btnReload').onclick = function() {
+    if (curTab === 'diag_rewards') {
+      loadDiagRewards(false).then(function(ok) {
+        if (ok) toast('최신 진단 기프티콘 목록으로 갱신했습니다.');
+      });
+      return;
+    }
     loadList().then(function(ok) {
       if (ok) toast('최신 원고 상태로 갱신했습니다.');
     });
