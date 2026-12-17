@@ -129,7 +129,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
 </style>
 </head>
 <body>
-<header><div class="in"><a class="wm" href="./admin">오캔스픽<span>통합 관제실</span></a><div class="hact" id="hact" hidden><span class="muted" id="upd"></span><button class="btn line sm" id="reload">새로고침</button><button class="btn line sm" id="logout">잠그기</button></div></div></header>
+<header><div class="in"><a class="wm" href="./admin">오캔스픽<span>통합 관제실</span></a><div class="hact" id="hact" hidden><span class="muted" id="upd"></span><a class="btn line sm" href="/blog-desk" style="text-decoration:none">[블로그 분신 · 자판기]</a><button class="btn line sm" id="reload">새로고침</button><button class="btn line sm" id="logout">잠그기</button></div></div></header>
 <main>
   <section id="lock">
     <h1>통합 관제실</h1>
@@ -404,7 +404,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   function dt(s){ if(!s) return '-'; var d=new Date(s), p=function(x){ return (x<10?'0':'')+x; }; return (d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
   function ago(s){ if(!s) return ''; var m=Math.floor((Date.now()-new Date(s).getTime())/60000); if(m<1) return '방금 전'; if(m<60) return m+'분 전'; var h=Math.floor(m/60); if(h<24) return h+'시간 전'; return Math.floor(h/24)+'일 전'; }
   function toast(t){ var x=$('toast'); x.textContent=t; x.classList.add('on'); clearTimeout(x._t); x._t=setTimeout(function(){ x.classList.remove('on'); },2200); }
-  function ss(v){ try{ if(v===undefined) return sessionStorage.getItem(SK)||''; if(!v) sessionStorage.removeItem(SK); else sessionStorage.setItem(SK,v); }catch(e){ return ''; } }
+  function ss(v){ try{ if(v===undefined) return sessionStorage.getItem(SK)||localStorage.getItem('ocan_admin_key')||''; if(!v){ sessionStorage.removeItem(SK); localStorage.removeItem('ocan_admin_key'); } else { sessionStorage.setItem(SK,v); localStorage.setItem('ocan_admin_key',v); } }catch(e){ return ''; } }
   function net(v){ return v-Math.floor(v*0.033); }
   function api(body){
     return fetch(C.SUPABASE_URL+'/functions/v1/admin-api',{method:'POST',headers:{'content-type':'application/json',apikey:C.SUPABASE_ANON_KEY,authorization:'Bearer '+C.SUPABASE_ANON_KEY,'x-admin-key':KEY},body:JSON.stringify(body)})

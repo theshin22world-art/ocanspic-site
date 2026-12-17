@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>원고 승인 및 정산 관제실 · 오캔스픽</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="config.js"></script>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --paper: #F7F8FA;
+  --beige: #FAF8F3;
+  --ink: #181A20;
+  --navy: #20213B;
+  --sub: #555869;
+  --muted: #8A8E9E;
+  --line: #E4E6EC;
+  --line-strong: #C9CDD8;
+  --olive: #3F621A;
+  --lime: #D9EDB6;
+  --red: #B4463C;
+  --accent: #4E4496;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: -0.3px;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+.num, input, td, th { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; }
+
+/* Sticky Minimal Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+header .in {
+  max-width: 960px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wm {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.wm span {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  margin-left: 7px;
+}
+.hact {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 88px;
+}
+
+/* Pill Buttons (999px allowed by constitution) */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  line-height: 19px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:hover { background: #2F3154; }
+.btn.line {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn.line:hover { border-color: var(--navy); }
+.btn.approve {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #2B450E;
+}
+.btn.approve:hover { background: #CCE5A0; border-color: #CCE5A0; }
+.btn.warn {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  color: var(--red);
+}
+.btn.warn:hover { border-color: var(--red); }
+.btn.sm {
+  height: 31px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Form Elements: Sharp Notion Clean (border-radius: 0, neutral background) */
+input[type="text"],
+input[type="password"],
+input[type="url"],
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #FFFFFF;
+  padding: 9px 12px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.25px;
+  color: var(--ink);
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+textarea.auto-ta {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 24px;
+  overflow-y: hidden;
+}
+textarea.guide-ta {
+  min-height: 68px;
+  resize: vertical;
+  background: var(--beige);
+  line-height: 22px;
+  overflow-y: hidden;
+}
+
+h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: var(--navy);
+  margin: 0;
+}
+h2 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 12.5px; line-height: 18px; }
+
+/* Lock Screen */
+#lock {
+  max-width: 380px;
+  margin: 64px auto 0;
+}
+#lock p.desc {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 21px;
+  margin-top: 8px;
+}
+#lock form {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+#lock .btn { height: 44px; font-size: 15px; }
+#lockErr {
+  color: var(--red);
+  font-size: 13px;
+  line-height: 19px;
+  min-height: 19px;
+}
+
+/* Top Lead & Quick Action Bar */
+.lead-sub {
+  margin-top: 6px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 21px;
+}
+.quick-bar {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quick-acts {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* KPI Strip */
+.kpi-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.kpi-cell {
+  padding: 12px 10px;
+  text-align: left;
+}
+.kpi-cell + .kpi-cell {
+  border-left: 1px solid var(--line);
+}
+.kpi-cell small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.kpi-cell strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--navy);
+}
+.kpi-cell strong i {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* Filter Tabs (Horizontal Scroll on Mobile) */
+.tabs-wrap {
+  margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  min-width: max-content;
+}
+.tab {
+  appearance: none;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab.on {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+.tab-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--sub);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.tab.on .tab-cnt {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Tab Context Bar */
+.ctx-bar {
+  padding: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ctx-acts {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Notice Banner (neutral surface, border-radius: 0, no border) */
+.notice-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--beige);
+  border: 0;
+  border-radius: 0;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+/* Notion-Clean Draft Card (border only, border-radius: 0, pure white) */
+.card-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 18px;
+}
+.d-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 18px 16px;
+}
+.d-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.d-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 750;
+  background: var(--paper);
+  color: var(--sub);
+}
+.st-pill.pending_review { background: #FFF4DC; color: #7A5200; }
+.st-pill.approved { background: var(--lime); color: #2B450E; }
+.st-pill.claimed { background: #EAE8FA; color: #3D3382; }
+.st-pill.verified_live { background: #E1F5EA; color: #16613A; }
+.st-pill.settled { background: #ECEEF2; color: #4A4E5E; }
+.st-pill.rejected { background: #FCECE9; color: var(--red); }
+
+.meta-tag {
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.meta-id {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+}
+
+.field-grid {
+  margin-top: 14px;
+  display: grid;
+  gap: 13px;
+}
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.f-lbl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--sub);
+  margin-bottom: 5px;
+}
+.f-lbl span.cnt {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+.title-in {
+  font-size: 16px !important;
+  line-height: 23px !important;
+  font-weight: 750;
+}
+
+/* Horizontal Thumbnail Strip */
+.thumb-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.thumb-item {
+  flex: 0 0 132px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.thumb-item img {
+  display: block;
+  width: 132px;
+  height: 98px;
+  object-fit: cover;
+  background: #ECEEF2;
+}
+.thumb-cap {
+  padding: 6px 8px;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--sub);
+}
+.thumb-cap b {
+  display: block;
+  color: var(--navy);
+  font-size: 11.5px;
+  margin-bottom: 2px;
+}
+
+/* Blogger / Settlement Box (neutral surface, border-radius: 0, no border) */
+.settle-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  gap: 9px;
+}
+.settle-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 21px;
+}
+.settle-bank {
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13.5px;
+  word-break: break-all;
+}
+.ext-link:hover { text-decoration: underline; }
+.ext-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Card Action Footer */
+.d-foot {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.d-acts-main,
+.d-acts-sub {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Read-only preview toggle on claimed/verified cards */
+.raw-preview {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  font-size: 13.5px;
+  line-height: 21px;
+  white-space: pre-wrap;
+  color: var(--sub);
+}
+
+.empty-box {
+  margin-top: 14px;
+  padding: 44px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Image Lightbox Modal (Pure minimal X SVG without background box) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(18, 20, 28, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lb-top {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.bare-x {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bare-x svg {
+  width: 22px;
+  height: 22px;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 76%;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(24, 26, 32, 0.94);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 19px;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s;
+  pointer-events: none;
+  z-index: 80;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 760px) {
+  .kpi-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kpi-cell:nth-child(4) { border-left: 0; }
+  .kpi-cell:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .field-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .wm span { display: none; }
+  .d-acts-main { width: 100%; }
+  .d-acts-main .btn.approve { flex: 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <a class="wm" href="/blog-desk">오캔스픽<span>원고 승인 · 정산 관제실</span></a>
+    <div class="hact" id="hact" hidden>
+      <span class="muted" id="upd"></span>
+      <a class="btn line sm" href="/admin">통합 관제실</a>
+      <button type="button" class="btn line sm" id="btnReload">새로고침</button>
+      <button type="button" class="btn line sm" id="btnLogout">잠그기</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="lock">
+    <h1>원고 승인 및 정산 관제실</h1>
+    <p class="desc">통합 관제실과 동일한 관리자 비밀번호를 입력해 주세요.</p>
+    <form id="lockForm" autocomplete="off">
+      <input id="pw" type="password" placeholder="관리자 비밀번호" autocomplete="current-password">
+      <p id="lockErr"></p>
+      <button class="btn" type="submit" id="btnUnlock">열기</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <h1>원고 승인 및 정산 관제실</h1>
+    <p class="lead-sub">1단 초안을 스마트폰에서 10초 만에 손봐서 3단 자판기(/writer)에 투입하고, 검수 통과 건을 일괄 이체 마감합니다.</p>
+
+    <div class="quick-bar">
+      <div class="quick-acts">
+        <a class="btn line sm" href="/writer" target="_blank" rel="noopener">
+          <span>[자판기 페이지 열기 (/writer)]</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M10 14L20 4"></path><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path></svg>
+        </a>
+        <button type="button" class="btn line sm" id="btnReverify">[생존 일괄 재검수]</button>
+        <button type="button" class="btn approve sm" id="btnApproveTab">[현재 탭 전체 승인]</button>
+      </div>
+      <span class="muted" id="quickStat">건당 정산 단가 10,000원</span>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell"><small>승인 대기</small><strong id="kPending">0<i>건</i></strong></div>
+      <div class="kpi-cell"><small>자판기 대기</small><strong id="kApproved">0<i>건</i></strong></div>
+      <div class="kpi-cell"><small>작성 진행중</small><strong id="kClaimed">0<i>건</i></strong></div>
+      <div class="kpi-cell"><small>검수 통과 · 정산 대기</small><strong id="kVerified">0<i>건</i></strong></div>
+      <div class="kpi-cell"><small>정산 완료</small><strong id="kSettled">0<i>건</i></strong></div>
+      <div class="kpi-cell"><small>보류</small><strong id="kRejected">0<i>건</i></strong></div>
+    </div>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" id="tabs" aria-label="원고 상태 필터">
+        <button type="button" class="tab on" data-st="pending_review">승인 대기 <span class="tab-cnt" id="tc_pending_review">0</span></button>
+        <button type="button" class="tab" data-st="approved">자판기 대기 <span class="tab-cnt" id="tc_approved">0</span></button>
+        <button type="button" class="tab" data-st="claimed">작성 진행중 <span class="tab-cnt" id="tc_claimed">0</span></button>
+        <button type="button" class="tab" data-st="verified_live">검수 통과 · 정산 대기 <span class="tab-cnt" id="tc_verified_live">0</span></button>
+        <button type="button" class="tab" data-st="settled">정산 완료 <span class="tab-cnt" id="tc_settled">0</span></button>
+        <button type="button" class="tab" data-st="rejected">보류 <span class="tab-cnt" id="tc_rejected">0</span></button>
+      </nav>
+    </div>
+
+    <div class="ctx-bar" id="settleCtxBar" hidden>
+      <span class="muted" id="settleSumTxt">정산 대기 합계 0원</span>
+      <div class="ctx-acts">
+        <button type="button" class="btn line sm" id="btnCopyAllTransfers">[전체 이체 목록 텍스트 복사]</button>
+        <button type="button" class="btn approve sm" id="btnSettleAll">[현재 탭 전체 정산 완료 체크]</button>
+      </div>
+    </div>
+
+    <div class="notice-box" id="reverifyNotice" hidden></div>
+
+    <div class="card-list" id="cardList"></div>
+    <div class="empty-box" id="emptyBox" hidden>현재 탭에 해당하는 원고가 없습니다.</div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-top">
+    <span id="lbCap"></span>
+    <button type="button" class="bare-x" id="lbClose" aria-label="미리보기 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <img id="lbImg" src="" alt="첨부 실사 미리보기">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var C = window.OCAN_CONFIG || {};
+  var API_URL = (C.SUPABASE_URL || 'https://foumovwrenrydfnutlpl.supabase.co') + '/functions/v1/blog-vending-api';
+  var LS_KEY = 'ocan_admin_key';
+  var SS_KEY = 'ocan_admin_s1';
+  var KEY = '';
+  var curTab = 'pending_review';
+  var allDrafts = [];
+  var counts = { pending_review: 0, approved: 0, claimed: 0, verified_live: 0, settled: 0, rejected: 0 };
+  var openPreviews = {};
+
+  var STATUS_LABEL = {
+    pending_review: '승인 대기',
+    approved: '자판기 대기',
+    claimed: '작성 진행중',
+    verified_live: '검수 통과 · 정산 대기',
+    settled: '정산 완료',
+    rejected: '보류'
+  };
+
+  var EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M10 14L20 4"></path><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path></svg>';
+
+  function $(id) { return document.getElementById(id); }
+  function n(v) { return (Number(v) || 0).toLocaleString('ko-KR'); }
+  function won(v) { return n(v) + '원'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function dt(s) {
+    if (!s) return '-';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return String(s);
+    var p = function(x) { return (x < 10 ? '0' : '') + x; };
+    return (d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function remainText(exp) {
+    if (!exp) return '';
+    var diff = new Date(exp).getTime() - Date.now();
+    if (isNaN(diff)) return '';
+    if (diff <= 0) return '만료됨';
+    var m = Math.floor(diff / 60000);
+    var h = Math.floor(m / 60);
+    var rm = m % 60;
+    return h + '시간 ' + rm + '분 남음';
+  }
+  function charStat(txt) {
+    var s = String(txt || '');
+    var noSpace = s.replace(/\s+/g, '').length;
+    return '공백 제외 ' + n(noSpace) + '자 · 전체 ' + n(s.length) + '자';
+  }
+
+  function storedKey(val) {
+    try {
+      if (val === undefined) {
+        return localStorage.getItem(LS_KEY) || sessionStorage.getItem(SS_KEY) || '';
+      }
+      if (!val) {
+        localStorage.removeItem(LS_KEY);
+        sessionStorage.removeItem(SS_KEY);
+      } else {
+        localStorage.setItem(LS_KEY, val);
+        sessionStorage.setItem(SS_KEY, val);
+      }
+    } catch (e) {
+      return '';
+    }
+    return val;
+  }
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove('on'); }, 2400);
+  }
+
+  function copyText(t, doneMsg) {
+    var msg = doneMsg || '복사했습니다';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function() {
+        toast(msg);
+      }).catch(function() {
+        fallbackCopy(t, msg);
+      });
+    } else {
+      fallbackCopy(t, msg);
+    }
+  }
+  function fallbackCopy(t, msg) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    a.remove();
+    toast(msg);
+  }
+
+  function api(body) {
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'apikey': C.SUPABASE_ANON_KEY || '',
+        'authorization': 'Bearer ' + (C.SUPABASE_ANON_KEY || ''),
+        'x-admin-key': KEY
+      },
+      body: JSON.stringify(body)
+    }).then(function(r) {
+      return r.json().catch(function() {
+        return { ok: false, error: '서버 응답 오류 (' + r.status + ')' };
+      }).then(function(d) {
+        if (r.status === 401 || r.status === 403) {
+          lockScreen((d && (d.error || d.message)) || '관리자 비밀번호가 올바르지 않습니다.');
+        }
+        return d;
+      });
+    }).catch(function() {
+      return { ok: false, error: '서버에 연결하지 못했습니다.' };
+    });
+  }
+
+  function lockScreen(errMsg) {
+    KEY = '';
+    storedKey('');
+    allDrafts = [];
+    $('app').hidden = true;
+    $('hact').hidden = true;
+    $('lock').hidden = false;
+    $('lockErr').textContent = errMsg || '';
+  }
+
+  function normalizeImgUrl(u) {
+    var s = String(u || '').trim();
+    if (!s) return '';
+    return s;
+  }
+  function localFallbackUrl(u) {
+    var s = String(u || '').trim();
+    if (s.indexOf('https://www.ocanspic.com/') === 0) {
+      return './' + s.slice('https://www.ocanspic.com/'.length);
+    }
+    if (s.indexOf('/') === 0) {
+      return '.' + s;
+    }
+    return '';
+  }
+
+  function autoResize(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    var next = Math.max(ta.classList.contains('guide-ta') ? 68 : 120, ta.scrollHeight + 2);
+    ta.style.height = next + 'px';
+  }
+  function resizeAllTextareas() {
+    var list = document.querySelectorAll('#cardList textarea');
+    for (var i = 0; i < list.length; i++) {
+      autoResize(list[i]);
+    }
+  }
+
+  function computeCounts(drafts, srvCounts) {
+    var local = { pending_review: 0, approved: 0, claimed: 0, verified_live: 0, settled: 0, rejected: 0 };
+    for (var i = 0; i < drafts.length; i++) {
+      var st = drafts[i].status;
+      if (local[st] !== undefined) local[st]++;
+    }
+    if (srvCounts && typeof srvCounts === 'object') {
+      return {
+        pending_review: srvCounts.pending_review != null ? Number(srvCounts.pending_review) : local.pending_review,
+        approved: srvCounts.approved != null ? Number(srvCounts.approved) : local.approved,
+        claimed: srvCounts.claimed != null ? Number(srvCounts.claimed) : local.claimed,
+        verified_live: srvCounts.verified_live != null ? Number(srvCounts.verified_live) : local.verified_live,
+        settled: srvCounts.settled != null ? Number(srvCounts.settled) : local.settled,
+        rejected: srvCounts.rejected != null ? Number(srvCounts.rejected) : local.rejected
+      };
+    }
+    return local;
+  }
+
+  function loadList(statusOpt) {
+    var payload = { action: 'desk_list' };
+    if (statusOpt) payload.status = statusOpt;
+    return api(payload).then(function(d) {
+      if (!d || !d.ok) {
+        if (KEY) toast((d && (d.error || d.message)) || '원고 목록을 불러오지 못했습니다.');
+        return false;
+      }
+      var rows = Array.isArray(d.drafts) ? d.drafts : [];
+      if (!statusOpt) {
+        allDrafts = rows;
+      } else {
+        var rest = allDrafts.filter(function(item) { return item.status !== statusOpt; });
+        allDrafts = rest.concat(rows);
+      }
+      counts = computeCounts(allDrafts, d.counts);
+      $('lock').hidden = true;
+      $('app').hidden = false;
+      $('hact').hidden = false;
+      $('upd').textContent = dt(d.now || new Date().toISOString()) + ' 갱신';
+
+      var filtered = allDrafts.filter(function(item) { return item.status === curTab; });
+      if (!statusOpt && counts[curTab] > 0 && filtered.length === 0) {
+        return loadList(curTab);
+      }
+      paintAll();
+      return true;
+    });
+  }
+
+  function paintAll() {
+    $('kPending').innerHTML = n(counts.pending_review) + '<i>건</i>';
+    $('kApproved').innerHTML = n(counts.approved) + '<i>건</i>';
+    $('kClaimed').innerHTML = n(counts.claimed) + '<i>건</i>';
+    $('kVerified').innerHTML = n(counts.verified_live) + '<i>건</i>';
+    $('kSettled').innerHTML = n(counts.settled) + '<i>건</i>';
+    $('kRejected').innerHTML = n(counts.rejected) + '<i>건</i>';
+
+    ['pending_review', 'approved', 'claimed', 'verified_live', 'settled', 'rejected'].forEach(function(k) {
+      var badge = $('tc_' + k);
+      if (badge) badge.textContent = n(counts[k]);
+    });
+
+    var tabBtns = document.querySelectorAll('#tabs .tab');
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].classList.toggle('on', tabBtns[i].getAttribute('data-st') === curTab);
+    }
+
+    var visible = allDrafts.filter(function(d) { return d.status === curTab; });
+
+    var canApproveTab = (curTab === 'pending_review' || curTab === 'rejected') && visible.length > 0;
+    $('btnApproveTab').disabled = !canApproveTab;
+
+    if (curTab === 'verified_live') {
+      $('settleCtxBar').hidden = visible.length === 0;
+      var totalPayout = 0;
+      for (var j = 0; j < visible.length; j++) {
+        totalPayout += Number(visible[j].payout_amount || 10000);
+      }
+      $('settleSumTxt').textContent = '검수 통과 · 정산 대기 총 ' + n(visible.length) + '건 · 합계 ' + won(totalPayout);
+    } else {
+      $('settleCtxBar').hidden = true;
+    }
+
+    $('emptyBox').hidden = visible.length > 0;
+    $('cardList').innerHTML = visible.map(renderCard).join('');
+    resizeAllTextareas();
+  }
+
+  function normalizeImages(imgs) {
+    if (!Array.isArray(imgs)) return [];
+    return imgs.map(function(im, idx) {
+      if (typeof im === 'string') {
+        return { slot: '사진' + (idx + 1), url: im, caption: '' };
+      }
+      return {
+        slot: im.slot || ('사진' + (idx + 1)),
+        url: im.url || '',
+        caption: im.caption || ''
+      };
+    }).filter(function(im) { return !!im.url; });
+  }
+
+  function formatTransferLine(d) {
+    var bank = d.bank_name || '은행미입력';
+    var acct = d.bank_account || '계좌미입력';
+    var holder = d.account_holder || '예금주미입력';
+    var amt = Number(d.payout_amount || 10000);
+    var bid = d.claimed_by_blog_id || d.blog_id || '-';
+    return bank + ' ' + acct + ' ' + holder + ' ' + won(amt) + ' (블로그: ' + bid + ')';
+  }
+
+  function renderThumbStrip(imgs) {
+    if (!imgs.length) return '';
+    var items = imgs.map(function(im) {
+      var u = normalizeImgUrl(im.url);
+      var fb = localFallbackUrl(u);
+      return '<div class="thumb-item" data-act="zoom" data-url="' + esc(u) + '" data-fb="' + esc(fb) + '" data-cap="' + esc('[' + im.slot + '] ' + (im.caption || '')) + '">'
+        + '<img src="' + esc(u) + '" alt="' + esc(im.slot) + '"' + (fb ? ' data-fb="' + esc(fb) + '" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}"' : '') + '>'
+        + '<div class="thumb-cap"><b>[' + esc(im.slot) + ']</b>' + esc(im.caption || '클릭하여 확대') + '</div>'
+        + '</div>';
+    }).join('');
+    return '<div><div class="f-lbl"><span>첨부 실사용 사진 (' + imgs.length + '장 · 탭하면 크게 보기)</span></div><div class="thumb-strip">' + items + '</div></div>';
+  }
+
+  function renderCard(d) {
+    var id = esc(d.id);
+    var st = d.status || 'pending_review';
+    var stName = STATUS_LABEL[st] || st;
+    var payout = Number(d.payout_amount || 10000);
+    var imgs = normalizeImages(d.images);
+    var editable = (st === 'pending_review' || st === 'approved' || st === 'rejected');
+    var blogId = d.claimed_by_blog_id || d.blog_id || '';
+    var pubUrl = d.published_url || d.post_url || '';
+
+    var headHtml = '<div class="d-head">'
+      + '<div class="d-meta">'
+      + '<span class="st-pill ' + esc(st) + '">' + esc(stName) + '</span>'
+      + (d.series_label ? '<span class="meta-tag">[' + esc(d.series_label) + ']</span>' : '')
+      + (d.slug ? '<span class="meta-id">' + esc(d.slug) + '</span>' : '')
+      + (d.required_keyword ? '<span class="meta-tag">필수 키워드: ' + esc(d.required_keyword) + '</span>' : '')
+      + '</div>'
+      + '<span class="meta-tag num">정산금 ' + won(payout) + '</span>'
+      + '</div>';
+
+    if (editable) {
+      return '<article class="d-card" data-card-id="' + id + '">'
+        + headHtml
+        + '<div class="field-grid">'
+        + '<div>'
+        + '<label class="f-lbl" for="ti_' + id + '"><span>추천 제목</span></label>'
+        + '<input type="text" class="title-in" id="ti_' + id + '" data-f="title" value="' + esc(d.title || '') + '" placeholder="블로거에게 전달할 추천 제목">'
+        + '</div>'
+        + '<div>'
+        + '<label class="f-lbl" for="gu_' + id + '"><span>첫 두 문장 직접 타이핑 가이드 (복붙 누락 방지 구간)</span></label>'
+        + '<textarea class="guide-ta" id="gu_' + id + '" data-f="guide" placeholder="블로거가 키보드로 직접 타이핑할 첫 두 문장 가이드">' + esc(d.first_two_lines_guide || '') + '</textarea>'
+        + '</div>'
+        + '<div>'
+        + '<label class="f-lbl" for="bo_' + id + '"><span>이어붙일 본문 원고</span><span class="cnt" id="cnt_' + id + '">' + charStat(d.body_text || '') + '</span></label>'
+        + '<textarea class="auto-ta" id="bo_' + id + '" data-f="body" data-cnt-id="cnt_' + id + '" placeholder="본문 원고 ([사진1], [사진2] 마커 포함)">' + esc(d.body_text || '') + '</textarea>'
+        + '</div>'
+        + renderThumbStrip(imgs)
+        + '<div class="field-row-2">'
+        + '<div>'
+        + '<label class="f-lbl" for="lk_' + id + '"><span>본문 내 필수 링크</span></label>'
+        + '<input type="url" id="lk_' + id + '" data-f="link" value="' + esc(d.required_link || 'https://www.ocanspic.com') + '">'
+        + '</div>'
+        + '<div>'
+        + '<label class="f-lbl" for="no_' + id + '"><span>대표 메모 (보류 사유 · 내부 기록)</span></label>'
+        + '<input type="text" id="no_' + id + '" data-f="note" value="' + esc(d.ceo_note || '') + '" placeholder="내부 관리용 한 줄 메모">'
+        + '</div>'
+        + '</div>'
+        + '</div>'
+        + '<div class="d-foot">'
+        + '<div class="d-acts-main">'
+        + (st !== 'approved'
+            ? '<button type="button" class="btn approve" data-act="saveApprove" data-id="' + id + '">[승인 · 자판기 투입]</button>'
+            : '<button type="button" class="btn approve" data-act="saveOnly" data-id="' + id + '">[수정 저장 · 자판기 유지]</button>')
+        + (st !== 'approved'
+            ? '<button type="button" class="btn line" data-act="saveOnly" data-id="' + id + '">[수정 저장]</button>'
+            : '')
+        + '</div>'
+        + '<div class="d-acts-sub">'
+        + (st !== 'rejected'
+            ? '<button type="button" class="btn warn sm" data-act="reject" data-id="' + id + '">[보류]</button>'
+            : '')
+        + '</div>'
+        + '</div>'
+        + '</article>';
+    }
+
+    if (st === 'claimed') {
+      var blogLink = blogId ? ('https://blog.naver.com/' + encodeURIComponent(blogId)) : '';
+      var rem = remainText(d.claim_expires_at);
+      var isOpenC = !!openPreviews[d.id];
+      return '<article class="d-card" data-card-id="' + id + '">'
+        + headHtml
+        + '<div class="field-grid">'
+        + '<h2>' + esc(d.title || '') + '</h2>'
+        + '<div class="settle-box">'
+        + '<div class="settle-line">'
+        + '<span>배정 블로거: ' + (blogLink ? '<a class="ext-link" href="' + esc(blogLink) + '" target="_blank" rel="noopener">blog.naver.com/' + esc(blogId) + ' ' + EXT_SVG + '</a>' : '<b>미확인</b>') + '</span>'
+        + '<span class="muted">배정 시각 ' + dt(d.claimed_at) + (rem ? ' · ' + esc(rem) : '') + '</span>'
+        + '</div>'
+        + '</div>'
+        + renderThumbStrip(imgs)
+        + '<div>'
+        + '<button type="button" class="btn line sm" data-act="togglePreview" data-id="' + id + '">' + (isOpenC ? '[원고 본문 접기]' : '[원고 본문 펼쳐보기]') + '</button>'
+        + (isOpenC ? '<div class="raw-preview">' + esc((d.first_two_lines_guide ? '[첫 두 문장 가이드]\n' + d.first_two_lines_guide + '\n\n' : '') + (d.body_text || '')) + '</div>' : '')
+        + '</div>'
+        + '</div>'
+        + '<div class="d-foot">'
+        + '<div class="d-acts-main">'
+        + '<button type="button" class="btn warn sm" data-act="releaseClaim" data-id="' + id + '">[배정 잠금 강제 해제 · 자판기 복귀]</button>'
+        + '</div>'
+        + '<span class="muted">만료 시각 ' + dt(d.claim_expires_at) + '</span>'
+        + '</div>'
+        + '</article>';
+    }
+
+    var isOpenV = !!openPreviews[d.id];
+    var transferTxt = formatTransferLine(d);
+    return '<article class="d-card" data-card-id="' + id + '">'
+      + headHtml
+      + '<div class="field-grid">'
+      + '<h2>' + esc(d.title || '') + '</h2>'
+      + '<div class="settle-box">'
+      + '<div class="settle-line">'
+      + '<span>블로거 아이디: <b>' + esc(blogId || '-') + '</b>' + (d.writer_phone ? ' · 연락처 ' + esc(d.writer_phone) : '') + '</span>'
+      + '<span class="muted">검수 통과 ' + dt(d.verified_at || d.updated_at) + (d.settled_at ? ' · 정산 완료 ' + dt(d.settled_at) : '') + '</span>'
+      + '</div>'
+      + (pubUrl
+          ? '<div class="settle-line"><a class="ext-link" href="' + esc(pubUrl) + '" target="_blank" rel="noopener">' + esc(pubUrl) + ' ' + EXT_SVG + '</a></div>'
+          : '<div class="settle-line"><span class="muted">발행 URL 정보 없음</span></div>')
+      + '<div class="settle-line">'
+      + '<span class="settle-bank num">' + esc(d.bank_name || '은행미상') + ' ' + esc(d.bank_account || '-') + ' · 예금주 ' + esc(d.account_holder || '-') + '</span>'
+      + '<span class="settle-bank num">' + won(payout) + '</span>'
+      + '</div>'
+      + '</div>'
+      + '<div>'
+      + '<button type="button" class="btn line sm" data-act="togglePreview" data-id="' + id + '">' + (isOpenV ? '[원고 본문 접기]' : '[배정된 원고 본문 보기]') + '</button>'
+      + (isOpenV ? '<div class="raw-preview">' + esc(d.body_text || '') + '</div>' : '')
+      + '</div>'
+      + '</div>'
+      + '<div class="d-foot">'
+      + '<div class="d-acts-main">'
+      + '<button type="button" class="btn line sm" data-act="copyTransfer" data-txt="' + esc(transferTxt) + '">[이체 목록 텍스트 복사]</button>'
+      + (d.bank_account ? '<button type="button" class="btn line sm" data-act="copyAcct" data-txt="' + esc(d.bank_account) + '">[계좌번호만 복사]</button>' : '')
+      + (st === 'verified_live'
+          ? '<button type="button" class="btn approve" data-act="markSettled" data-id="' + id + '">[정산 완료 체크]</button>'
+          : '')
+      + '</div>'
+      + '<div class="d-acts-sub">'
+      + (st === 'verified_live'
+          ? '<button type="button" class="btn warn sm" data-act="rejectPrompt" data-id="' + id + '">[보류 전환]</button>'
+          : '')
+      + '</div>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function readCardPayload(id) {
+    var card = document.querySelector('[data-card-id="' + CSS.escape(id) + '"]');
+    if (!card) return null;
+    var ti = card.querySelector('[data-f="title"]');
+    var gu = card.querySelector('[data-f="guide"]');
+    var bo = card.querySelector('[data-f="body"]');
+    var lk = card.querySelector('[data-f="link"]');
+    var no = card.querySelector('[data-f="note"]');
+    if (!ti || !bo) return null;
+    return {
+      action: 'desk_save',
+      id: id,
+      title: ti.value.trim(),
+      first_two_lines_guide: gu ? gu.value.trim() : '',
+      body_text: bo.value,
+      ceo_note: no ? no.value.trim() : '',
+      required_link: lk ? (lk.value.trim() || 'https://www.ocanspic.com') : 'https://www.ocanspic.com'
+    };
+  }
+
+  function saveCard(id) {
+    var payload = readCardPayload(id);
+    if (!payload) return Promise.resolve({ ok: true });
+    if (!payload.title) {
+      toast('제목을 입력해 주세요.');
+      return Promise.resolve({ ok: false });
+    }
+    return api(payload);
+  }
+
+  $('cardList').addEventListener('input', function(e) {
+    var t = e.target;
+    if (t && t.tagName === 'TEXTAREA') {
+      autoResize(t);
+      var cntId = t.getAttribute('data-cnt-id');
+      if (cntId && $(cntId)) {
+        $(cntId).textContent = charStat(t.value);
+      }
+    }
+  });
+
+  $('cardList').addEventListener('click', function(e) {
+    var zoomEl = e.target.closest('[data-act="zoom"]');
+    if (zoomEl) {
+      var imgEl = zoomEl.querySelector('img');
+      var src = (imgEl && imgEl.currentSrc) || zoomEl.getAttribute('data-url') || '';
+      $('lbImg').src = src;
+      $('lbCap').textContent = zoomEl.getAttribute('data-cap') || '';
+      $('lightbox').hidden = false;
+      return;
+    }
+
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    var act = btn.getAttribute('data-act');
+    var id = btn.getAttribute('data-id');
+
+    if (act === 'saveOnly') {
+      btn.disabled = true;
+      saveCard(id).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          if (res && (res.error || res.message)) toast(res.error || res.message);
+          return;
+        }
+        toast('원고 수정사항을 저장했습니다.');
+        loadList();
+      });
+      return;
+    }
+
+    if (act === 'saveApprove') {
+      btn.disabled = true;
+      saveCard(id).then(function(saved) {
+        if (!saved || !saved.ok) {
+          btn.disabled = false;
+          if (saved && (saved.error || saved.message)) toast(saved.error || saved.message);
+          return;
+        }
+        return api({ action: 'desk_approve', ids: [id] }).then(function(res) {
+          btn.disabled = false;
+          if (!res || !res.ok) {
+            toast((res && (res.error || res.message)) || '승인 처리에 실패했습니다.');
+            return;
+          }
+          toast('승인 완료 · 3단 자판기에 즉시 투입되었습니다.');
+          loadList();
+        });
+      });
+      return;
+    }
+
+    if (act === 'reject') {
+      var payload = readCardPayload(id);
+      var note = payload ? payload.ceo_note : '';
+      btn.disabled = true;
+      api({ action: 'desk_reject', id: id, ceo_note: note }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '보류 처리에 실패했습니다.');
+          return;
+        }
+        toast('보류 탭으로 이동했습니다.');
+        loadList();
+      });
+      return;
+    }
+
+    if (act === 'rejectPrompt') {
+      var reason = prompt('보류 사유 메모를 입력해 주세요 (선택):', '');
+      if (reason === null) return;
+      btn.disabled = true;
+      api({ action: 'desk_reject', id: id, ceo_note: reason.trim() }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '보류 처리에 실패했습니다.');
+          return;
+        }
+        toast('보류 상태로 전환했습니다.');
+        loadList();
+      });
+      return;
+    }
+
+    if (act === 'releaseClaim') {
+      if (!confirm('이 블로거의 24시간 배정 잠금을 해제하고 원고를 다시 자판기 대기열로 복귀시킬까요?')) return;
+      btn.disabled = true;
+      api({ action: 'desk_release_claim', id: id }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '잠금 해제에 실패했습니다.');
+          return;
+        }
+        toast('배정 잠금을 해제하여 자판기 대기열로 복귀시켰습니다.');
+        loadList();
+      });
+      return;
+    }
+
+    if (act === 'togglePreview') {
+      openPreviews[id] = !openPreviews[id];
+      paintAll();
+      return;
+    }
+
+    if (act === 'copyTransfer') {
+      copyText(btn.getAttribute('data-txt') || '', '이체 정보를 복사했습니다.');
+      return;
+    }
+
+    if (act === 'copyAcct') {
+      copyText(btn.getAttribute('data-txt') || '', '계좌번호를 복사했습니다.');
+      return;
+    }
+
+    if (act === 'markSettled') {
+      if (!confirm('이체 완료 건으로 정산 마감 처리할까요?')) return;
+      btn.disabled = true;
+      api({ action: 'desk_mark_settled', ids: [id] }).then(function(res) {
+        btn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && (res.error || res.message)) || '정산 완료 처리에 실패했습니다.');
+          return;
+        }
+        toast('정산 완료로 마감했습니다.');
+        loadList();
+      });
+    }
+  });
+
+  $('tabs').addEventListener('click', function(e) {
+    var b = e.target.closest('.tab');
+    if (!b) return;
+    var nextSt = b.getAttribute('data-st');
+    if (!nextSt || nextSt === curTab) return;
+    curTab = nextSt;
+    var hasRows = allDrafts.some(function(d) { return d.status === curTab; });
+    if (!hasRows && counts[curTab] > 0) {
+      loadList(curTab);
+    } else {
+      paintAll();
+    }
+  });
+
+  $('btnApproveTab').onclick = function() {
+    var visible = allDrafts.filter(function(d) { return d.status === curTab; });
+    if (!visible.length) return;
+    if (!confirm('현재 화면의 ' + visible.length + '건 원고 수정사항을 모두 저장하고 일괄 승인하여 자판기에 투입할까요?')) return;
+    var btn = $('btnApproveTab');
+    btn.disabled = true;
+    var chain = Promise.resolve();
+    visible.forEach(function(d) {
+      chain = chain.then(function() { return saveCard(String(d.id)); });
+    });
+    chain.then(function() {
+      var ids = visible.map(function(d) { return d.id; });
+      return api({ action: 'desk_approve', ids: ids });
+    }).then(function(res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        toast((res && (res.error || res.message)) || '일괄 승인에 실패했습니다.');
+        return;
+      }
+      toast(visible.length + '건 일괄 승인 · 자판기 투입 완료');
+      loadList();
+    });
+  };
+
+  $('btnReverify').onclick = function() {
+    var btn = $('btnReverify');
+    btn.disabled = true;
+    toast('전체공개 생존 여부를 재검수하는 중입니다...');
+    api({ action: 'desk_reverify' }).then(function(res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        toast((res && (res.error || res.message)) || '재검수 요청에 실패했습니다.');
+        return;
+      }
+      var box = $('reverifyNotice');
+      var summary = res.message || ('생존 일괄 재검수 완료: 점검 ' + n(res.checked || res.total || 0) + '건 · 생존 ' + n(res.alive || res.passed || 0) + '건' + (res.failed != null ? ' · 이탈/비공개 ' + n(res.failed) + '건' : ''));
+      box.textContent = '[' + dt(new Date().toISOString()) + ' 재검수 결과] ' + summary;
+      box.hidden = false;
+      toast('생존 일괄 재검수를 완료했습니다.');
+      loadList();
+    });
+  };
+
+  $('btnCopyAllTransfers').onclick = function() {
+    var visible = allDrafts.filter(function(d) { return d.status === 'verified_live'; });
+    if (!visible.length) return toast('복사할 정산 대기 내역이 없습니다.');
+    var lines = visible.map(function(d, idx) {
+      return (idx + 1) + '. ' + formatTransferLine(d);
+    });
+    copyText(lines.join('\n'), '정산 대기 ' + visible.length + '건 이체 목록을 복사했습니다.');
+  };
+
+  $('btnSettleAll').onclick = function() {
+    var visible = allDrafts.filter(function(d) { return d.status === 'verified_live'; });
+    if (!visible.length) return;
+    if (!confirm('검수 통과 · 정산 대기 ' + visible.length + '건을 모두 정산 완료로 일괄 체크할까요?')) return;
+    var btn = $('btnSettleAll');
+    btn.disabled = true;
+    var ids = visible.map(function(d) { return d.id; });
+    api({ action: 'desk_mark_settled', ids: ids }).then(function(res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        toast((res && (res.error || res.message)) || '일괄 정산 마감에 실패했습니다.');
+        return;
+      }
+      toast(visible.length + '건 정산 완료 처리했습니다.');
+      loadList();
+    });
+  };
+
+  $('lbClose').onclick = function() { $('lightbox').hidden = true; $('lbImg').src = ''; };
+  $('lightbox').onclick = function(e) {
+    if (e.target === $('lightbox')) {
+      $('lightbox').hidden = true;
+      $('lbImg').src = '';
+    }
+  };
+
+  $('lockForm').onsubmit = function(e) {
+    e.preventDefault();
+    var v = $('pw').value.trim();
+    if (!v) {
+      $('lockErr').textContent = '관리자 비밀번호를 입력해 주세요.';
+      return;
+    }
+    KEY = v;
+    $('btnUnlock').disabled = true;
+    $('lockErr').textContent = '';
+    loadList().then(function(ok) {
+      $('btnUnlock').disabled = false;
+      if (!ok) {
+        if (KEY) lockScreen('비밀번호를 확인하거나 서버 배포 상태를 점검해 주세요.');
+        return;
+      }
+      storedKey(KEY);
+      $('pw').value = '';
+    });
+  };
+
+  $('btnReload').onclick = function() {
+    loadList().then(function(ok) {
+      if (ok) toast('최신 원고 상태로 갱신했습니다.');
+    });
+  };
+
+  $('btnLogout').onclick = function() {
+    lockScreen('');
+  };
+
+  var saved = storedKey();
+  if (saved) {
+    KEY = saved;
+    loadList().then(function(ok) {
+      if (!ok && KEY) lockScreen('');
+    });
+  }
+})();
+</script>
+</body>
+</html>

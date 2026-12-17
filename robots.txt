@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /pay-success
 Disallow: /pay-fail
+Disallow: /admin
+Disallow: /blog-desk
+Disallow: /writer
 
 Sitemap: https://www.ocanspic.com/sitemap.xml

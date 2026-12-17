@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>오캔스픽 일상 블로거 원고 자판기</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="config.js"></script>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --paper: #F7F8FA;
+  --beige: #FAF8F3;
+  --ink: #181A20;
+  --navy: #20213B;
+  --sub: #555869;
+  --muted: #8A8E9E;
+  --line: #E4E6EC;
+  --line-strong: #C9CDD8;
+  --lime: #D9EDB6;
+  --olive: #2F5711;
+  --red: #B4463C;
+  --accent: #4E4496;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: -0.3px;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+.num, input { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration: none; }
+
+/* Minimal Top Bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+header .in {
+  max-width: 720px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--navy);
+}
+.brand span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 7px;
+}
+.pool-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px 96px;
+}
+
+/* Main Heading: No Subtitle/Kicker Above h1 */
+h1 {
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 800;
+  letter-spacing: -0.65px;
+  color: var(--navy);
+  margin: 0;
+}
+h2 {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--navy);
+  margin: 0;
+}
+h3 {
+  font-size: 14.5px;
+  line-height: 21px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  color: var(--navy);
+  margin: 0;
+}
+p { margin: 0; }
+.lead {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--sub);
+}
+
+/* Summary Strip (border-top & border-bottom only, zero border-radius) */
+.summary-strip {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.sum-cell {
+  padding: 13px 12px;
+}
+.sum-cell + .sum-cell {
+  border-left: 1px solid var(--line);
+}
+.sum-cell small {
+  display: block;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sum-cell strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--navy);
+}
+
+/* Pill Buttons (999px allowed) */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:hover { background: #2E3156; }
+.btn.line {
+  background: #FFFFFF;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn.line:hover { border-color: var(--navy); }
+.btn.primary-lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #263F0B;
+}
+.btn.primary-lime:hover { background: #CBE6A0; border-color: #CBE6A0; }
+.btn.sm {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.btn.full {
+  width: 100%;
+  height: 46px;
+  font-size: 15px;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Sharp Notion Inputs (border only, border-radius: 0, pure white) */
+input[type="text"],
+input[type="url"],
+input[type="tel"] {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: #FFFFFF;
+  padding: 0 13px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="tel"]:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+/* Step Sections (border only, border-radius: 0, pure white) */
+.step-card {
+  margin-top: 22px;
+  padding: 22px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.step-card.locked {
+  opacity: 0.52;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 750;
+  background: var(--paper);
+  color: var(--sub);
+}
+.step-pill.ok {
+  background: var(--lime);
+  color: #263F0B;
+}
+.step-pill.live {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+.step-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--sub);
+}
+
+.in-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.in-row input { flex: 1; }
+
+/* Neutral Status / Feedback Box (no border, zero border-radius, neutral gray/beige) */
+.msg-box {
+  margin-top: 14px;
+  padding: 14px 15px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.msg-box.beige {
+  background: var(--beige);
+}
+.msg-title {
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 21px;
+  color: var(--navy);
+}
+.msg-title.good { color: var(--olive); }
+.msg-title.bad { color: var(--red); }
+.msg-sub {
+  margin-top: 4px;
+  color: var(--sub);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+.text-reset {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Step 2: Claimed Draft Workspace */
+.timer-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.timer-val {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.timer-val.urgent {
+  color: var(--red);
+}
+
+.rules-box {
+  margin-top: 14px;
+  padding: 15px 16px;
+  background: var(--beige);
+  border: 0;
+  border-radius: 0;
+}
+.rules-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink);
+}
+.rules-list li b {
+  color: var(--navy);
+}
+
+.draft-block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.no-copy-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--red);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 750;
+}
+
+.copy-surface {
+  padding: 14px 15px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink);
+}
+.copy-surface.title-val {
+  font-size: 16.5px;
+  line-height: 25px;
+  font-weight: 750;
+  color: var(--navy);
+}
+.typing-guard {
+  padding: 15px 16px;
+  background: var(--beige);
+  border: 0;
+  border-radius: 0;
+  font-size: 15.5px;
+  line-height: 25px;
+  font-weight: 650;
+  color: var(--navy);
+  white-space: pre-wrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.typing-help {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--sub);
+}
+.body-surface {
+  padding: 16px 15px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  font-size: 14.5px;
+  line-height: 24px;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.photo-marker {
+  display: inline-block;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 9px;
+  margin: 2px 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 750;
+  vertical-align: baseline;
+}
+
+/* Attached Photos Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.photo-item {
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+.photo-thumb-wrap {
+  width: 100%;
+  height: 196px;
+  background: #ECEEF2;
+  cursor: pointer;
+  overflow: hidden;
+}
+.photo-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.photo-meta {
+  padding: 11px 12px 13px;
+  display: grid;
+  gap: 8px;
+}
+.photo-cap {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--sub);
+}
+.photo-cap b {
+  color: var(--navy);
+  margin-right: 4px;
+}
+.photo-acts {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Link & Keyword Strip */
+.req-grid {
+  display: grid;
+  gap: 10px;
+}
+.req-row {
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.req-val {
+  font-size: 14.5px;
+  line-height: 21px;
+  font-weight: 750;
+  color: var(--navy);
+  word-break: break-all;
+}
+
+/* Step 3: Submission Form */
+.form-grid {
+  margin-top: 14px;
+  display: grid;
+  gap: 13px;
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.f-label {
+  display: block;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--sub);
+  margin-bottom: 5px;
+}
+.reason-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--ink);
+}
+.reason-list li + li {
+  margin-top: 4px;
+}
+
+/* Lightbox (Pure SVG close X, zero background box) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(18, 20, 28, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lb-top {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  line-height: 19px;
+}
+.bare-x {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 6px;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bare-x svg {
+  width: 22px;
+  height: 22px;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 76%;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(24, 26, 32, 0.94);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 19px;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s;
+  pointer-events: none;
+  z-index: 80;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+.toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 23px; line-height: 31px; }
+  .brand span { display: none; }
+  .in-row { flex-direction: column; align-items: stretch; }
+  .in-row .btn { width: 100%; }
+  .photo-grid, .form-row-2 { grid-template-columns: 1fr; }
+  .sum-cell strong { font-size: 16px; line-height: 22px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="brand">오캔스픽<span>원고 자판기</span></div>
+    <span class="pool-pill num" id="topPoolBadge">배정 가능 원고 확인 중</span>
+  </div>
+</header>
+
+<main>
+  <h1>오캔스픽 일상 블로거 원고 자판기</h1>
+  <p class="lead">건당 <b class="num" id="leadPayout">10,000원</b> 정산 · 1인 1고유 원고 단독 배정 · 중복 없는 일상 후기 원고와 실사용 사진을 즉시 받아 발행합니다.</p>
+
+  <div class="summary-strip">
+    <div class="sum-cell"><small>현재 배정 가능 원고</small><strong class="num" id="sAvail">-</strong></div>
+    <div class="sum-cell"><small>건당 정산 금액</small><strong class="num" id="sPayout">10,000원</strong></div>
+    <div class="sum-cell"><small>단독 잠금 시간</small><strong>24시간 보장</strong></div>
+  </div>
+
+  <!-- 1단계 -->
+  <section class="step-card" id="step1Card">
+    <div class="step-head">
+      <h2>[1단계] 내 네이버 블로그 자격 자동 확인</h2>
+      <span class="step-pill live" id="step1Badge">진행 단계</span>
+    </div>
+    <p class="step-desc">본인이 운영하는 네이버 블로그 주소를 입력하면 3초 안에 참여 가능 여부를 확인합니다.</p>
+
+    <form id="checkForm" class="in-row" autocomplete="off">
+      <input type="text" id="blogUrlIn" placeholder="예: blog.naver.com/아이디" autocomplete="url">
+      <button type="submit" class="btn" id="btnCheckBlog">[자격 확인하기]</button>
+    </form>
+
+    <div class="msg-box" id="checkResultBox" hidden></div>
+  </section>
+
+  <!-- 2단계 -->
+  <section class="step-card locked" id="step2Card">
+    <div class="step-head">
+      <h2>[2단계] 나만의 고유 원고 및 사진 받기</h2>
+      <span class="step-pill" id="step2Badge">1단계 완료 후 열림</span>
+    </div>
+    <p class="step-desc">배정 버튼을 누르면 다른 블로거에게 절대 중복 노출되지 않도록 24시간 동안 내 아이디로 단독 잠금됩니다.</p>
+
+    <div id="claimPromptWrap" style="margin-top:16px;">
+      <button type="button" class="btn primary-lime full" id="btnClaimDraft" disabled>[단독 원고 배정받기 (24시간 잠금)]</button>
+    </div>
+
+    <div id="draftWorkspace" hidden>
+      <div class="timer-bar">
+        <span style="font-size:13.5px;color:var(--sub);font-weight:650;">배정 만료까지 남은 시간 (<span id="assignedBlogId">-</span> 단독 잠금)</span>
+        <span class="timer-val num" id="countdownTxt">24시간 00분 00초</span>
+      </div>
+
+      <div class="rules-box">
+        <h3>[필수 작성 규칙 3줄 · 미준수 시 자동 검수 반려]</h3>
+        <ul class="rules-list">
+          <li><b>1. 첫 두 문장 직접 타이핑 필수:</b> 네이버 복붙 누락 방지를 위해 본문 첫 두 문장은 복사하지 말고, 아래 첫 문장 가이드를 보며 키보드로 직접 타이핑해 글을 시작해 주세요.</li>
+          <li><b>2. 실사용 사진 순서대로 첨부:</b> 직접 타이핑한 두 문장 바로 아래에 본문 원문을 붙여넣고, 본문 안의 <b>[사진1]</b>, <b>[사진2]</b> 위치에 아래 실사용 사진을 저장해 순서대로 넣고 마커 글자는 지워 주세요.</li>
+          <li><b>3. 필수 링크 · 전체공개 유지:</b> 본문 안에 공식 홈페이지 링크(<span id="ruleLinkTxt">https://www.ocanspic.com</span>)가 클릭 가능하게 포함되어야 하며, <b>전체공개(검색 허용)</b>로 발행 후 최소 24시간 이상 유지해 주세요.</li>
+        </ul>
+      </div>
+
+      <div class="draft-block">
+        <div class="block-head">
+          <h3>추천 제목 (그대로 쓰거나 어미만 자연스럽게 다듬기 가능)</h3>
+          <button type="button" class="btn line sm" id="btnCopyTitle">[제목 복사]</button>
+        </div>
+        <div class="copy-surface title-val" id="dTitle"></div>
+      </div>
+
+      <div class="draft-block">
+        <div class="block-head">
+          <h3>직접 타이핑할 첫 두 문장 가이드</h3>
+          <span class="no-copy-pill">[직접 타이핑 구간 · 복사 비활성]</span>
+        </div>
+        <div class="typing-guard" id="dFirstTwo" aria-label="직접 타이핑 구간"></div>
+        <p class="typing-help">위 두 문장을 눈으로 보면서 네이버 블로그 에디터 첫 줄에 키보드로 직접 입력해 글을 시작해 주세요. (어미는 본인 평소 말투로 살짝 바꿔도 좋습니다.)</p>
+      </div>
+
+      <div class="draft-block">
+        <div class="block-head">
+          <h3>이어붙일 본문 원문</h3>
+          <button type="button" class="btn sm" id="btnCopyBody">[본문 복사]</button>
+        </div>
+        <div class="body-surface" id="dBodyPreview"></div>
+      </div>
+
+      <div class="draft-block" id="photoBlock">
+        <div class="block-head">
+          <h3>첨부할 실사용 사진 목록 (<span id="photoCnt">0</span>장)</h3>
+          <span style="font-size:12.5px;color:var(--muted);">카카오톡 인앱 브라우저에서는 원본 열기 후 길게 눌러 저장</span>
+        </div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+
+      <div class="draft-block">
+        <div class="block-head">
+          <h3>본문 내 필수 포함 항목</h3>
+        </div>
+        <div class="req-grid">
+          <div class="req-row" id="reqKwRow" hidden>
+            <div>
+              <small style="display:block;font-size:12px;color:var(--muted);font-weight:600;">본문 내 필수 포함 키워드</small>
+              <span class="req-val" id="dKeyword"></span>
+            </div>
+            <button type="button" class="btn line sm" id="btnCopyKw">[키워드 복사]</button>
+          </div>
+          <div class="req-row">
+            <div>
+              <small style="display:block;font-size:12px;color:var(--muted);font-weight:600;">본문 내 필수 포함 링크 (본문 하단 첨부)</small>
+              <span class="req-val" id="dLink">https://www.ocanspic.com</span>
+            </div>
+            <button type="button" class="btn line sm" id="btnCopyLink">[링크 복사]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3단계 -->
+  <section class="step-card locked" id="step3Card">
+    <div class="step-head">
+      <h2>[3단계] 발행 URL 제출 및 5초 자동 검수</h2>
+      <span class="step-pill" id="step3Badge">원고 배정 후 열림</span>
+    </div>
+    <p class="step-desc">전체공개로 발행한 네이버 블로그 글 주소와 정산받을 본인 계좌를 입력하면 5초 안에 실시간 검수가 완료됩니다.</p>
+
+    <form id="submitForm" class="form-grid" autocomplete="on">
+      <div>
+        <label class="f-label" for="postUrlIn">전체공개 발행된 네이버 블로그 글 URL</label>
+        <input type="url" id="postUrlIn" placeholder="예: https://blog.naver.com/아이디/223000000000" disabled>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="f-label" for="bankNameIn">은행명</label>
+          <input type="text" id="bankNameIn" placeholder="예: 카카오뱅크, 국민은행, 토스뱅크" disabled>
+        </div>
+        <div>
+          <label class="f-label" for="bankAcctIn">계좌번호 (숫자만 입력)</label>
+          <input type="tel" id="bankAcctIn" inputmode="numeric" placeholder="하이픈(-) 없이 숫자만 입력" disabled>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="f-label" for="holderIn">예금주 성함</label>
+          <input type="text" id="holderIn" placeholder="실명 입력" disabled>
+        </div>
+        <div>
+          <label class="f-label" for="phoneIn">휴대폰 번호 (정산 안내용)</label>
+          <input type="tel" id="phoneIn" inputmode="tel" placeholder="예: 010-1234-5678" disabled>
+        </div>
+      </div>
+      <div style="margin-top:4px;">
+        <button type="submit" class="btn primary-lime full" id="btnSubmitPost" disabled>[실시간 검수 및 10,000원 정산 신청]</button>
+      </div>
+    </form>
+
+    <div class="msg-box" id="submitResultBox" hidden></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-top">
+    <span id="lbCap"></span>
+    <button type="button" class="bare-x" id="lbClose" aria-label="사진 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <img id="lbImg" src="" alt="실사용 사진 원본 보기">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var C = window.OCAN_CONFIG || {};
+  var API_URL = (C.SUPABASE_URL || 'https://foumovwrenrydfnutlpl.supabase.co') + '/functions/v1/blog-vending-api';
+  var CLAIM_STORAGE_KEY = 'ocan_writer_claim_v1';
+  var BANK_STORAGE_KEY = 'ocan_writer_bank_v1';
+
+  var state = {
+    payout: 10000,
+    availableCount: null,
+    blogUrl: '',
+    blogId: '',
+    blogTitle: '',
+    eligible: false,
+    claimToken: '',
+    draft: null,
+    verifiedDone: false,
+    timerId: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function n(v) { return (Number(v) || 0).toLocaleString('ko-KR'); }
+  function won(v) { return n(v) + '원'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.classList.remove('on'); }, 2400);
+  }
+
+  function copyText(t, doneMsg) {
+    var msg = doneMsg || '복사했습니다';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function() {
+        toast(msg);
+      }).catch(function() {
+        fallbackCopy(t, msg);
+      });
+    } else {
+      fallbackCopy(t, msg);
+    }
+  }
+  function fallbackCopy(t, msg) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    a.remove();
+    toast(msg);
+  }
+
+  function api(body) {
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'apikey': C.SUPABASE_ANON_KEY || '',
+        'authorization': 'Bearer ' + (C.SUPABASE_ANON_KEY || '')
+      },
+      body: JSON.stringify(body)
+    }).then(function(r) {
+      return r.json().catch(function() {
+        return { ok: false, error: '서버 응답 오류 (' + r.status + ')' };
+      });
+    }).catch(function() {
+      return { ok: false, error: '네트워크 연결을 확인해 주세요.' };
+    });
+  }
+
+  function normalizeBlogInput(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^[a-zA-Z0-9_-]{2,40}$/.test(s)) {
+      return 'https://blog.naver.com/' + s;
+    }
+    if (!/^https?:\/\//i.test(s)) {
+      s = 'https://' + s;
+    }
+    return s;
+  }
+
+  function readSavedClaim() {
+    try {
+      var raw = localStorage.getItem(CLAIM_STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.claim_token && (parsed.blog_id || parsed.blog_url)) {
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeSavedClaim(blogId, blogUrl, claimToken) {
+    try {
+      localStorage.setItem(CLAIM_STORAGE_KEY, JSON.stringify({
+        blog_id: blogId || '',
+        blog_url: blogUrl || (blogId ? ('https://blog.naver.com/' + blogId) : ''),
+        claim_token: claimToken || '',
+        saved_at: new Date().toISOString()
+      }));
+    } catch (e) {}
+  }
+
+  function clearSavedClaim() {
+    try { localStorage.removeItem(CLAIM_STORAGE_KEY); } catch (e) {}
+  }
+
+  function loadBankDraft() {
+    try {
+      var raw = localStorage.getItem(BANK_STORAGE_KEY);
+      if (!raw) return;
+      var b = JSON.parse(raw);
+      if (b.bank_name && !$('bankNameIn').value) $('bankNameIn').value = b.bank_name;
+      if (b.bank_account && !$('bankAcctIn').value) $('bankAcctIn').value = b.bank_account;
+      if (b.account_holder && !$('holderIn').value) $('holderIn').value = b.account_holder;
+      if (b.writer_phone && !$('phoneIn').value) $('phoneIn').value = b.writer_phone;
+    } catch (e) {}
+  }
+
+  function saveBankDraft() {
+    try {
+      localStorage.setItem(BANK_STORAGE_KEY, JSON.stringify({
+        bank_name: $('bankNameIn').value.trim(),
+        bank_account: $('bankAcctIn').value.replace(/\D/g, ''),
+        account_holder: $('holderIn').value.trim(),
+        writer_phone: $('phoneIn').value.trim()
+      }));
+    } catch (e) {}
+  }
+
+  function localFallbackUrl(u) {
+    var s = String(u || '').trim();
+    if (s.indexOf('https://www.ocanspic.com/') === 0) {
+      return './' + s.slice('https://www.ocanspic.com/'.length);
+    }
+    if (s.indexOf('/') === 0) {
+      return '.' + s;
+    }
+    return '';
+  }
+
+  function updatePayoutDisplay(amt) {
+    var val = Number(amt) || 10000;
+    state.payout = val;
+    $('leadPayout').textContent = won(val);
+    $('sPayout').textContent = won(val);
+    $('btnSubmitPost').textContent = '[실시간 검수 및 ' + won(val) + ' 정산 신청]';
+  }
+
+  function loadPoolInfo() {
+    return api({ action: 'pool_info' }).then(function(d) {
+      if (!d || !d.ok) {
+        $('topPoolBadge').textContent = '건당 10,000원 정산';
+        $('sAvail').textContent = '조회 중';
+        return;
+      }
+      var cnt = Number(d.available_count || 0);
+      state.availableCount = cnt;
+      $('sAvail').textContent = n(cnt) + '건';
+      $('topPoolBadge').textContent = cnt > 0 ? ('배정 가능 원고 ' + n(cnt) + '건') : '현재 원고 재충전 대기';
+      if (d.payout_amount) updatePayoutDisplay(d.payout_amount);
+    });
+  }
+
+  function formatBodyWithMarkers(txt) {
+    var safe = esc(txt || '');
+    return safe.replace(/\[(사진\s*\d+)\]/g, '<span class="photo-marker">[$1]</span>');
+  }
+
+  function normalizeImages(imgs) {
+    if (!Array.isArray(imgs)) return [];
+    return imgs.map(function(im, idx) {
+      if (typeof im === 'string') {
+        return { slot: '사진' + (idx + 1), url: im, caption: '' };
+      }
+      return {
+        slot: im.slot || ('사진' + (idx + 1)),
+        url: im.url || '',
+        caption: im.caption || ''
+      };
+    }).filter(function(im) { return !!im.url; });
+  }
+
+  function startCountdown(expiresAt) {
+    if (state.timerId) clearInterval(state.timerId);
+    var el = $('countdownTxt');
+    function tick() {
+      if (state.verifiedDone) {
+        el.classList.remove('urgent');
+        el.textContent = '검수 통과 · 정산 대기 접수됨';
+        return;
+      }
+      if (!expiresAt) {
+        el.textContent = '24시간 단독 잠금 중';
+        return;
+      }
+      var diff = new Date(expiresAt).getTime() - Date.now();
+      if (isNaN(diff)) {
+        el.textContent = '24시간 단독 잠금 중';
+        return;
+      }
+      if (diff <= 0) {
+        el.classList.add('urgent');
+        el.textContent = '배정 시간 만료됨 (새로고침하여 재확인)';
+        clearInterval(state.timerId);
+        return;
+      }
+      var totalSec = Math.floor(diff / 1000);
+      var h = Math.floor(totalSec / 3600);
+      var m = Math.floor((totalSec % 3600) / 60);
+      var s = totalSec % 60;
+      var pad = function(x) { return (x < 10 ? '0' : '') + x; };
+      if (h < 2) el.classList.add('urgent'); else el.classList.remove('urgent');
+      el.textContent = pad(h) + '시간 ' + pad(m) + '분 ' + pad(s) + '초';
+    }
+    tick();
+    state.timerId = setInterval(tick, 1000);
+  }
+
+  function unlockStep3(enable) {
+    var card = $('step3Card');
+    var fields = ['postUrlIn', 'bankNameIn', 'bankAcctIn', 'holderIn', 'phoneIn', 'btnSubmitPost'];
+    if (enable) {
+      card.classList.remove('locked');
+      $('step3Badge').className = 'step-pill live';
+      $('step3Badge').textContent = '제출 대기';
+      fields.forEach(function(fid) { $(fid).disabled = false; });
+      loadBankDraft();
+    } else {
+      card.classList.add('locked');
+      $('step3Badge').className = 'step-pill';
+      $('step3Badge').textContent = '원고 배정 후 열림';
+      fields.forEach(function(fid) { $(fid).disabled = true; });
+    }
+  }
+
+  function applyClaimedDraft(draft, blogUrlHint) {
+    state.draft = draft;
+    state.claimToken = draft.claim_token || state.claimToken;
+    state.blogId = draft.claimed_by_blog_id || state.blogId;
+    state.blogUrl = blogUrlHint || state.blogUrl || (state.blogId ? ('https://blog.naver.com/' + state.blogId) : '');
+    if (draft.payout_amount) updatePayoutDisplay(draft.payout_amount);
+
+    if (state.claimToken && state.blogId) {
+      writeSavedClaim(state.blogId, state.blogUrl, state.claimToken);
+    }
+
+    $('blogUrlIn').value = state.blogUrl;
+    $('step1Badge').className = 'step-pill ok';
+    $('step1Badge').textContent = '확인 완료';
+    var box1 = $('checkResultBox');
+    box1.hidden = false;
+    box1.innerHTML = '<div class="msg-title good">블로그 확인 완료: ' + esc(state.blogTitle ? (state.blogTitle + ' (' + state.blogId + ')') : ('blog.naver.com/' + state.blogId)) + '</div>'
+      + '<div class="msg-sub">현재 이 브라우저에 단독 배정된 원고가 안전하게 잠겨 있습니다. 새로고침해도 24시간 동안 유지됩니다.</div>'
+      + '<button type="button" class="text-reset" id="btnSwitchBlog">다른 블로그 아이디로 변경하기</button>';
+
+    $('step2Card').classList.remove('locked');
+    $('step2Badge').className = 'step-pill ok';
+    $('step2Badge').textContent = '단독 배정 완료';
+    $('claimPromptWrap').hidden = true;
+    $('draftWorkspace').hidden = false;
+
+    $('assignedBlogId').textContent = state.blogId || '내 블로그';
+    $('dTitle').textContent = draft.title || '';
+    $('dFirstTwo').textContent = draft.first_two_lines_guide || '본문 첫 두 문장은 복사하지 말고 본인 평소 말투로 자연스럽게 두 줄을 직접 타이핑해 시작해 주세요.';
+    $('dBodyPreview').innerHTML = formatBodyWithMarkers(draft.body_text || '');
+
+    var reqLink = draft.required_link || 'https://www.ocanspic.com';
+    $('dLink').textContent = reqLink;
+    $('ruleLinkTxt').textContent = reqLink;
+
+    if (draft.required_keyword) {
+      $('reqKwRow').hidden = false;
+      $('dKeyword').textContent = draft.required_keyword;
+    } else {
+      $('reqKwRow').hidden = true;
+    }
+
+    var imgs = normalizeImages(draft.images);
+    $('photoCnt').textContent = n(imgs.length);
+    $('photoBlock').hidden = imgs.length === 0;
+    $('photoGrid').innerHTML = imgs.map(function(im, idx) {
+      var u = im.url;
+      var fb = localFallbackUrl(u);
+      var extMatch = u.split('?')[0].match(/\.(png|jpg|jpeg|webp)$/i);
+      var ext = extMatch ? extMatch[1].toLowerCase() : 'png';
+      var fname = (draft.slug || 'ocanspic') + '-photo-' + (idx + 1) + '.' + ext;
+      return '<div class="photo-item">'
+        + '<div class="photo-thumb-wrap" data-act="zoom" data-url="' + esc(u) + '" data-cap="' + esc('[' + im.slot + '] ' + (im.caption || '')) + '">'
+        + '<img src="' + esc(u) + '" alt="' + esc(im.slot) + '"' + (fb ? ' data-fb="' + esc(fb) + '" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb){this.src=this.dataset.fb;}"' : '') + '>'
+        + '</div>'
+        + '<div class="photo-meta">'
+        + '<div class="photo-cap"><b>[' + esc(im.slot) + ']</b>' + esc(im.caption || ('본문 [' + im.slot + '] 위치에 첨부')) + '</div>'
+        + '<div class="photo-acts">'
+        + '<button type="button" class="btn sm" data-act="dlPhoto" data-url="' + esc(u) + '" data-fb="' + esc(fb) + '" data-fn="' + esc(fname) + '">[사진 저장]</button>'
+        + '<a class="btn line sm" href="' + esc(u) + '" target="_blank" rel="noopener">[원본 새 창 열기]</a>'
+        + '</div>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+
+    startCountdown(draft.claim_expires_at);
+    unlockStep3(true);
+  }
+
+  function downloadPhoto(url, fbUrl, filename, btn) {
+    if (btn) btn.disabled = true;
+    function tryFetch(targetUrl) {
+      return fetch(targetUrl).then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.blob();
+      });
+    }
+    tryFetch(url).catch(function(err) {
+      if (fbUrl) return tryFetch(fbUrl);
+      throw err;
+    }).then(function(blob) {
+      if (btn) btn.disabled = false;
+      var objUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = objUrl;
+      a.download = filename || 'ocanspic-photo.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(objUrl); }, 3000);
+      toast('사진 파일을 저장했습니다.');
+    }).catch(function() {
+      if (btn) btn.disabled = false;
+      window.open(url, '_blank', 'noopener');
+      toast('새 창에서 이미지를 길게 눌러 저장해 주세요.');
+    });
+  }
+
+  /* Prevent accidental copy on first two lines typing guide */
+  ['copy', 'cut', 'contextmenu'].forEach(function(evName) {
+    $('dFirstTwo').addEventListener(evName, function(e) {
+      e.preventDefault();
+      toast('첫 두 문장은 네이버 누락 방지를 위해 키보드로 직접 타이핑해 주세요.');
+    });
+  });
+
+  $('checkForm').onsubmit = function(e) {
+    e.preventDefault();
+    var norm = normalizeBlogInput($('blogUrlIn').value);
+    if (!norm) {
+      toast('네이버 블로그 주소를 입력해 주세요.');
+      return;
+    }
+    $('blogUrlIn').value = norm;
+    var btn = $('btnCheckBlog');
+    btn.disabled = true;
+    btn.textContent = '확인 중...';
+
+    api({ action: 'check_blog', blog_url: norm }).then(function(d) {
+      btn.disabled = false;
+      btn.textContent = '[자격 확인하기]';
+      var box = $('checkResultBox');
+      box.hidden = false;
+
+      if (!d || !d.ok) {
+        box.innerHTML = '<div class="msg-title bad">확인 실패</div>'
+          + '<div class="msg-sub">' + esc((d && (d.message || d.error)) || '블로그 주소를 다시 확인해 주세요.') + '</div>';
+        return;
+      }
+
+      state.blogUrl = norm;
+      state.blogId = d.blog_id || '';
+      state.blogTitle = d.blog_title || '';
+      state.eligible = !!d.eligible;
+
+      if (d.eligible || d.has_active_claim) {
+        $('step1Badge').className = 'step-pill ok';
+        $('step1Badge').textContent = '자격 통과';
+        var postInfo = d.post_count != null ? (' · 공개 글 ' + n(d.post_count) + '개') : '';
+        box.innerHTML = '<div class="msg-title good">' + esc(d.blog_title || ('blog.naver.com/' + state.blogId)) + ' (' + esc(state.blogId) + postInfo + ')</div>'
+          + '<div class="msg-sub">' + esc(d.message || '참여 가능한 네이버 블로그입니다. 아래 2단계에서 단독 원고를 배정받아 주세요.') + '</div>';
+
+        $('step2Card').classList.remove('locked');
+        $('step2Badge').className = 'step-pill live';
+        $('step2Badge').textContent = '배정 가능';
+        $('btnClaimDraft').disabled = false;
+        $('btnClaimDraft').textContent = d.has_active_claim
+          ? '[이미 배정된 내 원고 다시 불러오기]'
+          : '[단독 원고 배정받기 (24시간 잠금)]';
+
+        var saved = readSavedClaim();
+        if (d.has_active_claim && saved && saved.claim_token && (!saved.blog_id || saved.blog_id === state.blogId)) {
+          state.claimToken = saved.claim_token;
+          requestClaimDraft(norm, saved.claim_token);
+        }
+      } else {
+        $('step1Badge').className = 'step-pill';
+        $('step1Badge').textContent = '참여 조건 미충족';
+        var postInfoFail = d.post_count != null ? (' (확인된 공개 글: ' + n(d.post_count) + '개)') : '';
+        box.innerHTML = '<div class="msg-title bad">참여 조건 안내' + esc(postInfoFail) + '</div>'
+          + '<div class="msg-sub">' + esc(d.message || '현재 참여 기준을 충족하지 않는 블로그입니다.') + '</div>';
+        $('step2Card').classList.add('locked');
+        $('btnClaimDraft').disabled = true;
+      }
+    });
+  };
+
+  function requestClaimDraft(blogUrl, existingToken) {
+    var btn = $('btnClaimDraft');
+    btn.disabled = true;
+    btn.textContent = '고유 원고 배정 중...';
+    var payload = { action: 'claim_draft', blog_url: blogUrl };
+    if (existingToken) payload.existing_token = existingToken;
+
+    return api(payload).then(function(d) {
+      btn.disabled = false;
+      btn.textContent = '[단독 원고 배정받기 (24시간 잠금)]';
+      if (!d || !d.ok || !d.draft) {
+        toast((d && (d.message || d.error)) || '원고를 배정받지 못했습니다.');
+        return false;
+      }
+      applyClaimedDraft(d.draft, blogUrl);
+      loadPoolInfo();
+      return true;
+    });
+  }
+
+  $('btnClaimDraft').onclick = function() {
+    if (!state.blogUrl) {
+      toast('먼저 1단계에서 블로그 자격을 확인해 주세요.');
+      return;
+    }
+    var saved = readSavedClaim();
+    var tok = (saved && (!saved.blog_id || saved.blog_id === state.blogId)) ? saved.claim_token : (state.claimToken || '');
+    requestClaimDraft(state.blogUrl, tok).then(function(ok) {
+      if (ok) toast('나만의 고유 원고가 24시간 단독 배정되었습니다.');
+    });
+  };
+
+  $('checkResultBox').addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'btnSwitchBlog') {
+      if (!confirm('이 브라우저에 저장된 배정 원고 표시를 초기화하고 다른 블로그 아이디를 조회할까요?')) return;
+      clearSavedClaim();
+      if (state.timerId) clearInterval(state.timerId);
+      state.blogUrl = '';
+      state.blogId = '';
+      state.blogTitle = '';
+      state.claimToken = '';
+      state.draft = null;
+      state.verifiedDone = false;
+      $('blogUrlIn').value = '';
+      $('checkResultBox').hidden = true;
+      $('step1Badge').className = 'step-pill live';
+      $('step1Badge').textContent = '진행 단계';
+      $('draftWorkspace').hidden = true;
+      $('claimPromptWrap').hidden = false;
+      $('btnClaimDraft').disabled = true;
+      $('step2Card').classList.add('locked');
+      $('step2Badge').className = 'step-pill';
+      $('step2Badge').textContent = '1단계 완료 후 열림';
+      $('submitResultBox').hidden = true;
+      unlockStep3(false);
+    }
+  });
+
+  $('btnCopyTitle').onclick = function() {
+    if (!state.draft) return;
+    copyText(state.draft.title || '', '추천 제목을 복사했습니다.');
+  };
+
+  $('btnCopyBody').onclick = function() {
+    if (!state.draft) return;
+    copyText(state.draft.body_text || '', '이어붙일 본문 원문을 복사했습니다. 첫 두 문장은 직접 타이핑해 주세요!');
+  };
+
+  $('btnCopyKw').onclick = function() {
+    if (!state.draft || !state.draft.required_keyword) return;
+    copyText(state.draft.required_keyword, '필수 키워드를 복사했습니다.');
+  };
+
+  $('btnCopyLink').onclick = function() {
+    var lk = (state.draft && state.draft.required_link) || 'https://www.ocanspic.com';
+    copyText(lk, '필수 포함 링크를 복사했습니다.');
+  };
+
+  $('photoGrid').addEventListener('click', function(e) {
+    var zoom = e.target.closest('[data-act="zoom"]');
+    if (zoom) {
+      var imgEl = zoom.querySelector('img');
+      $('lbImg').src = (imgEl && imgEl.currentSrc) || zoom.getAttribute('data-url') || '';
+      $('lbCap').textContent = zoom.getAttribute('data-cap') || '';
+      $('lightbox').hidden = false;
+      return;
+    }
+    var dl = e.target.closest('[data-act="dlPhoto"]');
+    if (dl) {
+      downloadPhoto(dl.getAttribute('data-url'), dl.getAttribute('data-fb'), dl.getAttribute('data-fn'), dl);
+    }
+  });
+
+  $('lbClose').onclick = function() { $('lightbox').hidden = true; $('lbImg').src = ''; };
+  $('lightbox').onclick = function(e) {
+    if (e.target === $('lightbox')) {
+      $('lightbox').hidden = true;
+      $('lbImg').src = '';
+    }
+  };
+
+  ['bankNameIn', 'bankAcctIn', 'holderIn', 'phoneIn'].forEach(function(id) {
+    $(id).addEventListener('change', saveBankDraft);
+  });
+
+  $('submitForm').onsubmit = function(e) {
+    e.preventDefault();
+    if (!state.draft || !state.claimToken) {
+      toast('먼저 2단계에서 원고를 배정받아 주세요.');
+      return;
+    }
+    var postUrl = $('postUrlIn').value.trim();
+    var bankName = $('bankNameIn').value.trim();
+    var bankAcct = $('bankAcctIn').value.replace(/\D/g, '');
+    var holder = $('holderIn').value.trim();
+    var phone = $('phoneIn').value.trim();
+
+    if (!postUrl) return toast('발행된 네이버 블로그 글 URL을 입력해 주세요.');
+    if (!bankName) return toast('정산받을 은행명을 입력해 주세요.');
+    if (bankAcct.length < 7) return toast('계좌번호를 정확히 입력해 주세요.');
+    if (!holder) return toast('예금주 성함을 입력해 주세요.');
+    if (phone.replace(/\D/g, '').length < 9) return toast('연락 가능한 휴대폰 번호를 입력해 주세요.');
+
+    saveBankDraft();
+    var btn = $('btnSubmitPost');
+    btn.disabled = true;
+    btn.textContent = '발행 글 실시간 자동 검수 중 (약 5초)...';
+
+    api({
+      action: 'submit_post',
+      blog_id: state.blogId,
+      claim_token: state.claimToken,
+      post_url: postUrl,
+      bank_name: bankName,
+      bank_account: bankAcct,
+      account_holder: holder,
+      writer_phone: phone
+    }).then(function(d) {
+      btn.disabled = false;
+      btn.textContent = '[실시간 검수 및 ' + won(state.payout) + ' 정산 신청]';
+      var box = $('submitResultBox');
+      box.hidden = false;
+
+      if (d && (d.verified || d.status === 'verified_live')) {
+        state.verifiedDone = true;
+        $('step3Badge').className = 'step-pill ok';
+        $('step3Badge').textContent = '검수 통과 · 접수 완료';
+        box.className = 'msg-box beige';
+        box.innerHTML = '<div class="msg-title good">[검수 통과 완료] ' + won(state.payout) + ' 정산 대기 명단에 정상 등록되었습니다.</div>'
+          + '<div class="msg-sub">' + esc(d.message || '발행 글의 본문 분량, 필수 링크, 이미지 첨부가 모두 정상 확인되었습니다.') + '</div>'
+          + '<div class="msg-sub"><b>접수 계좌:</b> ' + esc(bankName) + ' ' + esc(bankAcct) + ' (' + esc(holder) + ')</div>'
+          + '<div class="msg-sub"><b>주의사항:</b> 전체공개 상태를 최소 24시간 이상 그대로 유지해 주셔야 정산이 집행됩니다. (24시간 생존 재검수 시 비공개 전환 또는 삭제된 글은 자동 취소됩니다.)</div>';
+        toast('실시간 검수를 통과했습니다!');
+        return;
+      }
+
+      var reasons = (d && Array.isArray(d.reasons)) ? d.reasons : [];
+      box.className = 'msg-box';
+      var listHtml = reasons.length
+        ? '<ul class="reason-list">' + reasons.map(function(r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>'
+        : '';
+      box.innerHTML = '<div class="msg-title bad">[보완 필요] 아래 항목만 수정한 뒤 다시 검수 버튼을 눌러 주세요.</div>'
+        + '<div class="msg-sub">' + esc((d && (d.message || d.error)) || '발행 글을 확인하지 못했습니다. 전체공개 여부와 주소를 확인해 주세요.') + '</div>'
+        + listHtml;
+    });
+  };
+
+  /* Auto-restore assigned draft within 24h on refresh */
+  loadPoolInfo();
+  var savedClaim = readSavedClaim();
+  if (savedClaim && savedClaim.claim_token) {
+    var restoreUrl = savedClaim.blog_url || ('https://blog.naver.com/' + savedClaim.blog_id);
+    state.blogId = savedClaim.blog_id || '';
+    state.blogUrl = restoreUrl;
+    state.claimToken = savedClaim.claim_token;
+    $('blogUrlIn').value = restoreUrl;
+    requestClaimDraft(restoreUrl, savedClaim.claim_token).then(function(ok) {
+      if (!ok) {
+        clearSavedClaim();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
