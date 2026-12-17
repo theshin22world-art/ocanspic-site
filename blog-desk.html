@@ -418,6 +418,8 @@ p { margin: 0; }
 .st-pill.settled { background: #ECEEF2; color: #4A4E5E; }
 .st-pill.sent { background: #ECEEF2; color: #4A4E5E; }
 .st-pill.rejected { background: #FCECE9; color: var(--red); }
+.st-pill.precheck_pass { background: #EAF5DC; color: #2B450E; }
+.st-pill.precheck_manual { background: #FFF4DC; color: #7A5200; }
 
 .meta-tag {
   font-size: 12.5px;
@@ -739,7 +741,8 @@ p { margin: 0; }
     <div class="ctx-bar" id="diagCtxBar" hidden>
       <span class="muted" id="diagSumTxt">발송 대기 0건</span>
       <div class="ctx-acts">
-        <button type="button" class="btn line sm" id="btnCopyAllDiagPhones">[발송 대기 번호 일괄 복사]</button>
+        <button type="button" class="btn line sm" id="btnCopyAllDiagPhones">[기프티쇼 비즈 · 카카오선물하기 대량발송용 번호 복사]</button>
+        <button type="button" class="btn line sm" id="btnDownloadDiagCsv">[발송 대기 엑셀(CSV) 다운로드]</button>
       </div>
     </div>
 
@@ -829,6 +832,12 @@ p { margin: 0; }
     if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
     if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
     return String(raw || '-');
+  }
+  function isDiagAutoPass(vr) {
+    if (!vr || typeof vr !== 'object') return false;
+    if (vr.auto_precheck === 'pass') return true;
+    if (vr.auto_precheck === 'manual_check') return false;
+    return vr.ok === true;
   }
 
   function storedKey(val) {
@@ -1040,11 +1049,15 @@ p { margin: 0; }
     }
 
     if (curTab === 'diag_rewards') {
+      var pendingDiag = diagItems.filter(function(it) { return it.status === 'verified_pending_send'; });
+      var autoPassCnt = pendingDiag.filter(function(it) { return isDiagAutoPass(it.verify_result); }).length;
+      var manualCnt = pendingDiag.length - autoPassCnt;
       $('btnApproveTab').disabled = true;
       $('settleCtxBar').hidden = true;
       $('diagCtxBar').hidden = false;
-      $('diagSumTxt').textContent = '발송 대기 ' + n(diagCounts.verified_pending_send) + '건 · 발송 완료 ' + n(diagCounts.sent) + '건 · 반려 ' + n(diagCounts.rejected) + '건 (전체 ' + n(diagCounts.total) + '건)';
-      $('btnCopyAllDiagPhones').disabled = diagCounts.verified_pending_send === 0;
+      $('diagSumTxt').textContent = '발송 대기 ' + n(diagCounts.verified_pending_send) + '건 (자동사전검수 통과 ' + n(autoPassCnt) + '건 · 링크 직접확인 ' + n(manualCnt) + '건) · 발송 완료 ' + n(diagCounts.sent) + '건 · 반려 ' + n(diagCounts.rejected) + '건';
+      $('btnCopyAllDiagPhones').disabled = pendingDiag.length === 0;
+      $('btnDownloadDiagCsv').disabled = pendingDiag.length === 0;
       $('emptyBox').textContent = '진단 커피 기프티콘 신청 내역이 없습니다.';
       $('emptyBox').hidden = diagItems.length > 0;
       $('cardList').innerHTML = diagItems.map(renderDiagCard).join('');
@@ -1118,9 +1131,16 @@ p { margin: 0; }
     var applicantEmail = item.user_email || '';
     var diagLevel = item.diag_level || '미표기';
     var phoneFmt = fmtPhone(item.phone);
+    var phoneDigits = String(item.phone || '').replace(/\D/g, '');
     var vr = item.verify_result || {};
-    var textLen = Number(vr.textLength || 0);
-    var imgCnt = Number(vr.imgCount || 0);
+    var autoPass = isDiagAutoPass(vr);
+    var precheckCls = autoPass ? 'precheck_pass' : 'precheck_manual';
+    var precheckLabel = autoPass ? '자동사전검수 통과' : '링크 직접확인';
+    var textLen = Number(vr.char_count != null ? vr.char_count : (vr.textLength || 0));
+    var imgCnt = Number(vr.image_count != null ? vr.image_count : (vr.imgCount || 0));
+    var hasKw = vr.has_keyword != null ? !!vr.has_keyword : !!vr.hasKeyword;
+    var privacyOk = vr.privacy_agreed === true;
+    var reasons = Array.isArray(vr.reasons) ? vr.reasons.filter(Boolean) : [];
     var blogUrl = item.blog_url || '';
     var rewardItem = item.reward_item || '스타벅스 아메리카노 기프티콘';
 
@@ -1128,6 +1148,7 @@ p { margin: 0; }
       + '<div class="d-head">'
       + '<div class="d-meta">'
       + '<span class="st-pill ' + esc(st) + '">' + esc(stName) + '</span>'
+      + '<span class="st-pill ' + precheckCls + '">' + precheckLabel + '</span>'
       + '<span class="meta-tag">진단 등급 ' + esc(diagLevel) + '</span>'
       + '<span class="meta-id">블로그 ID ' + esc(item.blog_id || '-') + '</span>'
       + '</div>'
@@ -1141,11 +1162,14 @@ p { margin: 0; }
       + '</div>'
       + '<div class="settle-line">'
       + '<span class="settle-bank num">' + esc(phoneFmt) + '</span>'
-      + '<span class="muted">자동 검수 결과 · 글자수 ' + n(textLen) + '자 · 이미지 ' + n(imgCnt) + '장</span>'
+      + '<span class="muted">사전검수 · 글자수 ' + n(textLen) + '자 · 이미지 ' + n(imgCnt) + '장 · 키워드 ' + (hasKw ? '확인' : '미확인') + (privacyOk ? ' · 개인정보동의 완료' : '') + '</span>'
       + '</div>'
       + (blogUrl
           ? '<div class="settle-line"><a class="ext-link" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">' + esc(blogUrl) + ' ' + EXT_SVG + '</a></div>'
           : '<div class="settle-line"><span class="muted">블로그 URL 정보 없음</span></div>')
+      + (!autoPass && reasons.length
+          ? '<div class="settle-line"><span class="muted">확인 참고: ' + esc(reasons.join(' / ')) + '</span></div>'
+          : '')
       + (item.ceo_note
           ? '<div class="settle-line"><span class="muted">메모: ' + esc(item.ceo_note) + '</span></div>'
           : '')
@@ -1153,7 +1177,7 @@ p { margin: 0; }
       + '</div>'
       + '<div class="d-foot">'
       + '<div class="d-acts-main">'
-      + '<button type="button" class="btn line sm" data-act="copyDiagPhone" data-txt="' + esc(phoneFmt) + '">[번호 복사]</button>'
+      + '<button type="button" class="btn line sm" data-act="copyDiagPhone" data-txt="' + esc(phoneDigits || phoneFmt) + '">[번호 복사]</button>'
       + (st === 'verified_pending_send'
           ? '<button type="button" class="btn approve" data-act="diagMarkSent" data-id="' + id + '">[기프티콘 발송 완료]</button>'
           : '')
@@ -1627,11 +1651,85 @@ p { margin: 0; }
     });
   };
 
+  function csvCell(v) {
+    var s = String(v == null ? '' : v).replace(/\r?\n/g, ' ').trim();
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
   $('btnCopyAllDiagPhones').onclick = function() {
     var pending = diagItems.filter(function(item) { return item.status === 'verified_pending_send'; });
     if (!pending.length) return toast('복사할 발송 대기 번호가 없습니다.');
-    var lines = pending.map(function(item) { return fmtPhone(item.phone); });
-    copyText(lines.join('\n'), '발송 대기 ' + pending.length + '건 번호를 복사했습니다.');
+    var seen = {};
+    var lines = [];
+    pending.forEach(function(item) {
+      var digits = String(item.phone || '').replace(/\D/g, '');
+      var val = digits || fmtPhone(item.phone);
+      if (val && !seen[val]) {
+        seen[val] = true;
+        lines.push(val);
+      }
+    });
+    copyText(lines.join('\n'), '대량발송용 수신번호 ' + lines.length + '건을 복사했습니다 (기프티쇼 비즈 · 카카오선물하기 붙여넣기 가능).');
+  };
+
+  $('btnDownloadDiagCsv').onclick = function() {
+    var pending = diagItems.filter(function(item) { return item.status === 'verified_pending_send'; });
+    if (!pending.length) return toast('다운로드할 발송 대기 내역이 없습니다.');
+    var headers = [
+      '수신번호(대량발송용)',
+      '휴대폰번호',
+      '신청자명',
+      '이메일',
+      '진단등급',
+      '사전검수상태',
+      '블로그ID',
+      '블로그게시글URL',
+      '글자수',
+      '이미지수',
+      '키워드확인',
+      '개인정보동의',
+      '신청일시',
+      '상품명'
+    ];
+    var rows = [headers.map(csvCell).join(',')];
+    pending.forEach(function(item) {
+      var vr = item.verify_result || {};
+      var autoPass = isDiagAutoPass(vr);
+      var digits = String(item.phone || '').replace(/\D/g, '');
+      var textLen = Number(vr.char_count != null ? vr.char_count : (vr.textLength || 0));
+      var imgCnt = Number(vr.image_count != null ? vr.image_count : (vr.imgCount || 0));
+      var hasKw = vr.has_keyword != null ? !!vr.has_keyword : !!vr.hasKeyword;
+      rows.push([
+        digits,
+        fmtPhone(item.phone),
+        item.user_name || '',
+        item.user_email || '',
+        item.diag_level || '',
+        autoPass ? '자동사전검수 통과' : '링크 직접확인',
+        item.blog_id || '',
+        item.blog_url || '',
+        textLen,
+        imgCnt,
+        hasKw ? '확인' : '미확인',
+        vr.privacy_agreed === true ? '동의' : '미기록',
+        item.created_at || '',
+        item.reward_item || '스타벅스 아메리카노 기프티콘'
+      ].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var now = new Date();
+    var pad = function(x) { return (x < 10 ? '0' : '') + x; };
+    var ymd = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ocanspic-gifticon-pending-' + ymd + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    toast('발송 대기 ' + pending.length + '건 엑셀(CSV) 파일을 다운로드했습니다.');
   };
 
   $('btnReload').onclick = function() {
