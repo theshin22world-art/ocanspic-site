@@ -731,6 +731,23 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       .catch(function(){ if(!quiet) refMsg('추천코드를 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.','bad'); return false; }); }
   function clearRef(msg){ REF=null; paintPlans(); paintCheckout(); refMsg(msg||'',msg?'bad':''); }
   function autoRef(){ var code=normRef(q.get('ref'))||(TR&&normRef(TR.getValidAttr().ref)); return code&&!REF?applyRef(code,'ref_link',true):Promise.resolve(false); }
+  function stashAutoCoupon(){
+    var qc=normRef(q.get('coupon')||q.get('coupon_code')||q.get('couponCode')||(q.get('kakao_login')==='1'?'OCANKAKAO':''));
+    if(qc){ ls('ocan_auto_cp',qc); ls('ocan_auto_cp_ts',String(Date.now())); }
+  }
+  function autoCoupon(){
+    var qc=normRef(q.get('coupon')||q.get('coupon_code')||q.get('couponCode')||'');
+    if(!qc){
+      var sc=normRef(ls('ocan_auto_cp')||''), ts=Number(ls('ocan_auto_cp_ts')||0);
+      if(sc&&ts&&(Date.now()-ts)<1800000) qc=sc;
+    }
+    if(!qc||COUPON) return Promise.resolve(false);
+    return applyCoupon(qc,true).then(function(ok){
+      if(ok){ ls('ocan_auto_cp',null); ls('ocan_auto_cp_ts',null); }
+      return ok;
+    });
+  }
+  stashAutoCoupon();
   $('rfTg').onclick=function(){ var on=this.getAttribute('aria-expanded')!=='true'; openAcc('rfTg','rfB',on); if(on) setTimeout(function(){ if(!$('refIn').readOnly) $('refIn').focus(); },360); };
   $('refGo').onclick=function(){ if(REF){ clearRef(); $('refIn').value=''; $('refIn').focus(); return; } var v=$('refIn').value; if(!normRef(v)){ refMsg('추천코드를 입력해 주세요.','bad'); return; } applyRef(v,'manual_code',false); };
   $('refIn').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); $('refGo').click(); } };
@@ -918,7 +935,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       }
       return;
     }
-    ME=u; paintMe(); autoRef(); ls('ocan_force_login',null);
+    ME=u; paintMe(); autoRef(); autoCoupon(); ls('ocan_force_login',null);
     return OC.rpc('my_license').then(function(r){ return r; },function(){ return {data:null}; }).then(function(r){
       var lic=r.data||{}, endMs=lic.ends_at?new Date(lic.ends_at).getTime():0, pl=lic.plan||lic.tier||'';
       var isPlus=lic.active&&pl==='plus';
