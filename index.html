@@ -1446,6 +1446,15 @@ fitShow();addEventListener('resize',fitSoon);addEventListener('load',fitSoon);if
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
   function isPC(){ return window.innerWidth >= 900; }
 
+  /* 0. Stash ?coupon= from email/campaign links so /start auto-applies it (30 min window, matching start.html) */
+  (function stashEmailCoupon(){
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      var cp = String(sp.get("coupon") || sp.get("coupon_code") || sp.get("couponCode") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+      if (cp) { localStorage.setItem("ocan_auto_cp", cp); localStorage.setItem("ocan_auto_cp_ts", String(Date.now())); }
+    } catch(e){}
+  })();
+
   /* 1. Reliable ?goto=launch and #launch scroll router */
   function wantsLaunch(){
     try {
