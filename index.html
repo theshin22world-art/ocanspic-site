@@ -1510,7 +1510,14 @@ fitShow();addEventListener('resize',fitSoon);addEventListener('load',fitSoon);if
   }
   window.addEventListener("hashchange", function(){ if (/^#launch(?:[?&]|$)/i.test(window.location.hash || "")) window.ocanScrollToLaunch(true); });
 
-  /* 2. Global Starbucks Americano 100% Gifticon Event Popup */
+  /* 2. Global Starbucks Americano 100% Gifticon Event Popup (2026-12-18 대표 지시로 홈페이지 비노출 잠금) */
+  var SBUX_HOMEPAGE_HIDDEN = true;
+  if (SBUX_HOMEPAGE_HIDDEN) {
+    window.__ocSbuxBlockKakao = false;
+    var pHide = document.getElementById("ocSbuxPop");
+    if (pHide) { pHide.classList.remove("on"); pHide.setAttribute("hidden", "hidden"); pHide.style.display = "none"; }
+    return;
+  }
   var pop = document.getElementById("ocSbuxPop");
   if (!pop) return;
   var wrap = document.getElementById("ocSbuxWrap");
