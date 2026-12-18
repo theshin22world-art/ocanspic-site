@@ -1,0 +1,3445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/config.js"></script>
+<script src="/tracker.js" defer></script>
+<title>영어면접 변환 마스터북 · 실전 면접 시뮬레이터 | 오캔스픽</title>
+<meta name="description" content="새로 외우지 마세요. 오픽 60초 대본에서 단어 3곳만 직무용으로 바꾸면 대기업·외국계 영어면접 답변이 완성됩니다. 원어민 음성 마스터북, 오달이 실전 면접 시뮬레이터, 실시간 공채·오픽 달력을 무료로 열람하세요.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오캔스픽">
+<meta property="og:title" content="영어면접 변환 마스터북 · 실전 면접 시뮬레이터 | 오캔스픽">
+<meta property="og:description" content="입에 붙인 오픽 60초 대본에서 단어 3곳만 바꾸면 실전 영어면접 답변이 됩니다. 원어민 음성 마스터북과 실전 면접 시뮬레이터를 무료로 체험하세요.">
+<meta property="og:url" content="https://www.ocanspic.com/masterbook">
+<meta property="og:image" content="https://www.ocanspic.com/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.ocanspic.com/masterbook">
+<script>
+if(/vibivi\.co\.kr$/.test(location.hostname)){location.replace("https://www.ocanspic.com"+location.pathname.replace(/^\/ocanspic/,"")+location.search+location.hash);}
+else if(location.hostname==="ocanspic.com"){location.replace("https://www.ocanspic.com"+location.pathname+location.search+location.hash);}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://ocanspic-app.vercel.app" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#171717;
+  --navy:#20213B;
+  --sub:#363636;
+  --muted:#6B7280;
+  --line:#E5E7EB;
+  --neutral:#F5F6F8;
+  --dark:#14151A;
+  --purple:#6E62B4;
+  --purple-hover:#5C50A3;
+  --lime:#D9EDB6;
+  --olive:#4A6B22;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  background:#FFFFFF;
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.68;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:var(--font);color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* 상단 고정 헤더 : 전 영역 명시적 px · 알약 탭 */
+.mb-header{
+  position:sticky;
+  top:0;
+  z-index:200;
+  background:rgba(255,255,255,0.95);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.mb-header-in{
+  max-width:1160px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.mb-brand-group{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex:0 0 auto;
+}
+.mb-brand{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-0.6px;
+  color:var(--navy);
+  line-height:1;
+}
+.mb-brand span{color:var(--purple)}
+.mb-nav-link{
+  font-size:14px;
+  font-weight:600;
+  color:var(--sub);
+  padding:4px 0;
+  white-space:nowrap;
+}
+.mb-nav-link:hover{color:var(--navy)}
+.mb-tabs-wrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding:2px 0;
+}
+.mb-tabs-wrap::-webkit-scrollbar{display:none}
+.mb-tab{
+  height:36px;
+  padding:0 15px;
+  border-radius:999px;
+  border:0;
+  background:var(--neutral);
+  color:var(--sub);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-0.2px;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:background-color 0.16s,color 0.16s;
+}
+.mb-tab:hover{background:#EAECEF;color:var(--ink)}
+.mb-tab.is-active{
+  background:var(--navy);
+  color:#FFFFFF;
+}
+.mb-dl-cta{
+  height:36px;
+  padding:0 18px;
+  border-radius:999px;
+  border:0;
+  background:var(--purple);
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:-0.2px;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:background-color 0.16s;
+  flex:0 0 auto;
+}
+.mb-dl-cta:hover{background:var(--purple-hover)}
+
+/* 메인 컨테이너 */
+.mb-main{
+  max-width:1080px;
+  margin:0 auto;
+  padding:32px 20px 76px;
+}
+.mb-hero{
+  margin-bottom:24px;
+}
+.mb-hero h1{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.34;
+  letter-spacing:-0.7px;
+  color:var(--ink);
+}
+.mb-hero-sub{
+  margin-top:10px;
+  font-size:15px;
+  line-height:1.65;
+  color:var(--sub);
+  max-width:780px;
+}
+.mb-hero-pills{
+  margin-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.pill-lime{
+  display:inline-flex;
+  align-items:center;
+  height:28px;
+  padding:0 12px;
+  border-radius:999px;
+  border:0;
+  background:var(--lime);
+  color:var(--olive);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:-0.15px;
+}
+.pill-neutral{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:28px;
+  padding:0 12px;
+  border-radius:999px;
+  border:0;
+  background:var(--neutral);
+  color:var(--sub);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-0.15px;
+}
+.pill-btn-ghost{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:34px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-0.2px;
+  white-space:nowrap;
+  transition:border-color 0.15s,background-color 0.15s;
+}
+.pill-btn-ghost:hover{border-color:#CBD5E1;background:#FAFAFA}
+.pill-btn-ghost.is-on{
+  background:var(--navy);
+  color:#FFFFFF;
+  border-color:var(--navy);
+}
+.pill-btn-purple{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:42px;
+  padding:0 20px;
+  border-radius:999px;
+  border:0;
+  background:var(--purple);
+  color:#FFFFFF;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-0.2px;
+  white-space:nowrap;
+  transition:background-color 0.15s;
+}
+.pill-btn-purple:hover{background:var(--purple-hover)}
+.pill-btn-navy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:42px;
+  padding:0 20px;
+  border-radius:999px;
+  border:0;
+  background:var(--navy);
+  color:#FFFFFF;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-0.2px;
+  white-space:nowrap;
+  transition:background-color 0.15s;
+}
+.pill-btn-navy:hover{background:#2E3054}
+
+/* 순수 아이콘 단독 버튼 : 배경 박스 · 원형 절대 금지 */
+.ico-plain{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  transition:color 0.15s,transform 0.12s;
+  flex:0 0 auto;
+}
+.ico-plain:hover{color:var(--purple)}
+.ico-plain.is-speaking{color:var(--purple);transform:scale(1.08)}
+.ico-plain svg{display:block}
+
+/* 모드 패널 토글 */
+.mb-panel{display:none}
+.mb-panel.is-active{display:block}
+
+/* 리더 상단 컨트롤 바 : 무채색 #F5F6F8 + border:0 */
+.reader-toolbar{
+  background:var(--neutral);
+  border:0;
+  border-radius:16px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.reader-prog-group{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1 1 240px;
+  min-width:200px;
+}
+.reader-count{
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+  white-space:nowrap;
+}
+.reader-bar-track{
+  flex:1;
+  max-width:220px;
+  height:6px;
+  border-radius:999px;
+  background:#E2E5EC;
+  overflow:hidden;
+}
+.reader-bar-fill{
+  height:100%;
+  width:10%;
+  border-radius:999px;
+  background:var(--purple);
+  transition:width 0.24s ease;
+}
+.reader-hint-txt{
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+}
+.reader-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* 가로 페이지 플립 뷰포트 */
+.book-viewport{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.book-track{
+  display:flex;
+  align-items:flex-start;
+  width:100%;
+  transition:transform 0.32s cubic-bezier(0.22,0.8,0.24,1);
+  will-change:transform;
+}
+.book-slide{
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+}
+/* 비활성 슬라이드가 높이를 늘리지 않도록 처리 */
+.book-slide:not(.is-current){
+  height:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* 슬라이드 본문 카드 : #FFFFFF + 1px solid #E5E7EB (3중 2해당 금지 준수) */
+.page-sheet{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:32px 32px 28px;
+}
+.page-sheet h2{
+  font-size:23px;
+  font-weight:800;
+  line-height:1.38;
+  letter-spacing:-0.55px;
+  color:var(--ink);
+}
+.page-meta-row{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.page-lead{
+  margin-top:12px;
+  font-size:15px;
+  line-height:1.7;
+  color:var(--sub);
+}
+
+/* Page 01 : 4단 변환 스텝 그리드 */
+.intro-steps{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.step-card{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.step-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.step-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:-0.3px;
+}
+.step-desc{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.55;
+}
+.step-compare{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:2px;
+}
+.step-opic-box{
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:11px 13px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  font-size:14px;
+  line-height:1.55;
+  color:var(--sub);
+}
+.step-arrow-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-left:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--purple);
+}
+.step-iv-box{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 13px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--ink);
+}
+
+/* Bridge 레이아웃 : 오픽 원문 (#F5F6F8 border:0) + 3단어 스왑 + 면접 답변 (#FFFFFF 1px solid #E5E7EB) */
+.bridge-stack{
+  margin-top:24px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.opic-orig-block{
+  background:var(--neutral);
+  border:0;
+  border-radius:16px;
+  padding:20px 22px;
+}
+.block-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.block-label{
+  font-size:13px;
+  font-weight:800;
+  color:var(--sub);
+  letter-spacing:-0.2px;
+}
+.block-label-iv{
+  font-size:13px;
+  font-weight:800;
+  color:var(--purple);
+  letter-spacing:-0.2px;
+}
+.en-para{
+  font-size:16px;
+  line-height:1.76;
+  color:var(--ink);
+  letter-spacing:-0.1px;
+}
+.en-para b{
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:underline;
+  text-decoration-color:#C4B5FD;
+  text-underline-offset:4px;
+  text-decoration-thickness:2px;
+}
+.mb-sent{
+  cursor:pointer;
+  border-radius:6px;
+  padding:2px 3px;
+  margin:0 -2px;
+  transition:background-color 0.14s,color 0.14s;
+}
+.mb-sent:hover{
+  background:#F5F6F8;
+}
+.mb-sent.is-speaking{
+  background:#F5F6F8;
+  color:var(--purple);
+}
+.ko-para{
+  margin-top:10px;
+  font-size:13.5px;
+  line-height:1.68;
+  color:var(--muted);
+}
+body.hide-ko .ko-para{
+  display:none;
+}
+
+/* 3단어 교체 스트립 */
+.swap-strip{
+  background:var(--neutral);
+  border:0;
+  border-radius:16px;
+  padding:16px 20px;
+}
+.swap-strip-head{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--sub);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.swap-rows{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.swap-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.swap-chip-from{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:34px;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:var(--sub);
+  font-size:13.5px;
+  font-weight:600;
+  text-align:left;
+  transition:border-color 0.15s;
+}
+.swap-chip-from:hover{border-color:#9CA3AF}
+.swap-chip-from.is-speaking{border-color:var(--purple);color:var(--purple)}
+.swap-chev{
+  display:inline-flex;
+  align-items:center;
+  color:var(--purple);
+  flex:0 0 auto;
+}
+.swap-chip-to{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:34px;
+  padding:6px 15px;
+  border-radius:999px;
+  border:0;
+  background:var(--navy);
+  color:#FFFFFF;
+  font-size:13.5px;
+  font-weight:700;
+  text-align:left;
+  transition:background-color 0.15s;
+}
+.swap-chip-to:hover{background:var(--purple)}
+.swap-chip-to.is-speaking{background:var(--purple)}
+
+/* 변환 완료 실전 면접 답변 박스 */
+.iv-ans-block{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 24px;
+}
+
+/* Dual & Cushions 그리드 */
+.dual-grid{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.cushions-stack{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+/* Mode 2 : 올영어 PDF 카드 */
+.allen-sheet{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:36px 34px 32px;
+}
+.allen-q-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.allen-sheet h2{
+  font-size:24px;
+  font-weight:800;
+  line-height:1.38;
+  letter-spacing:-0.45px;
+  color:var(--ink);
+}
+.allen-tags{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.allen-divider{
+  height:1px;
+  background:var(--line);
+  margin:22px 0;
+}
+.allen-en{
+  font-size:18px;
+  line-height:1.82;
+  color:var(--ink);
+}
+.allen-en b{
+  font-weight:800;
+  color:var(--navy);
+  text-decoration:underline;
+  text-decoration-color:#C4B5FD;
+  text-underline-offset:5px;
+  text-decoration-thickness:2px;
+}
+.allen-foot{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* 하단 페이지 넘김 네비게이션 */
+.reader-nav{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.page-dots{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.page-dot{
+  height:32px;
+  min-width:32px;
+  padding:0 9px;
+  border-radius:999px;
+  border:0;
+  background:var(--neutral);
+  color:var(--sub);
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color 0.15s,color 0.15s;
+}
+.page-dot:hover{background:#E5E7EB;color:var(--ink)}
+.page-dot.is-active{
+  background:var(--navy);
+  color:#FFFFFF;
+}
+.nav-flip-btn{
+  height:42px;
+  padding:0 20px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:background-color 0.15s,border-color 0.15s;
+}
+.nav-flip-btn:hover:not(:disabled){border-color:#9CA3AF;background:#FAFAFA}
+.nav-flip-btn.is-next{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#FFFFFF;
+}
+.nav-flip-btn.is-next:hover:not(:disabled){
+  background:var(--purple);
+  border-color:var(--purple);
+}
+.nav-flip-btn:disabled{
+  opacity:0.38;
+  cursor:not-allowed;
+}
+
+/* Mode 3 : 실전 면접 시뮬레이션 */
+.sim-q-strip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  margin-bottom:18px;
+  scrollbar-width:none;
+}
+.sim-q-strip::-webkit-scrollbar{display:none}
+.sim-q-pill{
+  height:36px;
+  padding:0 15px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  color:var(--sub);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background-color 0.15s,color 0.15s,border-color 0.15s;
+}
+.sim-q-pill:hover{border-color:#9CA3AF;color:var(--ink)}
+.sim-q-pill.is-active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#FFFFFF;
+}
+.sim-layout{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:20px;
+  align-items:start;
+}
+.odari-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.odari-video-frame{
+  width:100%;
+  background:var(--dark);
+  border:0;
+  border-radius:20px;
+  overflow:hidden;
+  aspect-ratio:16/10;
+  position:relative;
+}
+.odari-video-frame video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.odari-live-pill{
+  position:absolute;
+  left:14px;
+  bottom:14px;
+  height:28px;
+  padding:0 12px;
+  border-radius:999px;
+  background:rgba(20,21,26,0.78);
+  color:#FFFFFF;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.odari-live-dot{
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:#A3E635;
+}
+
+/* 오달이 말풍선 박스 (#FFFFFF, 1px solid #E5E7EB, 상단 포인터 삼각형) */
+.odari-bubble{
+  position:relative;
+  width:100%;
+  margin-top:16px;
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px 22px 20px;
+}
+.odari-bubble::before{
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:44px;
+  width:14px;
+  height:14px;
+  background:#FFFFFF;
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+  transform:rotate(45deg);
+}
+.wave-wrap{
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:8px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.wave-canvas{
+  width:100%;
+  height:38px;
+  display:block;
+}
+.sim-q-en{
+  font-size:17px;
+  font-weight:800;
+  line-height:1.56;
+  color:var(--ink);
+  letter-spacing:-0.2px;
+}
+.sim-q-ko{
+  margin-top:8px;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.sim-bubble-actions{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* 지원자 마이크 녹음 스테이션 */
+.rec-station{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.rec-station h2{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-0.4px;
+  color:var(--ink);
+}
+.rec-rule-box{
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--sub);
+}
+.rec-meter-box{
+  background:var(--neutral);
+  border:0;
+  border-radius:14px;
+  padding:14px 16px;
+}
+.rec-meter-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:8px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--sub);
+}
+.rec-timer{
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+}
+.rec-btn-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.rec-main-btn{
+  flex:1 1 180px;
+  height:46px;
+  padding:0 22px;
+  border-radius:999px;
+  border:0;
+  background:var(--purple);
+  color:#FFFFFF;
+  font-size:14.5px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:background-color 0.15s;
+}
+.rec-main-btn:hover{background:var(--purple-hover)}
+.rec-main-btn.is-recording{
+  background:#DC2626;
+}
+.rec-transcript-area{
+  width:100%;
+  min-height:104px;
+  padding:13px 14px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  font-size:14px;
+  line-height:1.65;
+  color:var(--ink);
+  resize:vertical;
+}
+.rec-single-slot{
+  background:var(--neutral);
+  border:0;
+  border-radius:14px;
+  padding:15px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.rec-slot-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.rec-slot-title{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--navy);
+}
+.rec-slot-audio{
+  width:100%;
+  height:36px;
+}
+
+/* Mode 4 : 실시간 공채 · 오픽 달력 */
+.cal-top-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:18px;
+}
+.cal-box{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px 24px;
+}
+.cal-box h2{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-0.4px;
+  color:var(--ink);
+}
+.cal-box-desc{
+  margin-top:6px;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.58;
+}
+.calc-controls{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.calc-date-input{
+  height:40px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+}
+.calc-result-grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.calc-stat{
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+}
+.calc-stat-lb{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+}
+.calc-stat-val{
+  margin-top:4px;
+  font-size:16px;
+  font-weight:800;
+  color:var(--navy);
+}
+.cal-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.cal-month-nav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cal-ym-title{
+  font-size:20px;
+  font-weight:800;
+  color:var(--ink);
+  min-width:118px;
+  text-align:center;
+}
+.cal-filters{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cal-search{
+  height:36px;
+  width:190px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#FFFFFF;
+  font-size:13px;
+}
+.cal-main-layout{
+  display:grid;
+  grid-template-columns:1.35fr 0.65fr;
+  gap:18px;
+  align-items:start;
+}
+.cal-board{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+}
+.cal-weekdays{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  background:var(--neutral);
+  border-bottom:1px solid var(--line);
+}
+.cal-weekdays div{
+  padding:10px 6px;
+  text-align:center;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--sub);
+}
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+}
+.cal-cell{
+  min-height:102px;
+  padding:8px 7px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#FFFFFF;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  text-align:left;
+  transition:background-color 0.12s;
+}
+.cal-cell:nth-child(7n){border-right:0}
+.cal-cell:hover{background:#FAFAFA}
+.cal-cell.is-empty{
+  background:var(--neutral);
+  cursor:default;
+}
+.cal-cell.is-selected{
+  background:#FFFFFF;
+  box-shadow:inset 0 0 0 2px #171717;
+}
+.cal-day-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+}
+.cal-day-num{
+  font-size:13px;
+  font-weight:800;
+  color:var(--ink);
+}
+.cal-cell.is-sun .cal-day-num{color:#DC2626}
+.cal-cell.is-sat .cal-day-num{color:#2563EB}
+.cal-opic-tag{
+  font-size:10px;
+  font-weight:700;
+  color:var(--muted);
+}
+.cal-badges{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.rec-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  max-width:100%;
+  padding:2px 7px;
+  border-radius:999px;
+  border:0;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.35;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.rec-badge.is-start{
+  background:var(--lime);
+  color:var(--olive);
+}
+.rec-badge.is-end{
+  background:var(--navy);
+  color:#FFFFFF;
+}
+.cal-more{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  padding-left:4px;
+}
+
+/* 선택 날짜 상세 패널 */
+.cal-detail{
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.cal-detail h2{
+  font-size:19px;
+  font-weight:800;
+  color:var(--ink);
+}
+.cal-opic-card{
+  background:var(--neutral);
+  border:0;
+  border-radius:14px;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-size:13px;
+}
+.cal-opic-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.cal-rec-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:420px;
+  overflow-y:auto;
+}
+.cal-rec-item{
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.cal-rec-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.cal-rec-co{
+  font-size:14px;
+  font-weight:800;
+  color:var(--ink);
+}
+.cal-rec-links{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* 하단 전환 배너 : 무채색 다크 #14151A + border:0 */
+.mb-bottom-cta{
+  margin-top:44px;
+  background:var(--dark);
+  border:0;
+  border-radius:24px;
+  padding:32px 32px;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.mb-bottom-cta h2{
+  font-size:22px;
+  font-weight:800;
+  line-height:1.4;
+  letter-spacing:-0.45px;
+  color:#FFFFFF;
+}
+.mb-bottom-cta p{
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.65;
+  color:#D1D5DB;
+  max-width:600px;
+}
+.mb-bottom-btns{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* 모달 (370px 규격, #FFFFFF + 1px solid #E5E7EB, 상단 서브타이틀 금지, 닫기 X 배경박스 금지, 하단 좌측 텍스트 닫기) */
+.mb-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:rgba(20,21,26,0.56);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.mb-modal-backdrop.is-open{
+  display:flex;
+}
+.mb-modal-card{
+  position:relative;
+  width:100%;
+  max-width:370px;
+  background:#FFFFFF;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:26px 24px 22px;
+  box-shadow:0 20px 48px rgba(20,21,26,0.22);
+}
+.mb-modal-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.mb-modal-card h2{
+  font-size:19px;
+  font-weight:800;
+  line-height:1.4;
+  letter-spacing:-0.4px;
+  color:var(--ink);
+}
+.mb-modal-body{
+  margin-top:14px;
+  font-size:14.5px;
+  line-height:1.68;
+  color:var(--sub);
+}
+.cipher-code-box{
+  margin-top:14px;
+  background:var(--neutral);
+  border:0;
+  border-radius:12px;
+  padding:14px 16px;
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  text-align:center;
+  letter-spacing:-0.2px;
+}
+.mb-modal-actions{
+  margin-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.mb-modal-actions .pill-btn-purple,
+.mb-modal-actions .pill-btn-navy,
+.mb-modal-actions .pill-btn-ghost{
+  width:100%;
+  justify-content:center;
+}
+.cipher-launch-extra{
+  display:none;
+  flex-direction:column;
+  gap:8px;
+  margin-top:4px;
+}
+.cipher-launch-extra.is-shown{
+  display:flex;
+}
+.mb-modal-foot{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.mb-foot-txt-btn{
+  padding:4px 0;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:700;
+}
+.mb-foot-txt-btn:hover{color:var(--ink)}
+
+/* 토스트 알림 */
+.mb-toast{
+  position:fixed;
+  left:50%;
+  bottom:26px;
+  transform:translateX(-50%) translateY(16px);
+  z-index:600;
+  background:var(--dark);
+  color:#FFFFFF;
+  padding:12px 20px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 12px 30px rgba(20,21,26,0.28);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.2s,transform 0.2s;
+  max-width:calc(100% - 32px);
+  text-align:center;
+}
+.mb-toast.is-visible{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* 푸터 */
+footer.mb-foot{
+  background:#FFFFFF;
+  border-top:1px solid #F2F4F6;
+  color:#6B7684;
+  padding:40px 20px 52px;
+}
+.mb-foot-in{
+  max-width:1080px;
+  margin:0 auto;
+}
+.mb-foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 22px;
+  font-size:13px;
+  font-weight:600;
+  color:#4E5968;
+  margin-bottom:18px;
+}
+.mb-foot-links a:hover{color:var(--ink)}
+.mb-foot-copy{
+  font-size:13.5px;
+  font-weight:700;
+  color:#333D4B;
+  margin-bottom:8px;
+}
+.mb-foot-biz{
+  font-size:12px;
+  line-height:1.72;
+  color:#8B95A1;
+}
+
+/* 반응형 */
+@media (max-width:920px){
+  .mb-header-in{padding:10px 16px;gap:10px}
+  .mb-tabs-wrap{order:3;width:100%;padding-top:4px;border-top:1px solid #F3F4F6}
+  .intro-steps,.dual-grid,.cushions-stack,.sim-layout,.cal-top-grid,.cal-main-layout{
+    grid-template-columns:1fr;
+  }
+  .page-sheet,.allen-sheet{padding:24px 20px}
+  .mb-hero h1{font-size:23px}
+}
+@media (max-width:600px){
+  .mb-main{padding:22px 14px 64px}
+  .mb-brand{font-size:18px}
+  .mb-nav-link{font-size:13px}
+  .mb-dl-cta{height:34px;padding:0 14px;font-size:12.5px}
+  .mb-tab{height:34px;padding:0 13px;font-size:12.5px}
+  .page-sheet h2,.allen-sheet h2{font-size:20px}
+  .en-para{font-size:15px}
+  .allen-en{font-size:16px}
+  .cal-cell{min-height:82px;padding:6px 4px}
+  .rec-badge{font-size:10px;padding:2px 5px}
+  .calc-result-grid{grid-template-columns:1fr}
+  .mb-bottom-cta{padding:24px 20px}
+  .mb-bottom-cta h2{font-size:19px}
+}
+
+/* PDF 인쇄 · 저장 전용 스타일시트 */
+@media print{
+  .mb-header,.reader-toolbar,.reader-nav,.mb-bottom-cta,footer.mb-foot,.mb-modal-backdrop,.mb-toast,.ico-plain,.mb-hero-pills{
+    display:none!important;
+  }
+  body{background:#FFFFFF;color:#000000;font-size:13px}
+  .mb-main{max-width:100%;padding:0;margin:0}
+  .book-viewport{overflow:visible!important}
+  .book-track{display:block!important;transform:none!important}
+  .book-slide,.book-slide:not(.is-current){
+    display:block!important;
+    height:auto!important;
+    overflow:visible!important;
+    margin-bottom:20px;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .page-sheet,.allen-sheet{
+    border:1px solid #D1D5DB;
+    padding:20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="mb-header">
+  <div class="mb-header-in">
+    <div class="mb-brand-group">
+      <a class="mb-brand" href="/" aria-label="OCansPic 홈으로">OCansPic<span>.</span></a>
+      <a class="mb-nav-link" href="/textbook">교재구성</a>
+    </div>
+    <nav class="mb-tabs-wrap" aria-label="마스터북 모드 전환">
+      <button type="button" class="mb-tab is-active" data-mode-btn="book">오픽 변환 북</button>
+      <button type="button" class="mb-tab" data-mode-btn="allen">올영어 PDF 북</button>
+      <button type="button" class="mb-tab" data-mode-btn="sim">실전 면접 시뮬레이션</button>
+      <button type="button" class="mb-tab" data-mode-btn="cal">실시간 공채 · 오픽 달력</button>
+    </nav>
+    <a class="mb-dl-cta" data-attr-link href="/?goto=launch#launch">다운로드</a>
+  </div>
+</header>
+
+<main class="mb-main">
+  <section class="mb-hero">
+    <h1 id="heroTitle">오픽 60초 대본에서 단어 3곳만 바꾸면 실전 영어면접 답변이 됩니다</h1>
+    <p class="mb-hero-sub" id="heroSub">새로 면접 스크립트를 통암기하지 마세요. 오캔스픽에서 입에 붙인 오픽 문장 골격 그대로 대기업 · 외국계 실전 면접 답변으로 갈아끼우고, 모든 영어 문장을 클릭해 원어민 신경망 음성으로 바로 들어보세요.</p>
+    <div class="mb-hero-pills">
+      <span class="pill-lime">누구나 무료 열람 · 원어민 음성 전 문장 탑재</span>
+      <span class="pill-neutral">문장 클릭 시 즉시 발음 재생 · 좌우 스와이프 페이지 넘김</span>
+      <button type="button" class="pill-btn-ghost" id="openCipherManualBtn" style="height:28px;font-size:12px;padding:0 12px">오달이 비밀암호 보기</button>
+    </div>
+  </section>
+
+  <!-- MODE 1 : 오픽 변환 북 (10 Pages) -->
+  <section class="mb-panel is-active" id="panel-book" aria-label="오픽 변환 북">
+    <div class="reader-toolbar">
+      <div class="reader-prog-group">
+        <span class="reader-count tnum" id="bookCountTxt">01 / 10</span>
+        <div class="reader-bar-track" aria-hidden="true"><div class="reader-bar-fill" id="bookProgFill"></div></div>
+        <span class="reader-hint-txt">오른쪽으로 넘기며 읽기</span>
+      </div>
+      <div class="reader-actions">
+        <button type="button" class="pill-btn-ghost" id="bookRadioBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="bookRadioLabel">라디오 전체듣기</span>
+        </button>
+        <button type="button" class="pill-btn-ghost" id="toggleKoBtn">한글 해석 숨기기</button>
+        <button type="button" class="pill-btn-ghost" id="bookPrintBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF 인쇄 · 저장</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="book-viewport" id="bookViewport">
+      <div class="book-track" id="bookTrack"></div>
+    </div>
+
+    <div class="reader-nav">
+      <button type="button" class="nav-flip-btn" id="bookPrevBtn">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        <span>이전</span>
+      </button>
+      <div class="page-dots tnum" id="bookDots"></div>
+      <button type="button" class="nav-flip-btn is-next" id="bookNextBtn">
+        <span>다음 페이지</span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- MODE 2 : 올영어 PDF 북 (8 Cards) -->
+  <section class="mb-panel" id="panel-allen" aria-label="올영어 PDF 북">
+    <div class="reader-toolbar">
+      <div class="reader-prog-group">
+        <span class="reader-count tnum" id="allenCountTxt">01 / 08</span>
+        <div class="reader-bar-track" aria-hidden="true"><div class="reader-bar-fill" id="allenProgFill"></div></div>
+        <span class="reader-hint-txt">면접 직전 영어 호흡만 빠르게 각인하는 올영어 카드</span>
+      </div>
+      <div class="reader-actions">
+        <button type="button" class="pill-btn-ghost" id="allenRadioBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="allenRadioLabel">라디오 전체듣기</span>
+        </button>
+        <button type="button" class="pill-btn-ghost" id="allenPrintBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF 인쇄 · 저장</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="book-viewport" id="allenViewport">
+      <div class="book-track" id="allenTrack"></div>
+    </div>
+
+    <div class="reader-nav">
+      <button type="button" class="nav-flip-btn" id="allenPrevBtn">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        <span>이전</span>
+      </button>
+      <div class="page-dots tnum" id="allenDots"></div>
+      <button type="button" class="nav-flip-btn is-next" id="allenNextBtn">
+        <span>다음 카드</span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- MODE 3 : 실전 면접 시뮬레이션 -->
+  <section class="mb-panel" id="panel-sim" aria-label="실전 면접 시뮬레이션">
+    <div class="sim-q-strip" id="simQStrip" role="tablist" aria-label="면접 질문 8선"></div>
+
+    <div class="sim-layout">
+      <div class="odari-stage">
+        <div class="odari-video-frame">
+          <video id="odariVideo" autoplay loop muted playsinline preload="auto">
+            <source src="https://ocanspic-app.vercel.app/media/odari-lounge-60fps.webm" type="video/webm">
+            <source src="https://ocanspic-app.vercel.app/media/odari-lounge-60fps.mp4" type="video/mp4">
+          </video>
+          <div class="odari-live-pill">
+            <span class="odari-live-dot"></span>
+            <span id="odariStateTxt">면접관 오달이 대기 중</span>
+          </div>
+        </div>
+
+        <div class="odari-bubble">
+          <div class="wave-wrap">
+            <button type="button" class="ico-plain" id="simPlayQIconBtn" aria-label="면접 질문 음성 재생">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <canvas class="wave-canvas" id="odariWaveCanvas" width="520" height="38"></canvas>
+          </div>
+          <p class="sim-q-en" id="simQEn"></p>
+          <p class="sim-q-ko" id="simQKo"></p>
+          <div class="sim-bubble-actions">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button type="button" class="pill-btn-ghost" id="simReplayBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>질문 다시 듣기</span>
+              </button>
+              <button type="button" class="pill-btn-ghost" id="simNextQBtn">
+                <span>다음 면접 질문</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+            <button type="button" class="pill-neutral" id="simHintJumpBtn" style="cursor:pointer"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-station">
+        <h2>지원자 실전 답변 녹음 · 대본 확인</h2>
+        <div class="rec-rule-box">
+          점수 채점 부담 없이 내 입에서 실제 영어 문장이 끊기지 않고 나오는지 점검하세요. 무료 웹 체험에서는 <b>가장 최근 녹음한 답변 1개(음성 + 대본)</b>만 임시 보관되며 다음 질문을 녹음하면 덮어써집니다.
+        </div>
+
+        <div class="rec-meter-box">
+          <div class="rec-meter-top">
+            <span id="micStatusTxt">마이크 대기 중 · 버튼을 눌러 답변을 시작하세요</span>
+            <span class="rec-timer tnum" id="micTimerTxt">00:00</span>
+          </div>
+          <canvas class="wave-canvas" id="micWaveCanvas" width="480" height="42"></canvas>
+        </div>
+
+        <div class="rec-btn-row">
+          <button type="button" class="rec-main-btn" id="micToggleBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <span id="micBtnLabel">내 답변 녹음 시작</span>
+          </button>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:13px;font-weight:800;color:var(--sub)">실시간 음성 인식 · 내 답변 메모</span>
+            <span style="font-size:12px;color:var(--muted)" id="sttSupportBadge">음성 인식 준비 완료</span>
+          </div>
+          <textarea class="rec-transcript-area" id="micTranscriptBox" placeholder="녹음을 시작하면 발화한 영어 문장이 여기에 실시간으로 적힙니다. 브라우저 음성 인식이 제한된 환경에서는 직접 키워드나 문장을 메모하며 연습할 수 있습니다."></textarea>
+        </div>
+
+        <div class="rec-single-slot" id="recentRecBox" style="display:none">
+          <div class="rec-slot-head">
+            <span class="rec-slot-title" id="recentRecTitle">최근 녹음 답변 (1건 임시 보관 중)</span>
+            <span class="pill-lime" id="recentRecDur">00:00</span>
+          </div>
+          <audio class="rec-slot-audio" id="recentRecAudio" controls></audio>
+          <p style="font-size:13px;color:var(--sub);line-height:1.6" id="recentRecText"></p>
+        </div>
+
+        <button type="button" class="pill-btn-navy" id="openStudentListModalBtn" style="width:100%">
+          <span>내 질문 · 답변 전체 리스트 보기 (수강생 전용)</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 4 : 실시간 공채 · 오픽 달력 -->
+  <section class="mb-panel" id="panel-cal" aria-label="실시간 공채 및 오픽 달력">
+    <div class="cal-top-grid">
+      <div class="cal-box">
+        <h2>서류 마감일 기준 오픽 성적 발표 역산 계산기</h2>
+        <p class="cal-box-desc">목표 기업의 서류 제출 마감일을 선택하거나 달력에서 기업 마감 배지를 클릭하면, 성적표가 제때 나오는 마지막 오픽 CBT 응시 마지노선을 즉시 계산합니다.</p>
+        <div class="calc-controls">
+          <label for="deadlineDateInput" style="font-size:13px;font-weight:800;color:var(--sub)">서류 제출 마감일</label>
+          <input type="date" class="calc-date-input tnum" id="deadlineDateInput">
+        </div>
+        <div class="calc-result-grid">
+          <div class="calc-stat">
+            <div class="calc-stat-lb">7일 정기발표 안전 응시 마지노선</div>
+            <div class="calc-stat-val tnum" id="calcRegularOut">-</div>
+          </div>
+          <div class="calc-stat">
+            <div class="calc-stat-lb">5일 조기발표 최종 응시 마지노선</div>
+            <div class="calc-stat-val tnum" id="calcEarlyOut">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-box">
+        <h2>2주 단기 스퍼트 일정 가이드</h2>
+        <p class="cal-box-desc">오픽은 CBT 상시 시험이라 거의 매일 응시할 수 있지만, 서류 마감 직전 주간에는 수도권 고사장이 빠르게 마감됩니다. 정기발표(7일) 또는 조기발표(5일) 기준일보다 최소 14일 전에 첫 모의고사를 시작하세요.</p>
+        <div class="calc-result-grid" style="margin-top:16px">
+          <div class="calc-stat">
+            <div class="calc-stat-lb">이번 달 연동 공채 일정</div>
+            <div class="calc-stat-val tnum" id="calTotalRecStat">불러오는 중...</div>
+          </div>
+          <div class="calc-stat">
+            <div class="calc-stat-lb">오픽 2주 완성 권장 시작일</div>
+            <div class="calc-stat-val tnum" id="calcStart14Out">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-toolbar">
+      <div class="cal-month-nav">
+        <button type="button" class="pill-btn-ghost" id="calPrevMonthBtn" aria-label="이전 달">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        </button>
+        <span class="cal-ym-title tnum" id="calYmLabel">2026년 12월</span>
+        <button type="button" class="pill-btn-ghost" id="calNextMonthBtn" aria-label="다음 달">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+        </button>
+        <button type="button" class="pill-btn-ghost cal-quick-ym" data-ym="202612">26.12</button>
+        <button type="button" class="pill-btn-ghost cal-quick-ym" data-ym="202701">27.01</button>
+        <button type="button" class="pill-btn-ghost cal-quick-ym" data-ym="202702">27.02</button>
+        <button type="button" class="pill-btn-ghost cal-quick-ym" data-ym="202703">27.03</button>
+      </div>
+      <div class="cal-filters">
+        <button type="button" class="pill-btn-ghost is-on" data-cal-filter="all">전체</button>
+        <button type="button" class="pill-btn-ghost" data-cal-filter="start">공채 시작</button>
+        <button type="button" class="pill-btn-ghost" data-cal-filter="end">공채 마감</button>
+        <input type="search" class="cal-search" id="calSearchInput" placeholder="기업명 검색 (예: 캐논, 네오플)">
+      </div>
+    </div>
+
+    <div class="cal-main-layout">
+      <div class="cal-board">
+        <div class="cal-weekdays">
+          <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+        </div>
+        <div class="cal-grid tnum" id="calGrid"></div>
+      </div>
+
+      <aside class="cal-detail">
+        <h2 class="tnum" id="calDetailDateTitle">날짜를 선택하세요</h2>
+        <div class="cal-opic-card" id="calDetailOpicCard">
+          <div class="cal-opic-row"><span>해당일 오픽 응시 시 조기발표(5일)</span><b class="tnum" id="detEarly">-</b></div>
+          <div class="cal-opic-row"><span>해당일 오픽 응시 시 정기발표(7일)</span><b class="tnum" id="detRegular">-</b></div>
+          <div class="cal-opic-row"><span>25일 규정 웨이버 면제 재응시</span><b class="tnum" id="detWaiver">-</b></div>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--sub)" id="calDetailRecHeader">공채 시작 · 마감 기업</div>
+        <div class="cal-rec-list" id="calDetailRecList"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 하단 전환 배너 -->
+  <section class="mb-bottom-cta">
+    <div>
+      <h2>오픽 IH · AL 성적표와 내 진짜 경험이 담긴 영어면접 대본을 2주 안에 끝내세요</h2>
+      <p>ACTFL 평가 프로토콜 기반 실전 모의고사부터 입이 트일 때까지 시키는 14일 단기 스피킹 훈련, 파트너 오달이의 1:1 내 경험 면접 대본 완성까지 오캔스픽에서 바로 시작할 수 있습니다.</p>
+    </div>
+    <div class="mb-bottom-btns">
+      <a class="pill-btn-purple" data-attr-link href="/?goto=launch#launch">
+        <span>무료 진단 · 프로그램 다운로드</span>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+      </a>
+      <a class="pill-btn-ghost" data-attr-link href="/start">수강권 구성 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="mb-foot">
+  <div class="mb-foot-in">
+    <div class="mb-foot-links">
+      <a href="/">오캔스픽 홈</a>
+      <a href="/textbook">교재구성</a>
+      <a data-attr-link href="/start">수강 시작하기</a>
+      <a data-attr-link href="/?goto=launch#launch">앱 · PC 다운로드</a>
+      <a data-pf-link href="https://pf.kakao.com/_FJPxeX" target="_blank" rel="noopener">1:1 카카오톡 채널 상담</a>
+      <a href="/terms">서비스 이용약관</a>
+      <a href="/privacy">개인정보 처리방침</a>
+      <a href="/delete-account">계정 및 데이터 삭제 안내</a>
+    </div>
+    <p class="mb-foot-copy">Copyright © 2026 ViBiVi Science Lab. All Rights Reserved</p>
+    <div class="mb-foot-biz">
+      <p>사업자등록번호 : 321-47-00921 | 대표 : 전유진 | 상호 : 바이비바이 사이언스랩 (ViBiVi Science Lab)</p>
+      <p>통신판매업신고번호 : 제2023-서울강남-03393호 | 대표 이메일 : <a href="mailto:wichonl@vibivi.co.kr">wichonl@vibivi.co.kr</a></p>
+      <p>서울특별시 강남구 논현로75길 15, 5층 501호 (역삼동, 역삼동 수양빌딩)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 50% 독서 진행 비밀암호 모달 (Page 05/10 또는 Card 04/08 도달 시 오픈) -->
+<div class="mb-modal-backdrop" id="cipherModal" role="dialog" aria-modal="true" aria-labelledby="cipherModalTitle">
+  <div class="mb-modal-card">
+    <div class="mb-modal-head">
+      <h2 id="cipherModalTitle">절반까지 읽으신 분께만 드리는 오달이 비밀암호</h2>
+      <button type="button" class="ico-plain" id="closeCipherXBtn" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="mb-modal-body">오캔스픽 내에 오달이에게 비밀암호를 말하면 내 진짜 이야기를 담은 면접대본을 완성해줍니다.</p>
+    <div class="cipher-code-box">[비밀암호 : 오달아, 오이가 무를 때리면?]</div>
+    <div class="mb-modal-actions">
+      <button type="button" class="pill-btn-purple" id="copyCipherOpenBtn">비밀암호 복사하고 오캔스픽 열기</button>
+      <div class="cipher-launch-extra" id="cipherLaunchExtra">
+        <a class="pill-btn-navy" data-attr-link href="/?goto=launch&cipher=1#launch">오캔스픽 앱 · PC 다운로드 열기</a>
+        <a class="pill-btn-ghost" data-attr-link href="https://ocanspic-app.vercel.app/?cipher=1" target="_blank" rel="noopener">웹 버전 오캔스픽 바로 열기</a>
+      </div>
+    </div>
+    <div class="mb-modal-foot">
+      <button type="button" class="mb-foot-txt-btn" id="continueReadCipherBtn">마스터북 계속 읽기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 수강생 전용 전체 질문·답변 리스트 모달 -->
+<div class="mb-modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+  <div class="mb-modal-card">
+    <div class="mb-modal-head">
+      <h2 id="studentModalTitle">내 질문 · 답변 전체 리스트 무제한 보관 안내</h2>
+      <button type="button" class="ico-plain" id="closeStudentXBtn" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="mb-modal-body">무료 웹 시뮬레이터에서는 가장 최근 녹음한 1개 답변만 임시 보관됩니다. 오캔스픽 수강생(14일 패스 · 다이나믹 플러스)은 모든 면접 문항별 내 음성 답변과 대본 리스트를 무제한 저장해 두고 언제든 다시 들으며 14일 단기 코칭을 받을 수 있습니다.</p>
+    <div class="mb-modal-actions">
+      <a class="pill-btn-purple" data-attr-link href="/start">오캔스픽 수강 시작하기</a>
+      <a class="pill-btn-ghost" data-attr-link href="/?goto=launch#launch">기존 수강생 앱 · PC 열기</a>
+    </div>
+    <div class="mb-modal-foot">
+      <button type="button" class="mb-foot-txt-btn" id="closeStudentFootBtn">시뮬레이터로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<div class="mb-toast" id="mbToast" role="status" aria-live="polite"></div>
+<audio id="kokoroAudio" crossorigin="anonymous" preload="auto"></audio>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 1. 마스터북 v2 전체 데이터 */
+  var MB_DATA = {
+    pages: [
+      {
+        no: "01",
+        tag: "핵심 변환 공식",
+        title: "새로 외우지 마세요 · 입에 붙인 오픽 4단이 그대로 면접 답변입니다",
+        lead: "오캔스픽에서 연습한 60초 오픽 대본과 영어면접 답변은 뼈대가 완전히 같습니다. 첫인사와 마지막 한 문장만 직무용으로 갈아끼우면 숨 막히는 암기 없이 바로 입이 열립니다.",
+        kind: "intro",
+        steps: [
+          ["1단 첫문장 스위치", "Hi Eva! 대신 면접관 인사로 첫 호흡 열기", "Hi Eva! Well, let me tell you about myself.", "Thanks for having me today. Let me tell you a little bit about myself."],
+          ["2단 내 역할 연결", "사는 곳·일상 대신 내 직무·강점 한 줄 꽂기", "Right now, I live alone in an apartment.", "Right now, I focus on marketing and user growth."],
+          ["3단 에피소드 그대로", "오픽에서 입에 붙인 돌발·대안·비교 흐름 유지", "Everything was going well at first. Then all of a sudden...", "Everything was going well at first. Then all of a sudden..."],
+          ["4단 팀 기여 마무리", "안도감 대신 배운 점과 팀 기여 한 줄로 착지", "Honestly, I felt so relieved in the end!", "Since then, I always keep a backup ready before any big deadline."]
+        ]
+      },
+      {
+        no: "02",
+        tag: "Q1 자기소개 변환 · 기획 · 마케팅 · 영업",
+        title: "오픽 Q1 자기소개를 55초 실전 면접 자기소개로 바꾸기",
+        lead: "오캔스픽 Day 0에서 만든 자기소개 호흡은 그대로 두고, 거주지 자리에 직무 강점을, 주말 취미 자리에 최근 성과 한 줄만 끼워 넣으세요.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 0 오픽 원문",
+        opicEn: "Hi Eva! Well, let me tell you a little bit about myself. Right now, I live alone in an apartment, and I really like the neighborhood where I live. On weekends, I usually hang out at nice cafes because it helps me wind down. These days, I'm practicing English hard, and yeah, that's pretty much me!",
+        opicKo: "안녕 에바! 제 소개를 조금 해 볼게요. 지금 아파트에 혼자 사는데 동네가 참 좋아요. 주말엔 긴장을 풀려고 카페에 자주 가요. 요즘 영어 연습을 열심히 하고 있고, 이게 저예요!",
+        swaps: [
+          ["Hi Eva!", "Thanks for having me today."],
+          ["live alone in an apartment", "focus on marketing and user growth"],
+          ["practicing English hard", "ready to bring this energy to your team"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "<b>Thanks for having me today.</b> Well, let me tell you a little bit about myself. Right now, I focus on marketing and user growth, and what I enjoy most is <b>turning real customer feedback into clear ideas</b>. In my recent project, I reworked our main campaign flow and lifted user sign-ups noticeably within two months. These days, I'm looking for a bigger stage, and <b>I'm ready to bring this energy to your team</b>.",
+        ivKo: "오늘 초대해 주셔서 감사합니다. 제 소개를 간단히 드릴게요. 현재 마케팅과 유저 성장을 담당하고 있으며, 제가 가장 좋아하는 일은 실제 고객 피드백을 명확한 아이디어로 바꾸는 것입니다. 최근 프로젝트에서는 메인 캠페인 흐름을 개편해 두 달 만에 가입자를 눈에 띄게 끌어올렸습니다. 이제 더 큰 무대를 찾고 있으며 이 에너지를 팀에 보태고 싶습니다."
+      },
+      {
+        no: "03",
+        tag: "Q1 자기소개 변환 · 개발 · IT & 신입 공통",
+        title: "이공계 · 개발자 & 경력 없는 신입 1분 자기소개",
+        lead: "거창한 스펙 나열은 면접관도 지루해합니다. 오픽의 What I like most / The best thing 틀에 내가 문제를 끝까지 파고든 숫자 하나만 얹으세요.",
+        kind: "dual",
+        cards: [
+          {
+            label: "개발 · IT · 엔지니어 버전",
+            enHtml: "<b>Thanks for having me today.</b> Let me tell you a little bit about myself. I build web and mobile services, and the best thing about my work style is that I keep things simple and steady. Whenever a system slows down, <b>I dig into the root cause</b> until it runs smoothly for real users. That's how I cut our team's update time in half recently, and <b>I'm ready to contribute right away</b>.",
+            ko: "오늘 자리 마련해 주셔서 감사합니다. 저는 웹·모바일 서비스를 만들고 있으며, 제 업무 스타일의 가장 큰 장점은 단순하고 꾸준하게 문제를 푸는 점입니다. 시스템이 느려질 때마다 실제 유저가 매끄럽게 쓸 수 있을 때까지 근본 원인을 파고듭니다. 최근 이 방식으로 팀 배포 시간을 절반으로 줄였고, 즉시 기여할 준비가 되어 있습니다."
+          },
+          {
+            label: "신입 · 인턴 · 직무 전환 버전",
+            enHtml: "<b>Thanks for having me today.</b> I recently finished my degree, and what defines me best is that <b>I learn fast and follow through</b>. During a recent six-month team project, I talked to over thirty real users and organized their pain points into three features we actually built. I may be early in my career, yet <b>I know how to own a task from start to finish</b>.",
+            ko: "오늘 초대해 주셔서 감사합니다. 최근 학위를 마쳤고, 저를 가장 잘 나타내는 강점은 빠르게 배우고 끝까지 해낸다는 점입니다. 최근 6개월 팀 프로젝트에서 실제 사용자 30명 이상을 인터뷰해 불편 지점을 실제 구현한 기능 3가지로 정리했습니다. 커리어 초기이지만 맡은 일을 처음부터 끝까지 책임지는 법을 알고 있습니다."
+          }
+        ]
+      },
+      {
+        no: "04",
+        tag: "Q3 루틴 변환 · 업무 습관 · 일정 관리",
+        title: "오픽 평소 루틴 대본으로 일하는 방식 질문 방어하기",
+        lead: "How do you manage tight deadlines? 질문이 나오면 오캔스픽 Day 2·Day 6에서 입에 붙인 루틴 연결어(start by ~, once I'm ready ~)를 그대로 꺼내세요.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 6 절차·루틴 오픽 원문",
+        opicEn: "I usually start by checking everything carefully, and once I'm ready, I try not to rush. Honestly, this simple routine helps me recharge my energy completely and get ready for another busy week!",
+        opicKo: "저는 보통 모든 걸 꼼꼼히 확인하는 것부터 시작하고, 준비가 되면 서두르지 않으려고 해요. 솔직히 이 단순한 루틴이 에너지를 충전하고 또 다른 바쁜 한 주를 준비하게 도와줘요!",
+        swaps: [
+          ["checking everything carefully", "listing my top three priorities"],
+          ["try not to rush", "tackle urgent blockers first"],
+          ["recharge my energy", "stay on schedule without missing details"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "When several tasks pile up, <b>I usually start by listing my top three priorities</b> for the day. Once the order is clear, I tackle urgent blockers first and share quick status updates so my teammates never have to wait on me. Honestly, <b>this simple routine keeps me on schedule</b> without missing key details, even during busy weeks.",
+        ivKo: "여러 업무가 한꺼번에 몰릴 때 저는 보통 그날의 최우선 순위 3가지를 적는 것부터 시작합니다. 순서가 명확해지면 급한 병목부터 해결하고 동료들이 기다리지 않도록 짧은 진행 상황을 공유합니다. 솔직히 이 단순한 습관 덕분에 바쁜 주간에도 세부 사항을 놓치지 않고 일정을 지킵니다."
+      },
+      {
+        no: "05",
+        tag: "Q4 돌발 해프닝 변환 · 위기 대처 경험",
+        title: "오픽 만능 트러블 대본이 그대로 면접 STAR 위기 대처가 됩니다",
+        lead: "Tell me about an unexpected problem you solved 질문은 오픽 Q4 배터리·앱 먹통 템플릿과 구조가 100% 같습니다. 당황(panicked)만 침착한 백업 대처로 바꾸세요.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 3 Q4 만능 트러블 원문",
+        opicEn: "Everything was going well at first. Then all of a sudden, the app on my phone suddenly stopped working! My mind went blank right away, but thankfully we solved it. Honestly, I felt so relieved when everything worked out in the end!",
+        opicKo: "처음엔 모든 게 순조로웠어요. 그런데 갑자기 휴대폰 앱이 작동을 멈췄어요! 머릿속이 하얘졌지만 다행히 해결했고, 결국 다 잘 풀렸을 때 정말 안도했어요!",
+        swaps: [
+          ["the app on my phone stopped working", "our main presentation file broke right before the meeting"],
+          ["My mind went blank right away", "Instead of panicking, I pulled up our backup draft"],
+          ["I felt so relieved", "since then, I always keep a backup ready"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "<b>Everything was going well at first</b> while preparing for a key review meeting. Then all of a sudden, our main slide file broke ten minutes before we started. <b>Instead of panicking, I quickly pulled up our backup draft</b> and walked everyone through the core numbers clearly. Everything worked out on time, and <b>since then, I always keep a backup ready</b> before any big deadline.",
+        ivKo: "중요한 리뷰 미팅을 준비할 때 처음엔 모든 게 순조로웠습니다. 그런데 시작 10분 전 갑자기 메인 발표 파일이 깨졌습니다. 당황하는 대신 즉시 백업 초안을 띄워 핵심 수치를 명확하게 설명했습니다. 미팅은 제시간에 잘 마무리되었고, 그 이후로는 큰 마감 전 항상 백업본을 미리 준비해 둡니다."
+      },
+      {
+        no: "06",
+        tag: "Q6 입문 계기 변환 · 회사 및 직무 지원 동기",
+        title: "오픽 취미 입문 계기 대본으로 지원 동기 1분 만에 뚫기",
+        lead: "Why our company? 질문에서 기업 홈페이지 문구를 외우면 로봇처럼 들립니다. 오캔스픽 Day 5의 It all started when ~ / Ever since then ~ 흐름으로 내 직접 경험을 말하세요.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 5 입문 계기 오픽 원문",
+        opicEn: "It all started when I just tried it once out of curiosity, and it was way more fun than I thought. Over time, my casual curiosity turned into a genuine passion. Ever since then, I've been a huge fan!",
+        opicKo: "호기심에 딱 한 번 해본 게 모든 시작이었는데 생각보다 훨씬 더 좋았어요. 시간이 흐르면서 가벼운 호기심이 진심 어린 애정으로 바뀌었고, 그때 이후로 열렬한 팬이 됐어요!",
+        swaps: [
+          ["tried it once out of curiosity", "used your service myself as a customer"],
+          ["way more fun than I thought", "impressed by how fast it solved a real problem"],
+          ["I've been a huge fan", "I've wanted to join your team and help grow it"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "<b>It all started when I used your service myself</b> as a regular customer and saw how smoothly it solved a real daily hassle. Over time, my casual curiosity turned into a genuine interest in how your team executes so fast. <b>Ever since then, I've wanted to join your team</b> and help bring that experience to even more users.",
+        ivKo: "일반 고객으로서 귀사 서비스를 직접 써보고 일상의 불편을 매끄럽게 해결하는 모습에 감탄한 것이 시작이었습니다. 시간이 지나며 단순한 호기심은 귀사 팀이 어떻게 이렇게 빠르게 실행하는지에 대한 진심 어린 관심으로 바뀌었습니다. 그때부터 이 팀에 합류해 더 많은 사용자에게 그 경험을 넓히는 데 기여하고 싶었습니다."
+      },
+      {
+        no: "07",
+        tag: "Q12 대안 2개 롤플레이 변환 · 팀 갈등 · 협업 조율",
+        title: "오픽 Q12 양자택일 대안 제시가 최고의 갈등 해결 답변입니다",
+        lead: "동료와 의견이 부딪혔을 때 어떻게 했냐는 질문에는 오캔스픽 Day 8의 One option is to ~, or we could ~ 공식이 가장 논리적이고 성숙하게 들립니다.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 8 Q12 대안 제시 오픽 원문",
+        opicEn: "Well, there is a sudden schedule problem on our end. One option is to reschedule for next week instead, or would it be possible to adjust the plan slightly? Either way works great for me!",
+        opicKo: "저희 쪽에 갑작스러운 일정 문제가 생겼어요. 한 가지 방법은 다음 주로 일정을 조정하는 것이고, 아니면 계획을 살짝 조율하는 것도 가능할까요? 어느 쪽이든 좋습니다!",
+        swaps: [
+          ["a sudden schedule problem", "different views on a tight launch date"],
+          ["reschedule for next week", "release the core feature on time first"],
+          ["Either way works great", "giving two clear options helped us agree fast"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "Whenever a teammate and I see things differently, <b>I listen to their main concern first</b> instead of pushing my opinion. Recently, when we disagreed on a tight schedule, <b>I put two clear options on the table</b>: one option was to release the core feature on time first, or we could push the date by three days for full testing. Offering concrete choices helped us agree fast and <b>finish on great terms</b>.",
+        ivKo: "동료와 시각이 다를 때마다 저는 제 의견을 밀어붙이기보다 상대의 핵심 우려부터 먼저 듣습니다. 최근 촉박한 일정을 두고 의견이 갈렸을 때 두 가지 명확한 대안을 제시했습니다. 핵심 기능을 먼저 제때 출시하거나, 전체 테스트를 위해 일정을 사흘만 늦추는 안이었습니다. 구체적인 선택지를 놓자 빠르게 합의하고 좋은 분위기로 완주할 수 있었습니다."
+      },
+      {
+        no: "08",
+        tag: "Q14 과거 vs 현재 비교 변환 · 산업 · AI 트렌드 질문",
+        title: "오픽 스마트폰 과거·현재 비교틀로 산업 트렌드 질문 완벽 방어",
+        lead: "지원 산업의 최근 변화나 AI 활용을 물으면 어려운 경제 용어를 쓰지 마세요. 오캔스픽 Day 10의 Back in the day vs Nowadays 비교틀이면 1분이 깔끔하게 채워집니다.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 10 Q14 비교·변화 오픽 원문",
+        opicEn: "Well, compared to the past, the way people approach this has changed dramatically. Back in the day, people once relied almost entirely on doing things offline in person. Nowadays, thanks to new technology, people can handle everything much faster.",
+        opicKo: "과거와 비교해 보면 사람들이 이를 대하는 방식이 크게 달라졌어요. 예전에는 오프라인에서 직접 처리하는 방식에 의존했지만, 오늘날에는 신기술 덕분에 훨씬 빠르게 해결할 수 있죠.",
+        swaps: [
+          ["doing things offline in person", "spending days on manual repetitive tasks"],
+          ["handle everything much faster", "test ideas in hours using data and smart tools"],
+          ["saves a ton of time", "use that saved time to understand real customers"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "<b>Compared to the past, the way teams work in this industry has changed fast.</b> Back in the day, people spent days on manual repetitive checks, whereas nowadays smart tools and data let us test ideas in just a few hours. Still, tools alone don't win the market, so <b>I focus on using that saved time</b> to understand what customers truly need.",
+        ivKo: "과거와 비교하면 이 업계에서 팀이 일하는 방식은 정말 빠르게 변했습니다. 예전에는 수작업 반복 확인에 며칠을 썼다면, 요즘은 스마트 툴과 데이터 덕분에 몇 시간 만에 아이디어를 검증할 수 있습니다. 하지만 도구만으로 시장을 이길 수는 없기에, 저는 그렇게 아낀 시간을 고객이 진짜 원하는 것을 파악하는 데 집중합니다."
+      },
+      {
+        no: "09",
+        tag: "Q15 비전문가 방패 변환 · 모르는 기습 질문 생존법",
+        title: "모르는 시사 · 직무 기습 질문이 나왔을 때 솔직하고 당당하게 넘기기",
+        lead: "면접관이 낯선 개념을 물었을 때 아는 척 지어내면 바로 감점입니다. 오캔스픽 Day 10 Q15 방패 문장으로 정직하게 선을 긋고 실행 자세로 연결하세요.",
+        kind: "bridge",
+        opicLabel: "오캔스픽 Day 10 Q15 사회 이슈 방패 원문",
+        opicEn: "Well, I'm not an expert on this topic, you know. Still, I recently came across an article about this exact issue, and I believe one possible solution is to start with small practical changes right away!",
+        opicKo: "제가 이 분야의 전문가는 아니거든요. 그래도 최근에 정확히 이 이슈에 관한 기사를 봤는데, 지금 바로 실천할 수 있는 작은 변화부터 시작하는 게 좋은 해법이라고 생각해요!",
+        swaps: [
+          ["I'm not an expert on this topic", "I don't want to pretend I know every detail yet"],
+          ["came across an article", "came across a similar case study recently"],
+          ["small practical changes", "verify the facts with the team and adapt fast"]
+        ],
+        ivLabel: "단어 3곳만 바꾼 실전 면접 답변",
+        ivEnHtml: "To be honest, <b>I don't want to pretend I know every detail</b> of that area yet. Still, I recently came across a case study on a very similar challenge, and my takeaway was that <b>clear team alignment matters most</b> early on. If I take on this task, <b>I'll verify the core facts first</b> and adapt fast.",
+        ivKo: "솔직히 말씀드리면, 제가 아직 그 영역의 모든 세부 사항을 다 아는 척하고 싶지는 않습니다. 다만 최근 매우 비슷한 과제를 다룬 사례를 본 적이 있는데, 초기에는 팀 내 명확한 기준 정렬이 가장 중요하다는 점이 인상 깊었습니다. 이 업무를 맡게 된다면 핵심 사실부터 빠르게 확인하고 기민하게 적응하겠습니다."
+      },
+      {
+        no: "10",
+        tag: "Q11 역질문 & 3초 방어 쿠션어",
+        title: "면접 끝 마지막 역질문 1선 & 머릿속 하얘질 때 3초 쿠션어",
+        lead: "마지막에 질문 있냐고 물을 때 없어요라고 끝내지 마세요. 오픽 롤플레이 질문 뼈대로 한 문장만 던지면 준비된 지원자로 각인됩니다.",
+        kind: "cushions",
+        items: [
+          ["면접 마지막 역질문 (Q11·Q15 응용)", "Yes, <b>I'd love to ask one quick question</b>. If I join your team, <b>what would a successful first three months look like</b> in this role?", "네, 짧은 질문 하나 드리고 싶습니다. 제가 팀에 합류한다면 이 직무에서 성공적인 첫 3개월은 어떤 모습일까요?"],
+          ["생각할 시간 3초 벌기", "<b>That's a great question.</b> Let me take just a second to organize my thoughts.", "좋은 질문입니다. 생각을 정리할 시간을 잠깐만 갖겠습니다."],
+          ["질문 의도 다시 확인하기", "<b>Just to make sure I understood correctly</b>, are you asking about how I prioritized that project?", "제가 정확히 이해했는지 확인차 여쭤보면, 그 프로젝트의 우선순위를 어떻게 정했는지 물으신 게 맞을까요?"],
+          ["딱 맞는 경험이 없을 때 오픽 에피소드로 납치", "<b>I haven't faced that exact situation yet</b>, but something very similar happened during my recent team project.", "정확히 똑같은 상황을 겪어보진 않았지만, 최근 팀 프로젝트에서 매우 비슷한 일이 있었습니다."]
+        ]
+      }
+    ],
+    allEnglishCards: [
+      {
+        no: "01 / 08",
+        q: "Could you tell me a little bit about yourself?",
+        role: "1-Minute Self-Introduction · Marketing & Business",
+        enHtml: "<b>Thanks for having me today.</b> Well, let me tell you a little bit about myself. Right now, I focus on marketing and user growth, and what I enjoy most is <b>turning real customer feedback into clear ideas</b>. In my recent project, I reworked our main campaign flow and lifted user sign-ups noticeably within two months. These days, I'm looking for a bigger stage, and <b>I'm ready to bring this energy to your team</b>.",
+        anchor: "From OPIc Day 0 Q1 Self-Intro"
+      },
+      {
+        no: "02 / 08",
+        q: "Walk me through your background and key strength.",
+        role: "1-Minute Self-Introduction · Tech & Entry-Level",
+        enHtml: "<b>Thanks for having me today.</b> I recently finished my degree, and what defines me best is that <b>I learn fast and follow through</b>. During a recent six-month team project, I talked to over thirty real users and organized their pain points into three features we actually built. I may be early in my career, yet <b>I know how to own a task from start to finish</b>.",
+        anchor: "From OPIc Day 0 Q1 Self-Intro"
+      },
+      {
+        no: "03 / 08",
+        q: "How do you manage your routine under tight deadlines?",
+        role: "Work Routine & Prioritization",
+        enHtml: "When several tasks pile up, <b>I usually start by listing my top three priorities</b> for the day. Once the order is clear, I tackle urgent blockers first and share quick status updates so my teammates never have to wait on me. Honestly, <b>this simple routine keeps me on schedule</b> without missing key details, even during busy weeks.",
+        anchor: "From OPIc Day 2 & Day 6 Routine"
+      },
+      {
+        no: "04 / 08",
+        q: "Tell me about a time you solved an unexpected problem.",
+        role: "Crisis & Trouble Resolution (STAR)",
+        enHtml: "<b>Everything was going well at first</b> while preparing for a key review meeting. Then all of a sudden, our main slide file broke ten minutes before we started. <b>Instead of panicking, I quickly pulled up our backup draft</b> and walked everyone through the core numbers clearly. Everything worked out on time, and <b>since then, I always keep a backup ready</b> before any big deadline.",
+        anchor: "From OPIc Day 3 Q4 Trouble Template"
+      },
+      {
+        no: "05 / 08",
+        q: "Why did you apply to our company and this position?",
+        role: "Motivation & Genuine Fit",
+        enHtml: "<b>It all started when I used your service myself</b> as a regular customer and saw how smoothly it solved a real daily hassle. Over time, my casual curiosity turned into a genuine interest in how your team executes so fast. <b>Ever since then, I've wanted to join your team</b> and help bring that experience to even more users.",
+        anchor: "From OPIc Day 5 Q6 Origin Template"
+      },
+      {
+        no: "06 / 08",
+        q: "How do you handle a disagreement with a teammate?",
+        role: "Teamwork & Two-Option Conflict Resolution",
+        enHtml: "Whenever a teammate and I see things differently, <b>I listen to their main concern first</b> instead of pushing my opinion. Recently, when we disagreed on a tight schedule, <b>I put two clear options on the table</b>: one option was to release the core feature on time first, or we could push the date by three days for full testing. Offering concrete choices helped us agree fast and <b>finish on great terms</b>.",
+        anchor: "From OPIc Day 8 Q12 Two-Option Roleplay"
+      },
+      {
+        no: "07 / 08",
+        q: "How do you think our industry is changing these days?",
+        role: "Past-vs-Now Industry & AI Shift",
+        enHtml: "<b>Compared to the past, the way teams work in this industry has changed fast.</b> Back in the day, people spent days on manual repetitive checks, whereas nowadays smart tools and data let us test ideas in just a few hours. Still, tools alone don't win the market, so <b>I focus on using that saved time</b> to understand what customers truly need.",
+        anchor: "From OPIc Day 10 Q14 Comparison Template"
+      },
+      {
+        no: "08 / 08",
+        q: "Do you have any questions for us before we wrap up?",
+        role: "Closing Reverse Question & 3-Second Cushion",
+        enHtml: "Yes, <b>I'd love to ask one quick question</b>. If I join your team, <b>what would a successful first three months look like</b> in this role? Also, if an unfamiliar task comes up, <b>I'll verify the core facts first</b> and adapt fast.",
+        anchor: "From OPIc Day 7 Q11 & Day 10 Q15 Shield"
+      }
+    ],
+    simQuestions: [
+      {
+        id: "iv1",
+        badge: "Q1 · 1분 자기소개",
+        en: "Thanks for joining us today. To start off, could you tell me a little bit about yourself?",
+        ko: "오늘 면접에 참석해 주셔서 감사합니다. 먼저 간단하게 자기소개를 부탁드립니다.",
+        hint: "Day 0 자기소개 전환 (Page 02 · 03)",
+        jumpPage: 1
+      },
+      {
+        id: "iv2",
+        badge: "Q2 · 지원 동기",
+        en: "Why did you apply for this role, and what caught your eye about our team?",
+        ko: "이 직무에 지원하신 이유와 저희 팀의 어떤 점이 눈에 들어왔는지 말씀해 주세요.",
+        hint: "Day 5 입문 계기 전환 (Page 06)",
+        jumpPage: 5
+      },
+      {
+        id: "iv3",
+        badge: "Q3 · 업무 습관 · 일정 관리",
+        en: "How do you usually organize your routine when several deadlines hit at the same time?",
+        ko: "여러 마감이 동시에 겹칠 때 평소 어떤 순서로 업무 루틴을 정리하시나요?",
+        hint: "Day 2 · Day 6 루틴 전환 (Page 04)",
+        jumpPage: 3
+      },
+      {
+        id: "iv4",
+        badge: "Q4 · 돌발 위기 대처",
+        en: "Tell me about a time when something unexpected went wrong. How did you handle it?",
+        ko: "예상치 못한 문제가 갑자기 터졌던 경험과 그때 어떻게 대처하셨는지 들려주세요.",
+        hint: "Day 3 만능 트러블 전환 (Page 05)",
+        jumpPage: 4
+      },
+      {
+        id: "iv5",
+        badge: "Q5 · 팀 의견 충돌 조율",
+        en: "Have you ever had a disagreement with a teammate? Walk me through how you resolved it.",
+        ko: "팀원과 의견이 달랐던 적이 있나요? 어떻게 조율해서 풀었는지 설명해 주세요.",
+        hint: "Day 8 대안 2개 제시 전환 (Page 07)",
+        jumpPage: 6
+      },
+      {
+        id: "iv6",
+        badge: "Q6 · 산업 · 기술 트렌드",
+        en: "Compared to a few years ago, how do you think our industry is changing right now?",
+        ko: "몇 년 전과 비교했을 때 지금 우리 업계가 어떻게 변하고 있다고 보시나요?",
+        hint: "Day 10 과거 vs 현재 비교 전환 (Page 08)",
+        jumpPage: 7
+      },
+      {
+        id: "iv7",
+        badge: "Q7 · 낯선 과제 기습 방어",
+        en: "If we gave you an unfamiliar topic on day one, how would you approach it?",
+        ko: "입사 첫날 완전히 생소한 주제의 과제가 주어진다면 어떻게 접근하시겠습니까?",
+        hint: "Day 10 비전문가 방패 전환 (Page 09)",
+        jumpPage: 8
+      },
+      {
+        id: "iv8",
+        badge: "Q8 · 면접 마무리 역질문",
+        en: "Before we wrap up, do you have any questions you'd like to ask us?",
+        ko: "면접을 마무리하기 전에 저희에게 물어보고 싶은 질문이 있으신가요?",
+        hint: "Day 7 역질문 전환 (Page 10)",
+        jumpPage: 9
+      }
+    ]
+  };
+
+  /* 2. SVG 아이콘 헬퍼 (순수 미니멀 SVG, 배경 박스 없음) */
+  var SVG_SPK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+  var SVG_CHEV_R = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+  var SVG_CHEV_D = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>';
+
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function stripHtml(s){
+    return String(s || '').replace(/<[^>]+>/g, '').trim();
+  }
+  function splitHtmlSents(html){
+    var m = String(html || '').match(/(?:<[^>]+>|[^.!?])+[.!?]+(?:<\/b>)?["']?/g);
+    return (m || [String(html || '')]).map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+
+  /* 3. Kokoro-82M Neural Voice Engine (af_heart, SHA-1 16-char hash)
+        pkNorm(s) = s.trim().replace(/^["“”]+|["“”]+$/g,'').replace(/\s+/g,' ').toLowerCase()
+        Web Crypto crypto.subtle.digest('SHA-1', ...) + 동기 캐시 워밍으로 iOS Safari 사용자 제스처 즉시 재생 보장 */
+  var TTS_BASE = 'https://ocanspic-app.vercel.app/tts/';
+  var KEY_CACHE = {};
+
+  function pkNorm(s){
+    return String(s || '')
+      .trim()
+      .replace(/^["\u201C\u201D]+|["\u201C\u201D]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .toLowerCase();
+  }
+
+  /* 동기 UTF-8 SHA-1 앞 16자리 (file:// 등 비보안 컨텍스트 폴백 및 즉시 클릭 제스처용) */
+  function sha1Sync16(str){
+    var utf8 = unescape(encodeURIComponent(str));
+    var words = [];
+    var i, len = utf8.length;
+    for(i = 0; i < len; i++){
+      words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+    }
+    words[len >> 2] |= 0x80 << (24 - (len % 4) * 8);
+    words[(((len + 8) >> 6) << 4) + 15] = len * 8;
+    var w = new Array(80);
+    var h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+    function rotl(n, b){ return (n << b) | (n >>> (32 - b)); }
+    for(i = 0; i < words.length; i += 16){
+      var a = h0, b = h1, c = h2, d = h3, e = h4, t;
+      for(var j = 0; j < 80; j++){
+        if(j < 16) w[j] = words[i + j] | 0;
+        else w[j] = rotl(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
+        var f, k;
+        if(j < 20){ f = (b & c) | ((~b) & d); k = 0x5A827999; }
+        else if(j < 40){ f = b ^ c ^ d; k = 0x6ED9EBA1; }
+        else if(j < 60){ f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+        else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+        t = (rotl(a, 5) + f + e + k + w[j]) | 0;
+        e = d; d = c; c = rotl(b, 30); b = a; a = t;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0; h4 = (h4 + e) | 0;
+    }
+    function hex8(v){ return ('00000000' + (v >>> 0).toString(16)).slice(-8); }
+    return hex8(h0) + hex8(h1);
+  }
+
+  function sha1Subtle16(text){
+    var norm = pkNorm(text);
+    if(KEY_CACHE[norm]) return Promise.resolve(KEY_CACHE[norm]);
+    if(window.crypto && crypto.subtle && window.TextEncoder){
+      var bytes = new TextEncoder().encode(norm);
+      return crypto.subtle.digest('SHA-1', bytes).then(function(buf){
+        var arr = new Uint8Array(buf);
+        var hex = '';
+        for(var i = 0; i < 8; i++){
+          hex += ('0' + arr[i].toString(16)).slice(-2);
+        }
+        KEY_CACHE[norm] = hex;
+        return hex;
+      }).catch(function(){
+        var fb = sha1Sync16(norm);
+        KEY_CACHE[norm] = fb;
+        return fb;
+      });
+    }
+    var syncHex = sha1Sync16(norm);
+    KEY_CACHE[norm] = syncHex;
+    return Promise.resolve(syncHex);
+  }
+
+  function getKokoroUrlSync(text){
+    var norm = pkNorm(text);
+    if(!KEY_CACHE[norm]){
+      KEY_CACHE[norm] = sha1Sync16(norm);
+      sha1Subtle16(text);
+    }
+    return TTS_BASE + KEY_CACHE[norm] + '.mp3';
+  }
+
+  /* 부팅 시 모든 마스터북 문장을 Web Crypto SHA-1 로 사전 해싱 */
+  (function prewarmKeys(){
+    var list = [];
+    function collect(raw, split){
+      var clean = stripHtml(raw);
+      if(!clean) return;
+      list.push(clean);
+      if(split){
+        splitHtmlSents(raw).forEach(function(hs){
+          var sc = stripHtml(hs);
+          if(sc) list.push(sc);
+        });
+      }
+    }
+    MB_DATA.pages.forEach(function(p){
+      if(p.steps) p.steps.forEach(function(st){ collect(st[2], true); collect(st[3], true); });
+      if(p.opicEn) collect(p.opicEn, true);
+      if(p.ivEnHtml) collect(p.ivEnHtml, true);
+      if(p.swaps) p.swaps.forEach(function(sw){ collect(sw[0], false); collect(sw[1], false); });
+      if(p.cards) p.cards.forEach(function(c){ collect(c.enHtml, true); });
+      if(p.items) p.items.forEach(function(it){ collect(it[1], true); });
+    });
+    MB_DATA.allEnglishCards.forEach(function(c){ collect(c.q, true); collect(c.enHtml, true); });
+    MB_DATA.simQuestions.forEach(function(q){ collect(q.en, true); });
+    list.forEach(function(t){ sha1Subtle16(t); });
+  })();
+
+  /* 오디오 컨트롤러 & 라디오 연속 재생 큐 (브라우저 로봇 TTS 사용 0건) */
+  var audioEl = document.getElementById('kokoroAudio');
+  var activeSpeakEl = null;
+  var currentTextKey = '';
+  var radioState = { active: false, mode: '', queue: [], idx: 0 };
+  var odariAudioCtx = null;
+  var odariAnalyser = null;
+  var odariSourceConnected = false;
+  var isOdariSpeaking = false;
+
+  function ensureOdariAnalyser(){
+    if(odariSourceConnected) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try{
+      odariAudioCtx = odariAudioCtx || new AC();
+      if(odariAudioCtx.state === 'suspended') odariAudioCtx.resume();
+      var src = odariAudioCtx.createMediaElementSource(audioEl);
+      odariAnalyser = odariAudioCtx.createAnalyser();
+      odariAnalyser.fftSize = 128;
+      src.connect(odariAnalyser);
+      odariAnalyser.connect(odariAudioCtx.destination);
+      odariSourceConnected = true;
+    }catch(e){}
+  }
+
+  function clearSpeakHighlight(){
+    if(activeSpeakEl){
+      activeSpeakEl.classList.remove('is-speaking');
+      activeSpeakEl = null;
+    }
+    isOdariSpeaking = false;
+    var st = document.getElementById('odariStateTxt');
+    if(st) st.textContent = '면접관 오달이 대기 중';
+  }
+
+  function updateRadioButtons(){
+    var bBtn = document.getElementById('bookRadioBtn');
+    var bLbl = document.getElementById('bookRadioLabel');
+    var aBtn = document.getElementById('allenRadioBtn');
+    var aLbl = document.getElementById('allenRadioLabel');
+    if(bBtn && bLbl){
+      var onB = radioState.active && radioState.mode === 'book';
+      bBtn.classList.toggle('is-on', onB);
+      bLbl.textContent = onB ? '라디오 중지' : '라디오 전체듣기';
+    }
+    if(aBtn && aLbl){
+      var onA = radioState.active && radioState.mode === 'allen';
+      aBtn.classList.toggle('is-on', onA);
+      aLbl.textContent = onA ? '라디오 중지' : '라디오 전체듣기';
+    }
+  }
+
+  function stopAllAudio(){
+    radioState.active = false;
+    radioState.queue = [];
+    updateRadioButtons();
+    try{ audioEl.pause(); audioEl.currentTime = 0; }catch(e){}
+    currentTextKey = '';
+    clearSpeakHighlight();
+  }
+
+  function playKokoroText(text, highlightEl, opts){
+    opts = opts || {};
+    var clean = stripHtml(text);
+    if(!clean) return;
+    var norm = pkNorm(clean);
+
+    if(!opts.fromRadio && radioState.active){
+      radioState.active = false;
+      updateRadioButtons();
+    }
+    if(!opts.fromRadio && !audioEl.paused && currentTextKey === norm){
+      stopAllAudio();
+      return;
+    }
+
+    clearSpeakHighlight();
+    if(highlightEl){
+      activeSpeakEl = highlightEl;
+      activeSpeakEl.classList.add('is-speaking');
+    }
+    if(opts.odari){
+      ensureOdariAnalyser();
+      if(odariAudioCtx && odariAudioCtx.state === 'suspended'){
+        try{ odariAudioCtx.resume(); }catch(e){}
+      }
+      isOdariSpeaking = true;
+      var st = document.getElementById('odariStateTxt');
+      if(st) st.textContent = '면접관 오달이 질문 발화 중';
+    }
+
+    currentTextKey = norm;
+    var url = getKokoroUrlSync(clean);
+    audioEl.src = url;
+    var p = audioEl.play();
+    if(p && typeof p.catch === 'function'){
+      p.catch(function(){
+        showToast('원어민 음성 파일을 불러오는 중입니다. 잠시 후 다시 눌러주세요.');
+        clearSpeakHighlight();
+        if(radioState.active){
+          setTimeout(advanceRadioQueue, 350);
+        }
+      });
+    }
+  }
+
+  function advanceRadioQueue(){
+    if(!radioState.active) return;
+    radioState.idx += 1;
+    if(radioState.idx >= radioState.queue.length){
+      stopAllAudio();
+      showToast('라디오 전체듣기가 완료되었습니다.');
+      return;
+    }
+    playCurrentRadioTrack();
+  }
+
+  function playCurrentRadioTrack(){
+    if(!radioState.active || radioState.idx >= radioState.queue.length){
+      stopAllAudio();
+      return;
+    }
+    var item = radioState.queue[radioState.idx];
+    if(radioState.mode === 'book' && item.pageIdx !== bookIdx){
+      goToBookPage(item.pageIdx, true);
+    }else if(radioState.mode === 'allen' && item.pageIdx !== allenIdx){
+      goToAllenCard(item.pageIdx, true);
+    }
+    var el = item.selector ? document.querySelector(item.selector) : null;
+    playKokoroText(item.text, el, { fromRadio: true });
+  }
+
+  audioEl.addEventListener('ended', function(){
+    if(radioState.active){
+      setTimeout(advanceRadioQueue, 260);
+    }else{
+      currentTextKey = '';
+      clearSpeakHighlight();
+    }
+  });
+  audioEl.addEventListener('error', function(){
+    if(radioState.active){
+      setTimeout(advanceRadioQueue, 260);
+    }else{
+      clearSpeakHighlight();
+    }
+  });
+
+  /* 토스트 */
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById('mbToast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('is-visible');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('is-visible'); }, 3400);
+  }
+
+  /* 4. 문장별 클릭 재생 마크업 빌더 (<b>...</b> 핵심 2~3곳 볼드 보존) */
+  var sentUid = 0;
+  function renderClickableSents(htmlStr){
+    var sents = splitHtmlSents(htmlStr);
+    return sents.map(function(hs){
+      sentUid += 1;
+      var plain = stripHtml(hs);
+      return '<span class="mb-sent" id="mbs-' + sentUid + '" role="button" tabindex="0" data-speak="' + escHtml(plain) + '">' + hs + '</span>';
+    }).join(' ');
+  }
+
+  /* 5. Mode 1 (오픽 변환 북 10페이지) & Mode 2 (올영어 PDF 북 8카드) 렌더링 */
+  function buildBookSlides(){
+    var track = document.getElementById('bookTrack');
+    var dots = document.getElementById('bookDots');
+    var html = '';
+    var dotHtml = '';
+
+    MB_DATA.pages.forEach(function(pg, idx){
+      var inner = '';
+      if(pg.kind === 'intro'){
+        inner += '<div class="intro-steps">';
+        pg.steps.forEach(function(st){
+          inner += '<div class="step-card">' +
+            '<div class="step-head"><span class="step-title">' + escHtml(st[0]) + '</span></div>' +
+            '<p class="step-desc">' + escHtml(st[1]) + '</p>' +
+            '<div class="step-compare">' +
+              '<div class="step-opic-box">' +
+                '<div>' + renderClickableSents(escHtml(st[2])) + '</div>' +
+                '<button type="button" class="ico-plain" data-speak="' + escHtml(st[2]) + '" aria-label="오픽 문장 듣기">' + SVG_SPK + '</button>' +
+              '</div>' +
+              '<div class="step-arrow-row">' + SVG_CHEV_D + '<span>단어 스위치</span></div>' +
+              '<div class="step-iv-box">' +
+                '<div>' + renderClickableSents(escHtml(st[3])) + '</div>' +
+                '<button type="button" class="ico-plain" data-speak="' + escHtml(st[3]) + '" aria-label="면접 문장 듣기">' + SVG_SPK + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        inner += '</div>';
+      }else if(pg.kind === 'bridge'){
+        inner += '<div class="bridge-stack">' +
+          '<div class="opic-orig-block">' +
+            '<div class="block-head">' +
+              '<span class="block-label">[' + escHtml(pg.opicLabel) + ']</span>' +
+              '<button type="button" class="ico-plain" data-speak="' + escHtml(pg.opicEn) + '" aria-label="오픽 원문 전체 듣기">' + SVG_SPK + '</button>' +
+            '</div>' +
+            '<p class="en-para">' + renderClickableSents(escHtml(pg.opicEn)) + '</p>' +
+            '<p class="ko-para">' + escHtml(pg.opicKo) + '</p>' +
+          '</div>' +
+          '<div class="swap-strip">' +
+            '<div class="swap-strip-head"><span>바꿔 끼울 단어 3곳 (클릭하면 원어민 발음이 재생됩니다)</span></div>' +
+            '<div class="swap-rows">';
+        pg.swaps.forEach(function(sw){
+          inner += '<div class="swap-row">' +
+            '<button type="button" class="swap-chip-from" data-speak="' + escHtml(sw[0]) + '"><span>' + escHtml(sw[0]) + '</span></button>' +
+            '<span class="swap-chev" aria-hidden="true">' + SVG_CHEV_R + '</span>' +
+            '<button type="button" class="swap-chip-to" data-speak="' + escHtml(sw[1]) + '"><span>' + escHtml(sw[1]) + '</span></button>' +
+          '</div>';
+        });
+        inner += '</div></div>' +
+          '<div class="iv-ans-block">' +
+            '<div class="block-head">' +
+              '<span class="block-label-iv">[' + escHtml(pg.ivLabel) + ']</span>' +
+              '<button type="button" class="ico-plain" data-speak="' + escHtml(stripHtml(pg.ivEnHtml)) + '" aria-label="실전 면접 답변 전체 듣기">' + SVG_SPK + '</button>' +
+            '</div>' +
+            '<p class="en-para">' + renderClickableSents(pg.ivEnHtml) + '</p>' +
+            '<p class="ko-para">' + escHtml(pg.ivKo) + '</p>' +
+          '</div>' +
+        '</div>';
+      }else if(pg.kind === 'dual'){
+        inner += '<div class="dual-grid">';
+        pg.cards.forEach(function(c){
+          inner += '<div class="iv-ans-block">' +
+            '<div class="block-head">' +
+              '<span class="block-label-iv">[' + escHtml(c.label) + ']</span>' +
+              '<button type="button" class="ico-plain" data-speak="' + escHtml(stripHtml(c.enHtml)) + '" aria-label="답변 전체 듣기">' + SVG_SPK + '</button>' +
+            '</div>' +
+            '<p class="en-para">' + renderClickableSents(c.enHtml) + '</p>' +
+            '<p class="ko-para">' + escHtml(c.ko) + '</p>' +
+          '</div>';
+        });
+        inner += '</div>';
+      }else if(pg.kind === 'cushions'){
+        inner += '<div class="cushions-stack">';
+        pg.items.forEach(function(it){
+          inner += '<div class="iv-ans-block">' +
+            '<div class="block-head">' +
+              '<span class="block-label-iv">[' + escHtml(it[0]) + ']</span>' +
+              '<button type="button" class="ico-plain" data-speak="' + escHtml(stripHtml(it[1])) + '" aria-label="표현 듣기">' + SVG_SPK + '</button>' +
+            '</div>' +
+            '<p class="en-para">' + renderClickableSents(it[1]) + '</p>' +
+            '<p class="ko-para">' + escHtml(it[2]) + '</p>' +
+          '</div>';
+        });
+        inner += '</div>';
+      }
+
+      html += '<article class="book-slide' + (idx === 0 ? ' is-current' : '') + '" data-book-slide="' + idx + '">' +
+        '<div class="page-sheet">' +
+          '<h2>' + escHtml(pg.title) + '</h2>' +
+          '<div class="page-meta-row">' +
+            '<span class="pill-neutral">[Page ' + escHtml(pg.no) + ' · ' + escHtml(pg.tag) + ']</span>' +
+          '</div>' +
+          '<p class="page-lead">' + escHtml(pg.lead) + '</p>' +
+          inner +
+        '</div>' +
+      '</article>';
+
+      dotHtml += '<button type="button" class="page-dot' + (idx === 0 ? ' is-active' : '') + '" data-book-dot="' + idx + '" aria-label="Page ' + escHtml(pg.no) + '">' + escHtml(pg.no) + '</button>';
+    });
+
+    track.innerHTML = html;
+    dots.innerHTML = dotHtml;
+  }
+
+  function buildAllenSlides(){
+    var track = document.getElementById('allenTrack');
+    var dots = document.getElementById('allenDots');
+    var html = '';
+    var dotHtml = '';
+
+    MB_DATA.allEnglishCards.forEach(function(card, idx){
+      var numStr = ('0' + (idx + 1)).slice(-2);
+      html += '<article class="book-slide' + (idx === 0 ? ' is-current' : '') + '" data-allen-slide="' + idx + '">' +
+        '<div class="allen-sheet">' +
+          '<div class="allen-q-row">' +
+            '<h2>' + renderClickableSents(escHtml(card.q)) + '</h2>' +
+            '<button type="button" class="ico-plain" data-speak="' + escHtml(card.q) + '" aria-label="질문 듣기">' + SVG_SPK + '</button>' +
+          '</div>' +
+          '<div class="allen-tags">' +
+            '<span class="pill-lime">[' + escHtml(card.no) + ']</span>' +
+            '<span class="pill-neutral">' + escHtml(card.role) + '</span>' +
+            '<span class="pill-neutral">' + escHtml(card.anchor) + '</span>' +
+          '</div>' +
+          '<div class="allen-divider"></div>' +
+          '<p class="allen-en">' + renderClickableSents(card.enHtml) + '</p>' +
+          '<div class="allen-foot">' +
+            '<button type="button" class="pill-btn-ghost" data-speak="' + escHtml(stripHtml(card.enHtml)) + '">' +
+              SVG_SPK + '<span>전체 답변 원어민 음성 듣기</span>' +
+            '</button>' +
+            '<span style="font-size:12.5px;color:var(--muted)">문장을 개별 클릭하면 한 문장씩 끊어 들을 수 있습니다</span>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+
+      dotHtml += '<button type="button" class="page-dot' + (idx === 0 ? ' is-active' : '') + '" data-allen-dot="' + idx + '" aria-label="Card ' + numStr + '">' + numStr + '</button>';
+    });
+
+    track.innerHTML = html;
+    dots.innerHTML = dotHtml;
+  }
+
+  buildBookSlides();
+  buildAllenSlides();
+
+  /* 6. 페이지 플립 & 50% 독서 진행 비밀암호 팝업 트리거 (Page 05/10 또는 Card 04/08) */
+  var bookIdx = 0;
+  var allenIdx = 0;
+  var CIPHER_SS_KEY = 'ocan_mb_cipher_shown_v1';
+
+  function maybeTriggerCipherPopup(mode, idx){
+    var isHalf = (mode === 'book' && idx === 4) || (mode === 'allen' && idx === 3);
+    if(!isHalf) return;
+    try{
+      if(sessionStorage.getItem(CIPHER_SS_KEY) === '1') return;
+      sessionStorage.setItem(CIPHER_SS_KEY, '1');
+    }catch(e){}
+    openCipherModal();
+  }
+
+  function goToBookPage(idx, keepAudio){
+    var total = MB_DATA.pages.length;
+    if(idx < 0 || idx >= total) return;
+    if(!keepAudio) stopAllAudio();
+    bookIdx = idx;
+    var track = document.getElementById('bookTrack');
+    track.style.transform = 'translate3d(-' + (idx * 100) + '%, 0, 0)';
+    [].forEach.call(track.children, function(el, i){
+      el.classList.toggle('is-current', i === idx);
+    });
+    [].forEach.call(document.querySelectorAll('[data-book-dot]'), function(d, i){
+      d.classList.toggle('is-active', i === idx);
+    });
+    var noStr = ('0' + (idx + 1)).slice(-2);
+    document.getElementById('bookCountTxt').textContent = noStr + ' / 10';
+    document.getElementById('bookProgFill').style.width = (((idx + 1) / total) * 100).toFixed(1) + '%';
+    document.getElementById('bookPrevBtn').disabled = (idx === 0);
+    document.getElementById('bookNextBtn').disabled = (idx === total - 1);
+    maybeTriggerCipherPopup('book', idx);
+  }
+
+  function goToAllenCard(idx, keepAudio){
+    var total = MB_DATA.allEnglishCards.length;
+    if(idx < 0 || idx >= total) return;
+    if(!keepAudio) stopAllAudio();
+    allenIdx = idx;
+    var track = document.getElementById('allenTrack');
+    track.style.transform = 'translate3d(-' + (idx * 100) + '%, 0, 0)';
+    [].forEach.call(track.children, function(el, i){
+      el.classList.toggle('is-current', i === idx);
+    });
+    [].forEach.call(document.querySelectorAll('[data-allen-dot]'), function(d, i){
+      d.classList.toggle('is-active', i === idx);
+    });
+    var noStr = ('0' + (idx + 1)).slice(-2);
+    document.getElementById('allenCountTxt').textContent = noStr + ' / 08';
+    document.getElementById('allenProgFill').style.width = (((idx + 1) / total) * 100).toFixed(1) + '%';
+    document.getElementById('allenPrevBtn').disabled = (idx === 0);
+    document.getElementById('allenNextBtn').disabled = (idx === total - 1);
+    maybeTriggerCipherPopup('allen', idx);
+  }
+
+  goToBookPage(0, true);
+  goToAllenCard(0, true);
+
+  document.getElementById('bookPrevBtn').addEventListener('click', function(){ goToBookPage(bookIdx - 1); });
+  document.getElementById('bookNextBtn').addEventListener('click', function(){ goToBookPage(bookIdx + 1); });
+  document.getElementById('allenPrevBtn').addEventListener('click', function(){ goToAllenCard(allenIdx - 1); });
+  document.getElementById('allenNextBtn').addEventListener('click', function(){ goToAllenCard(allenIdx + 1); });
+
+  document.getElementById('bookDots').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-book-dot]');
+    if(btn) goToBookPage(Number(btn.getAttribute('data-book-dot')));
+  });
+  document.getElementById('allenDots').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-allen-dot]');
+    if(btn) goToAllenCard(Number(btn.getAttribute('data-allen-dot')));
+  });
+
+  /* 터치 좌우 스와이프 페이지 넘김 */
+  function bindSwipe(viewportId, onPrev, onNext){
+    var vp = document.getElementById(viewportId);
+    if(!vp) return;
+    var sx = 0, sy = 0, tracking = false;
+    vp.addEventListener('touchstart', function(e){
+      if(!e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    vp.addEventListener('touchend', function(e){
+      if(!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3){
+        if(dx < 0) onNext();
+        else onPrev();
+      }
+    }, { passive: true });
+  }
+  bindSwipe('bookViewport', function(){ goToBookPage(bookIdx - 1); }, function(){ goToBookPage(bookIdx + 1); });
+  bindSwipe('allenViewport', function(){ goToAllenCard(allenIdx - 1); }, function(){ goToAllenCard(allenIdx + 1); });
+
+  /* 키보드 좌우 방향키 넘김 */
+  var currentMode = 'book';
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeCipherModal();
+      closeStudentModal();
+      return;
+    }
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if(tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if(document.getElementById('cipherModal').classList.contains('is-open')) return;
+    if(document.getElementById('studentModal').classList.contains('is-open')) return;
+    if(e.key === 'ArrowRight'){
+      if(currentMode === 'book') goToBookPage(bookIdx + 1);
+      else if(currentMode === 'allen') goToAllenCard(allenIdx + 1);
+    }else if(e.key === 'ArrowLeft'){
+      if(currentMode === 'book') goToBookPage(bookIdx - 1);
+      else if(currentMode === 'allen') goToAllenCard(allenIdx - 1);
+    }
+  });
+
+  /* 문장 및 스피커 클릭 위임 */
+  document.addEventListener('click', function(e){
+    var spk = e.target.closest('[data-speak]');
+    if(spk){
+      playKokoroText(spk.getAttribute('data-speak'), spk);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute && e.target.hasAttribute('data-speak') && e.target.tagName === 'SPAN'){
+      e.preventDefault();
+      playKokoroText(e.target.getAttribute('data-speak'), e.target);
+    }
+  });
+
+  /* 라디오 전체듣기 */
+  function startRadioMode(mode){
+    if(radioState.active && radioState.mode === mode){
+      stopAllAudio();
+      return;
+    }
+    stopAllAudio();
+    var q = [];
+    if(mode === 'book'){
+      for(var i = bookIdx; i < MB_DATA.pages.length; i++){
+        var slide = document.querySelector('[data-book-slide="' + i + '"]');
+        if(!slide) continue;
+        var sents = slide.querySelectorAll('.mb-sent[data-speak]');
+        [].forEach.call(sents, function(el){
+          q.push({ pageIdx: i, text: el.getAttribute('data-speak'), selector: '#' + el.id });
+        });
+      }
+    }else if(mode === 'allen'){
+      for(var j = allenIdx; j < MB_DATA.allEnglishCards.length; j++){
+        var aslide = document.querySelector('[data-allen-slide="' + j + '"]');
+        if(!aslide) continue;
+        var asents = aslide.querySelectorAll('.mb-sent[data-speak]');
+        [].forEach.call(asents, function(el){
+          q.push({ pageIdx: j, text: el.getAttribute('data-speak'), selector: '#' + el.id });
+        });
+      }
+    }
+    if(!q.length) return;
+    radioState.active = true;
+    radioState.mode = mode;
+    radioState.queue = q;
+    radioState.idx = 0;
+    updateRadioButtons();
+    playCurrentRadioTrack();
+  }
+
+  document.getElementById('bookRadioBtn').addEventListener('click', function(){ startRadioMode('book'); });
+  document.getElementById('allenRadioBtn').addEventListener('click', function(){ startRadioMode('allen'); });
+
+  /* 한글 해석 토글 & PDF 인쇄 */
+  document.getElementById('toggleKoBtn').addEventListener('click', function(){
+    var hidden = document.body.classList.toggle('hide-ko');
+    this.classList.toggle('is-on', hidden);
+    this.textContent = hidden ? '한글 해석 보기' : '한글 해석 숨기기';
+  });
+  document.getElementById('bookPrintBtn').addEventListener('click', function(){ stopAllAudio(); window.print(); });
+  document.getElementById('allenPrintBtn').addEventListener('click', function(){ stopAllAudio(); window.print(); });
+
+  /* 7. 상단 4개 모드 탭 전환 */
+  var HERO_COPY = {
+    book: {
+      t: '오픽 60초 대본에서 단어 3곳만 바꾸면 실전 영어면접 답변이 됩니다',
+      s: '새로 면접 스크립트를 통암기하지 마세요. 오캔스픽에서 입에 붙인 오픽 문장 골격 그대로 대기업 · 외국계 실전 면접 답변으로 갈아끼우고, 모든 영어 문장을 클릭해 원어민 신경망 음성으로 바로 들어보세요.'
+    },
+    allen: {
+      t: '면접장 들어가기 10분 전 · 영어 호흡만 남긴 올영어 실전 카드 8선',
+      s: '한글 해석 없이 면접관의 영어 질문과 핵심 볼드 표현 2~3곳만 보며 실제 영어 사고 회로를 깨우세요. 카드를 오른쪽으로 넘기거나 라디오 전체듣기로 귀에 각인할 수 있습니다.'
+    },
+    sim: {
+      t: '오피스 오달이와 1:1 실전 영어면접 시뮬레이션',
+      s: '면접관 오달이가 실제 원어민 음성으로 빈출 면접 질문 8가지를 던집니다. 평가 점수 압박 없이 마이크로 직접 대답하고 내 목소리와 발화 대본을 즉시 확인해 보세요.'
+    },
+    cal: {
+      t: '실시간 주요 기업 공채 · 오픽 성적 발표 역산 달력',
+      s: '매일 갱신되는 주요 기업 공채 시작 · 마감 일정과 오픽 CBT 정기발표(7일) · 조기발표(5일) 일정을 한눈에 대조해 서류 마감 전 성적표 수령 마지노선을 계산하세요.'
+    }
+  };
+
+  function switchMode(mode, skipSimAutoPlay){
+    if(!HERO_COPY[mode]) mode = 'book';
+    stopAllAudio();
+    if(isMicRecording) stopCandidateRecording();
+    currentMode = mode;
+    [].forEach.call(document.querySelectorAll('[data-mode-btn]'), function(btn){
+      btn.classList.toggle('is-active', btn.getAttribute('data-mode-btn') === mode);
+    });
+    ['book', 'allen', 'sim', 'cal'].forEach(function(m){
+      var p = document.getElementById('panel-' + m);
+      if(p) p.classList.toggle('is-active', m === mode);
+    });
+    document.getElementById('heroTitle').textContent = HERO_COPY[mode].t;
+    document.getElementById('heroSub').textContent = HERO_COPY[mode].s;
+
+    if(mode === 'sim'){
+      var vid = document.getElementById('odariVideo');
+      if(vid && vid.paused){ try{ vid.play(); }catch(e){} }
+      if(!skipSimAutoPlay){
+        playSimQuestion(simIdx, true);
+      }
+    }else if(mode === 'cal' && !calLoadedOnce){
+      loadCalendarMonth(currentYm);
+    }
+  }
+
+  [].forEach.call(document.querySelectorAll('[data-mode-btn]'), function(btn){
+    btn.addEventListener('click', function(){
+      switchMode(btn.getAttribute('data-mode-btn'), false);
+    });
+  });
+
+  /* 8. 50% 독서 진행 비밀암호 모달 & 클립보드 복사 */
+  var CIPHER_TEXT = '오달아, 오이가 무를 때리면?';
+  function openCipherModal(){
+    document.getElementById('cipherModal').classList.add('is-open');
+  }
+  function closeCipherModal(){
+    document.getElementById('cipherModal').classList.remove('is-open');
+  }
+  function copyTextToClipboard(str){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(str).then(function(){ return true; }).catch(function(){ return legacyCopy(str); });
+    }
+    return Promise.resolve(legacyCopy(str));
+  }
+  function legacyCopy(str){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  document.getElementById('openCipherManualBtn').addEventListener('click', openCipherModal);
+  document.getElementById('closeCipherXBtn').addEventListener('click', closeCipherModal);
+  document.getElementById('continueReadCipherBtn').addEventListener('click', closeCipherModal);
+  document.getElementById('cipherModal').addEventListener('click', function(e){
+    if(e.target === this) closeCipherModal();
+  });
+
+  document.getElementById('copyCipherOpenBtn').addEventListener('click', function(){
+    var btn = this;
+    copyTextToClipboard(CIPHER_TEXT).then(function(){
+      showToast('비밀암호가 복사되었습니다 · 오캔스픽 앱에서 오달이에게 붙여넣어 보세요!');
+      btn.textContent = '비밀암호 복사 완료! 아래에서 오캔스픽을 여세요';
+      document.getElementById('cipherLaunchExtra').classList.add('is-shown');
+    });
+  });
+
+  /* 수강생 전용 모달 */
+  function openStudentModal(){ document.getElementById('studentModal').classList.add('is-open'); }
+  function closeStudentModal(){ document.getElementById('studentModal').classList.remove('is-open'); }
+  document.getElementById('openStudentListModalBtn').addEventListener('click', openStudentModal);
+  document.getElementById('closeStudentXBtn').addEventListener('click', closeStudentModal);
+  document.getElementById('closeStudentFootBtn').addEventListener('click', closeStudentModal);
+  document.getElementById('studentModal').addEventListener('click', function(e){
+    if(e.target === this) closeStudentModal();
+  });
+
+  /* 9. Mode 3 : 실전 면접 시뮬레이션 (오피스 오달이 + 실시간 파형 캔버스 + 1건 임시 보관 마이크 녹음기) */
+  var simIdx = 0;
+  var odariCanvas = document.getElementById('odariWaveCanvas');
+  var odariCtx2d = odariCanvas.getContext('2d');
+  var micCanvas = document.getElementById('micWaveCanvas');
+  var micCtx2d = micCanvas.getContext('2d');
+
+  function buildSimQuestionStrip(){
+    var strip = document.getElementById('simQStrip');
+    var html = '';
+    MB_DATA.simQuestions.forEach(function(q, i){
+      html += '<button type="button" class="sim-q-pill' + (i === 0 ? ' is-active' : '') + '" data-sim-q="' + i + '">' + escHtml(q.badge) + '</button>';
+    });
+    strip.innerHTML = html;
+    strip.addEventListener('click', function(e){
+      var b = e.target.closest('[data-sim-q]');
+      if(b) selectSimQuestion(Number(b.getAttribute('data-sim-q')), true);
+    });
+  }
+
+  function selectSimQuestion(idx, autoSpeak){
+    if(idx < 0 || idx >= MB_DATA.simQuestions.length) return;
+    simIdx = idx;
+    var q = MB_DATA.simQuestions[idx];
+    [].forEach.call(document.querySelectorAll('[data-sim-q]'), function(b, i){
+      b.classList.toggle('is-active', i === idx);
+    });
+    document.getElementById('simQEn').textContent = q.en;
+    document.getElementById('simQKo').textContent = q.ko;
+    document.getElementById('simHintJumpBtn').textContent = '연결 힌트 : ' + q.hint;
+    if(autoSpeak){
+      playSimQuestion(idx, true);
+    }
+  }
+
+  function playSimQuestion(idx, fromSim){
+    var q = MB_DATA.simQuestions[idx];
+    if(!q) return;
+    var ico = document.getElementById('simPlayQIconBtn');
+    playKokoroText(q.en, ico, { odari: Boolean(fromSim) });
+  }
+
+  buildSimQuestionStrip();
+  selectSimQuestion(0, false);
+
+  document.getElementById('simPlayQIconBtn').addEventListener('click', function(){ playSimQuestion(simIdx, true); });
+  document.getElementById('simReplayBtn').addEventListener('click', function(){ playSimQuestion(simIdx, true); });
+  document.getElementById('simNextQBtn').addEventListener('click', function(){
+    var nxt = (simIdx + 1) % MB_DATA.simQuestions.length;
+    selectSimQuestion(nxt, true);
+  });
+  document.getElementById('simHintJumpBtn').addEventListener('click', function(){
+    var q = MB_DATA.simQuestions[simIdx];
+    switchMode('book', true);
+    goToBookPage(q.jumpPage || 0);
+  });
+
+  /* 지원자 마이크 녹음기 (최근 1건만 메모리에 임시 유지, 다음 녹음 시 덮어쓰기, 점수 채점 없음) */
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var sttBadge = document.getElementById('sttSupportBadge');
+  if(!SpeechRec && sttBadge){
+    sttBadge.textContent = '직접 대본 메모 모드 (브라우저 음성인식 미지원)';
+  }
+
+  var isMicRecording = false;
+  var mediaStream = null;
+  var mediaRecorder = null;
+  var micAudioCtx = null;
+  var micAnalyser = null;
+  var recChunks = [];
+  var recStartTs = 0;
+  var recTimerId = null;
+  var sttInstance = null;
+  var sttFinalText = '';
+  var recentRecordBlobUrl = null;
+
+  function fmtSec(sec){
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2);
+  }
+
+  function startCandidateRecording(){
+    stopAllAudio();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showToast('이 브라우저에서는 마이크 녹음을 지원하지 않습니다. 아래 메모란에 답변을 적어 연습해 보세요.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      mediaStream = stream;
+      recChunks = [];
+      sttFinalText = '';
+      var box = document.getElementById('micTranscriptBox');
+      box.value = '';
+
+      /* Web Audio 마이크 실시간 파형 연결 */
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC){
+        try{
+          micAudioCtx = new AC();
+          var mSrc = micAudioCtx.createMediaStreamSource(stream);
+          micAnalyser = micAudioCtx.createAnalyser();
+          micAnalyser.fftSize = 128;
+          mSrc.connect(micAnalyser);
+        }catch(e){}
+      }
+
+      var mimeOpts = {};
+      if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+        if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) mimeOpts.mimeType = 'audio/webm;codecs=opus';
+        else if(MediaRecorder.isTypeSupported('audio/mp4')) mimeOpts.mimeType = 'audio/mp4';
+      }
+      mediaRecorder = new MediaRecorder(stream, mimeOpts);
+      mediaRecorder.ondataavailable = function(ev){
+        if(ev.data && ev.data.size > 0) recChunks.push(ev.data);
+      };
+      mediaRecorder.onstop = function(){
+        var durSec = Math.max(1, Math.round((Date.now() - recStartTs) / 1000));
+        var blobType = (mediaRecorder && mediaRecorder.mimeType) ? mediaRecorder.mimeType : 'audio/webm';
+        var blob = new Blob(recChunks, { type: blobType });
+
+        /* 무료 웹 체험 규칙 : 이전 녹음 Blob URL 즉시 폐기 후 가장 최근 1개 녹음만 임시 보관 */
+        if(recentRecordBlobUrl){
+          try{ URL.revokeObjectURL(recentRecordBlobUrl); }catch(e){}
+        }
+        recentRecordBlobUrl = URL.createObjectURL(blob);
+        var q = MB_DATA.simQuestions[simIdx];
+        var savedTranscript = document.getElementById('micTranscriptBox').value.trim();
+
+        document.getElementById('recentRecBox').style.display = 'flex';
+        document.getElementById('recentRecTitle').textContent = '최근 녹음 답변 1건 임시 보관 · ' + q.badge;
+        document.getElementById('recentRecDur').textContent = fmtSec(durSec);
+        var rAudio = document.getElementById('recentRecAudio');
+        rAudio.src = recentRecordBlobUrl;
+        document.getElementById('recentRecText').textContent = savedTranscript
+          ? ('인식 · 메모 대본 : "' + savedTranscript + '"')
+          : '음성 녹음이 임시 저장되었습니다. (다음 문항을 녹음하면 이 녹음은 덮어써집니다.)';
+      };
+
+      mediaRecorder.start(250);
+      isMicRecording = true;
+      recStartTs = Date.now();
+      document.getElementById('micToggleBtn').classList.add('is-recording');
+      document.getElementById('micBtnLabel').textContent = '답변 녹음 완료 · 중지';
+      document.getElementById('micStatusTxt').textContent = '녹음 중 · 면접관에게 말하듯 45~60초 동안 답변해 보세요';
+      document.getElementById('micTimerTxt').textContent = '00:00';
+
+      if(recTimerId) clearInterval(recTimerId);
+      recTimerId = setInterval(function(){
+        var sec = Math.floor((Date.now() - recStartTs) / 1000);
+        document.getElementById('micTimerTxt').textContent = fmtSec(sec);
+      }, 400);
+
+      /* 브라우저 실시간 영어 STT (지원 브라우저) */
+      if(SpeechRec){
+        try{
+          sttInstance = new SpeechRec();
+          sttInstance.lang = 'en-US';
+          sttInstance.continuous = true;
+          sttInstance.interimResults = true;
+          sttInstance.onresult = function(event){
+            var interim = '';
+            for(var i = event.resultIndex; i < event.results.length; i++){
+              var tr = event.results[i][0].transcript;
+              if(event.results[i].isFinal) sttFinalText += tr + ' ';
+              else interim += tr;
+            }
+            box.value = (sttFinalText + interim).trim();
+          };
+          sttInstance.onerror = function(){};
+          sttInstance.onend = function(){
+            if(isMicRecording && sttInstance){
+              try{ sttInstance.start(); }catch(e){}
+            }
+          };
+          sttInstance.start();
+        }catch(e){}
+      }
+    }).catch(function(){
+      showToast('마이크 권한이 허용되지 않았습니다. 브라우저 주소창에서 마이크 권한을 허용해 주세요.');
+    });
+  }
+
+  function stopCandidateRecording(){
+    isMicRecording = false;
+    if(recTimerId){ clearInterval(recTimerId); recTimerId = null; }
+    if(sttInstance){
+      var oldStt = sttInstance;
+      sttInstance = null;
+      try{ oldStt.stop(); }catch(e){}
+    }
+    if(mediaRecorder && mediaRecorder.state !== 'inactive'){
+      try{ mediaRecorder.stop(); }catch(e){}
+    }
+    if(mediaStream){
+      mediaStream.getTracks().forEach(function(t){ t.stop(); });
+      mediaStream = null;
+    }
+    if(micAudioCtx){
+      try{ micAudioCtx.close(); }catch(e){}
+      micAudioCtx = null;
+      micAnalyser = null;
+    }
+    document.getElementById('micToggleBtn').classList.remove('is-recording');
+    document.getElementById('micBtnLabel').textContent = '다시 녹음하기 (이전 녹음 덮어쓰기)';
+    document.getElementById('micStatusTxt').textContent = '녹음 완료 · 아래에서 내 목소리와 대본을 확인하세요';
+  }
+
+  document.getElementById('micToggleBtn').addEventListener('click', function(){
+    if(isMicRecording) stopCandidateRecording();
+    else startCandidateRecording();
+  });
+
+  /* 오달이 말풍선 파형 & 마이크 파형 실시간 캔버스 렌더 루프 */
+  var waveBuf = new Uint8Array(64);
+  function drawWaveBars(ctx, w, h, analyser, activeFlag, colorHex, phase){
+    ctx.clearRect(0, 0, w, h);
+    var bars = 36;
+    var gap = 4;
+    var barW = Math.max(3, Math.floor((w - gap * (bars - 1)) / bars));
+    var hasSignal = false;
+    if(activeFlag && analyser){
+      analyser.getByteFrequencyData(waveBuf);
+      for(var c = 0; c < 16; c++){
+        if(waveBuf[c] > 6){ hasSignal = true; break; }
+      }
+    }
+    ctx.fillStyle = colorHex;
+    for(var i = 0; i < bars; i++){
+      var amp = 0.12;
+      if(activeFlag){
+        if(hasSignal){
+          amp = Math.max(0.14, (waveBuf[i % 32] || 0) / 255);
+        }else{
+          amp = 0.22 + 0.55 * Math.abs(Math.sin(phase * 0.09 + i * 0.45) * Math.cos(phase * 0.05 - i * 0.2));
+        }
+      }
+      var bh = Math.max(4, Math.round(amp * (h - 6)));
+      var x = i * (barW + gap);
+      var y = Math.round((h - bh) / 2);
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(x, y, barW, bh, 99);
+      else ctx.rect(x, y, barW, bh);
+      ctx.fill();
+    }
+  }
+
+  var animTick = 0;
+  function waveLoop(){
+    animTick += 1;
+    if(currentMode === 'sim'){
+      var odariActive = isOdariSpeaking && !audioEl.paused;
+      drawWaveBars(odariCtx2d, odariCanvas.width, odariCanvas.height, odariAnalyser, odariActive, odariActive ? '#6E62B4' : '#CBD5E1', animTick);
+      drawWaveBars(micCtx2d, micCanvas.width, micCanvas.height, micAnalyser, isMicRecording, isMicRecording ? '#DC2626' : '#CBD5E1', animTick + 17);
+    }
+    requestAnimationFrame(waveLoop);
+  }
+  requestAnimationFrame(waveLoop);
+
+  /* 10. Mode 4 : 실시간 공채 · 오픽 달력 (Supabase career-calendar 라이브 연동 + 5일/7일 역산기) */
+  var CAL_ENDPOINT = 'https://foumovwrenrydfnutlpl.supabase.co/functions/v1/career-calendar';
+  var calCache = {};
+  var calLoadedOnce = false;
+  var nowDate = new Date();
+  var initY = nowDate.getFullYear();
+  var initM = nowDate.getMonth() + 1;
+  var currentYm = (initY < 2026 || (initY === 2026 && initM < 12)) ? '202612' : (String(initY) + ('0' + initM).slice(-2));
+  var calFilterKind = 'all';
+  var calSearchTerm = '';
+  var selectedDateStr = '';
+
+  function parseIsoDate(s){
+    var p = String(s || '').split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmtIsoDate(d){
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function addDaysIso(isoStr, deltaDays){
+    var d = parseIsoDate(isoStr);
+    if(isNaN(d.getTime())) return '-';
+    d.setDate(d.getDate() + deltaDays);
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return fmtIsoDate(d) + ' (' + wk + ')';
+  }
+  function stepYm(ym, delta){
+    var y = Number(ym.slice(0, 4));
+    var m = Number(ym.slice(4, 6)) - 1 + delta;
+    var d = new Date(y, m, 1);
+    return String(d.getFullYear()) + ('0' + (d.getMonth() + 1)).slice(-2);
+  }
+
+  /* 서류 마감일 기준 역산 계산기 (7일 정기발표 / 5일 조기발표 / 2주 스퍼트 시작 권장일) */
+  var deadlineInput = document.getElementById('deadlineDateInput');
+  function updateReverseCalc(isoStr){
+    if(!isoStr) return;
+    deadlineInput.value = isoStr;
+    document.getElementById('calcRegularOut').textContent = addDaysIso(isoStr, -7);
+    document.getElementById('calcEarlyOut').textContent = addDaysIso(isoStr, -5);
+    document.getElementById('calcStart14Out').textContent = addDaysIso(isoStr, -21);
+  }
+  var defaultDeadline = currentYm.slice(0, 4) + '-' + currentYm.slice(4, 6) + '-28';
+  updateReverseCalc(defaultDeadline);
+  deadlineInput.addEventListener('change', function(){
+    updateReverseCalc(this.value);
+  });
+
+  /* 로컬 오픽 발표일 폴백 생성기 (네트워크 지연 시에도 즉시 달력 표시) */
+  function buildFallbackOpicDays(ym){
+    var y = Number(ym.slice(0, 4));
+    var m = Number(ym.slice(4, 6));
+    var lastDay = new Date(y, m, 0).getDate();
+    var arr = [];
+    for(var d = 1; d <= lastDay; d++){
+      var iso = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+      var dt = parseIsoDate(iso);
+      var eDt = new Date(dt.getTime()); eDt.setDate(eDt.getDate() + 5);
+      var rDt = new Date(dt.getTime()); rDt.setDate(rDt.getDate() + 7);
+      var wDt = new Date(dt.getTime()); wDt.setDate(wDt.getDate() + 25);
+      arr.push({
+        date: iso,
+        earlyRelease: fmtIsoDate(eDt),
+        regularRelease: fmtIsoDate(rDt),
+        waiverFreeFrom: fmtIsoDate(wDt),
+        weekend: dt.getDay() === 0 || dt.getDay() === 6
+      });
+    }
+    return arr;
+  }
+
+  function loadCalendarMonth(ym){
+    currentYm = ym;
+    calLoadedOnce = true;
+    var y = ym.slice(0, 4);
+    var m = Number(ym.slice(4, 6));
+    document.getElementById('calYmLabel').textContent = y + '년 ' + m + '월';
+    [].forEach.call(document.querySelectorAll('.cal-quick-ym'), function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-ym') === ym);
+    });
+
+    if(calCache[ym]){
+      renderCalendarBoard(calCache[ym]);
+      return;
+    }
+    document.getElementById('calTotalRecStat').textContent = '실시간 조회 중...';
+    fetch(CAL_ENDPOINT + '?ym=' + encodeURIComponent(ym))
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data || !data.ok){
+          data = { ok: true, ym: ym, recruits: [], opicDays: buildFallbackOpicDays(ym) };
+        }
+        calCache[ym] = data;
+        if(currentYm === ym) renderCalendarBoard(data);
+      })
+      .catch(function(){
+        var fb = { ok: true, ym: ym, recruits: [], opicDays: buildFallbackOpicDays(ym) };
+        calCache[ym] = fb;
+        if(currentYm === ym) renderCalendarBoard(fb);
+      });
+  }
+
+  function filterRecruits(list){
+    var kw = calSearchTerm.trim().toLowerCase();
+    return (list || []).filter(function(r){
+      if(calFilterKind !== 'all' && r.kind !== calFilterKind) return false;
+      if(kw && String(r.company || '').toLowerCase().indexOf(kw) === -1) return false;
+      return true;
+    });
+  }
+
+  function renderCalendarBoard(data){
+    var ym = data.ym || currentYm;
+    var y = Number(ym.slice(0, 4));
+    var m = Number(ym.slice(4, 6));
+    var firstDow = new Date(y, m - 1, 1).getDay();
+    var lastDate = new Date(y, m, 0).getDate();
+
+    var filtered = filterRecruits(data.recruits || []);
+    document.getElementById('calTotalRecStat').textContent = '총 ' + (data.recruits ? data.recruits.length : 0) + '건 연동';
+
+    var recByDate = {};
+    filtered.forEach(function(r){
+      if(!recByDate[r.date]) recByDate[r.date] = [];
+      recByDate[r.date].push(r);
+    });
+    var opicByDate = {};
+    (data.opicDays || []).forEach(function(o){ opicByDate[o.date] = o; });
+
+    if(!selectedDateStr || selectedDateStr.slice(0, 7) !== (y + '-' + ('0' + m).slice(-2))){
+      var firstWithRec = Object.keys(recByDate).sort()[0];
+      selectedDateStr = firstWithRec || (y + '-' + ('0' + m).slice(-2) + '-01');
+    }
+
+    var cellsHtml = '';
+    for(var pad = 0; pad < firstDow; pad++){
+      cellsHtml += '<div class="cal-cell is-empty"></div>';
+    }
+    for(var d = 1; d <= lastDate; d++){
+      var iso = y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+      var dow = (firstDow + d - 1) % 7;
+      var cls = 'cal-cell';
+      if(dow === 0) cls += ' is-sun';
+      if(dow === 6) cls += ' is-sat';
+      if(iso === selectedDateStr) cls += ' is-selected';
+
+      var dayRecs = recByDate[iso] || [];
+      var opicInfo = opicByDate[iso];
+      var relShort = opicInfo && opicInfo.earlyRelease ? ('발표 ' + opicInfo.earlyRelease.slice(5).replace('-', '.')) : '';
+
+      var badgesHtml = '';
+      dayRecs.slice(0, 3).forEach(function(r){
+        var bCls = r.kind === 'end' ? 'rec-badge is-end' : 'rec-badge is-start';
+        var prefix = r.kind === 'end' ? '마감 ' : '시작 ';
+        badgesHtml += '<span class="' + bCls + '">' + prefix + escHtml(r.company) + '</span>';
+      });
+      if(dayRecs.length > 3){
+        badgesHtml += '<span class="cal-more">외 ' + (dayRecs.length - 3) + '건</span>';
+      }
+
+      cellsHtml += '<button type="button" class="' + cls + '" data-cal-date="' + iso + '">' +
+        '<div class="cal-day-top">' +
+          '<span class="cal-day-num">' + d + '</span>' +
+          '<span class="cal-opic-tag">' + escHtml(relShort) + '</span>' +
+        '</div>' +
+        '<div class="cal-badges">' + badgesHtml + '</div>' +
+      '</button>';
+    }
+    var totalCells = firstDow + lastDate;
+    var rem = (7 - (totalCells % 7)) % 7;
+    for(var tail = 0; tail < rem; tail++){
+      cellsHtml += '<div class="cal-cell is-empty"></div>';
+    }
+
+    var grid = document.getElementById('calGrid');
+    grid.innerHTML = cellsHtml;
+    renderCalendarDetail(selectedDateStr, opicByDate[selectedDateStr], recByDate[selectedDateStr] || []);
+  }
+
+  function renderCalendarDetail(iso, opicInfo, dayRecs){
+    document.getElementById('calDetailDateTitle').textContent = iso + ' 일정 브리핑';
+    document.getElementById('detEarly').textContent = opicInfo ? opicInfo.earlyRelease : '-';
+    document.getElementById('detRegular').textContent = opicInfo ? opicInfo.regularRelease : '-';
+    document.getElementById('detWaiver').textContent = opicInfo ? opicInfo.waiverFreeFrom : '-';
+    document.getElementById('calDetailRecHeader').textContent = '공채 시작 · 마감 기업 (' + dayRecs.length + '건)';
+
+    var listEl = document.getElementById('calDetailRecList');
+    if(!dayRecs.length){
+      listEl.innerHTML = '<div class="cal-rec-item"><span style="font-size:13px;color:var(--muted)">선택한 필터 기준으로 해당 날짜에 등록된 공채 시작 · 마감 일정이 없습니다.</span></div>';
+      return;
+    }
+    var html = '';
+    dayRecs.forEach(function(r){
+      var badge = r.kind === 'end'
+        ? '<span class="rec-badge is-end">서류 마감</span>'
+        : '<span class="rec-badge is-start">공채 시작</span>';
+      var calcBtn = r.kind === 'end'
+        ? '<button type="button" class="pill-btn-ghost" style="height:28px;padding:0 10px;font-size:11.5px" data-calc-deadline="' + escHtml(r.date) + '">이 마감일로 오픽 역산</button>'
+        : '';
+      var linkBtn = r.url
+        ? '<a class="pill-btn-ghost" style="height:28px;padding:0 10px;font-size:11.5px" href="' + escHtml(r.url) + '" target="_blank" rel="noopener">채용공고 원문 보기</a>'
+        : '';
+      html += '<div class="cal-rec-item">' +
+        '<div class="cal-rec-top"><span class="cal-rec-co">' + escHtml(r.company) + '</span>' + badge + '</div>' +
+        '<div class="cal-rec-links">' + linkBtn + calcBtn + '</div>' +
+      '</div>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  document.getElementById('calGrid').addEventListener('click', function(e){
+    var cell = e.target.closest('[data-cal-date]');
+    if(!cell) return;
+    selectedDateStr = cell.getAttribute('data-cal-date');
+    if(calCache[currentYm]) renderCalendarBoard(calCache[currentYm]);
+  });
+
+  document.getElementById('calDetailRecList').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-calc-deadline]');
+    if(!btn) return;
+    var d = btn.getAttribute('data-calc-deadline');
+    updateReverseCalc(d);
+    showToast(d + ' 마감 기준 오픽 응시 마지노선이 상단 계산기에 반영되었습니다.');
+  });
+
+  document.getElementById('calPrevMonthBtn').addEventListener('click', function(){ loadCalendarMonth(stepYm(currentYm, -1)); });
+  document.getElementById('calNextMonthBtn').addEventListener('click', function(){ loadCalendarMonth(stepYm(currentYm, 1)); });
+  [].forEach.call(document.querySelectorAll('.cal-quick-ym'), function(b){
+    b.addEventListener('click', function(){ loadCalendarMonth(this.getAttribute('data-ym')); });
+  });
+  [].forEach.call(document.querySelectorAll('[data-cal-filter]'), function(b){
+    b.addEventListener('click', function(){
+      calFilterKind = this.getAttribute('data-cal-filter');
+      [].forEach.call(document.querySelectorAll('[data-cal-filter]'), function(x){
+        x.classList.toggle('is-on', x.getAttribute('data-cal-filter') === calFilterKind);
+      });
+      if(calCache[currentYm]) renderCalendarBoard(calCache[currentYm]);
+    });
+  });
+  document.getElementById('calSearchInput').addEventListener('input', function(){
+    calSearchTerm = this.value || '';
+    if(calCache[currentYm]) renderCalendarBoard(calCache[currentYm]);
+  });
+
+  /* 11. UTM 및 파트너 ref 귀속(ocan_attr_v1) 100% 보존 링크 패치 + 카카오 채널 동기화 */
+  function syncAttributionAndChannel(){
+    var C = window.OCAN_CONFIG || {};
+    var ch = C.KAKAO_CHANNEL_URL || 'https://pf.kakao.com/_FJPxeX';
+    [].forEach.call(document.querySelectorAll('[data-pf-link]'), function(a){
+      a.setAttribute('href', ch);
+    });
+    if(window.OCAN_TRACKER && typeof window.OCAN_TRACKER.withAttr === 'function'){
+      [].forEach.call(document.querySelectorAll('a[data-attr-link]'), function(a){
+        var raw = a.getAttribute('href');
+        if(raw) a.setAttribute('href', window.OCAN_TRACKER.withAttr(raw));
+      });
+    }
+  }
+  if(document.readyState === 'complete') syncAttributionAndChannel();
+  else window.addEventListener('load', syncAttributionAndChannel);
+
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest && e.target.closest('a[data-attr-link]');
+    if(a && window.OCAN_TRACKER && typeof window.OCAN_TRACKER.withAttr === 'function'){
+      a.setAttribute('href', window.OCAN_TRACKER.withAttr(a.getAttribute('href')));
+    }
+  }, true);
+
+  /* URL 쿼리 ?mode=book|allen|sim|cal 및 ?page= 지원 */
+  (function applyInitialRoute(){
+    var qs = new URLSearchParams(location.search);
+    var m = qs.get('mode') || location.hash.replace(/^#/, '');
+    var pg = Number(qs.get('page') || '0');
+    if(m === 'allen' || m === 'sim' || m === 'cal' || m === 'book'){
+      switchMode(m, true);
+    }
+    if(pg >= 1 && pg <= 10 && currentMode === 'book'){
+      goToBookPage(pg - 1, true);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
