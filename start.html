@@ -398,6 +398,26 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 .cap .lgrec::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;margin-left:-4px;background:#F7F8FC;border-right:1px solid rgba(32,33,59,.07);border-bottom:1px solid rgba(32,33,59,.07);transform:rotate(45deg)}
 /* 2026-11-27 홈페이지 요금제에서 고른 플랜(?plan=)을 Step 2 에서 표시 */
 .pc.sel{border-color:#20213B;box-shadow:0 0 0 1px #20213B}
+
+/* 2026-12-25 웹 무료 3문항 실전 진단 직통 진입로 (가입 후 결제 망설임 이탈 방지 브리지) */
+.auth-trial{margin:16px 0 0;padding-top:16px;border-top:1px solid #EEF2F6;font-size:13.5px;color:#4B5563;line-height:1.55}
+.trial-box{background:#F6F8FC;border:1px solid #E2E8F0;border-radius:20px;padding:22px 24px;margin-top:18px;text-align:left}
+.trial-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.trial-bd{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:9999px;background:#E2F4C5;color:#146C3C;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.trial-box h3{margin:0;font-size:18px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.38}
+.trial-box p{margin:6px 0 16px;font-size:13.5px;color:#4B5563;line-height:1.58}
+.b-trial{height:48px;background:#FFFFFF;border:1.5px solid #20213B;color:#20213B;font-size:14.5px;font-weight:700;gap:6px;text-decoration:none}
+.b-trial:hover{background:#F0F3FA}
+.b-trial svg{width:15px;height:15px;flex:none}
+.co-trial{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;text-align:center;font-size:13px;color:#4B5563;line-height:1.5}
+.co-trial a{color:#20213B;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ow2-web{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;margin-top:14px;border-radius:999px;background:#FFFFFF;color:#20213B;font-size:15.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.ow2-web:hover{background:#F4F5FA}
+.ow2-web svg{width:16px;height:16px;flex:none}
+@media (max-width:600px){
+  .trial-box{padding:20px 18px;margin-top:14px}
+  .trial-box h3{font-size:17px}
+}
 </style>
 </head>
 <body data-step="wait">
@@ -438,6 +458,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     </div></div>
     <p class="amsg" id="aMsg" role="status"></p>
     <p class="sw"><span id="swTxt">아직 계정이 없으신가요? </span><button type="button" class="link-blue" id="swBtn">계정 만들기</button></p>
+    <p class="auth-trial">설치나 결제 없이 <a href="https://ocanspic-app.vercel.app/" class="link-blue" id="authTrialBtn" data-trial-src="auth">웹에서 무료 3문항 실력 진단부터 체험하기</a></p>
   </section>
 </main>
 
@@ -471,6 +492,12 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         <p class="pc-n">오픽 1회 응시료 동가 · 카카오 플친 5,000원 쿠폰 단독 적용 시 ₩79,000 (파트너 추천코드 · 5만 원 페이백 · 오캔토스 제외, 14일 이내 차액 전환 가능)</p>
         <button type="button" class="cap b-line" data-plan="pass14">14일 패스로 시작하기</button>
       </article>
+      <aside class="trial-box" aria-labelledby="trialPlanT">
+        <div class="trial-hd"><span class="trial-bd">설치 없이 웹에서 무료 체험</span></div>
+        <h3 id="trialPlanT">결제 전 내 실력부터 무료로 진단해 볼까요?</h3>
+        <p>내 이야기로 만드는 20초 AI 자기소개 대본과 3문항 실전 등급 진단 리포트, 오달이 Day 0 첫 코칭을 무료로 먼저 경험한 뒤 시작하실 수 있습니다.</p>
+        <a href="https://ocanspic-app.vercel.app/" class="cap b-trial" id="planTrialBtn" data-trial-src="plans"><span>무료 3문항 등급 진단 먼저 시작하기</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a>
+      </aside>
     </section>
   </div>
 </main>
@@ -531,6 +558,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       <label class="agr"><input type="checkbox" id="agree"><span>[필수] 이용약관 및 전자상거래 환불 기준(7일 이내·모의고사 2회 미만·오달이 대화 1일 이하 전액 환불)에 동의합니다.</span></label>
       <button type="button" class="cap b-blue" id="payBtn" disabled>지금 시작하기</button>
       <p class="pmsg" id="payMsg" role="status"></p>
+      <p class="co-trial" id="coTrialRow">결제가 망설여진다면 <a href="https://ocanspic-app.vercel.app/" id="coTrialBtn" data-trial-src="checkout">결제 전 무료 3문항 등급 진단 먼저 체험하기</a></p>
       <div class="micro">
         <p id="microDur" style="margin:0">90일 이용권 · 일시불 1회 결제이며 자동 갱신되지 않습니다.</p>
         <nav><a href="./terms" target="_blank" rel="noopener">이용약관</a><span>·</span><a href="./terms#refund" target="_blank" rel="noopener">환불규정</a><span>·</span><a href="./privacy" target="_blank" rel="noopener">개인정보처리방침</a></nav>
@@ -590,7 +618,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   function cpOff(p){ return ((p==='dyn'||p==='pass14')&&COUPON&&(!COUPON.plans||COUPON.plans.indexOf(p)>=0))?COUPON.discount:0; }
   function fin(p){ return (p==='up'||p==='up14')?PLANS[p].amount:Math.max(1000,PLANS[p].amount-refOff(p)-cpOff(p)); }
   function dispName(u){ var m=(u&&u.user_metadata)||{}; return String(m.full_name||m.name||((u&&u.email)||'').split('@')[0]||'회원').trim(); }
-  function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):(location.hostname==='www.ocanspic.com'?'https://ocanspic-app.vercel.app/':'/app/'); }
+  function appUrl(){ return (window.OC&&OC.HO)?OC.appBack(false):((/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!PREVIEW)?'/app/':'https://ocanspic-app.vercel.app/'); }
 
   /* ---------- 화면 전환 ---------- */
   function urlFor(step){ var s=new URLSearchParams(location.search);
@@ -672,17 +700,27 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('profBtn').onclick=function(e){ e.stopPropagation(); var on=!hdrR.classList.contains('open'); hdrR.classList.toggle('open',on); this.setAttribute('aria-expanded',on?'true':'false'); };
   document.addEventListener('click',function(e){ if(!hdrR.contains(e.target)) closeProf(); });
   $('pmOut').onclick=function(){ if(PREVIEW){ closeProf(); return; } OC.signOut(); };
-  function goWebAppWithSession(e, rawUrl){
-    if(!window.OC||!OC.sb||!OC.sb.auth||PREVIEW) return;
-    e.preventDefault();
+  function goWebAppWithSession(e, rawUrl, src){
+    if(e) e.preventDefault();
+    var target=rawUrl||appUrl();
+    if(TR&&src) TR.tag('free_trial_click',src);
+    if(COUPON&&COUPON.code){ ls('ocan_auto_cp',COUPON.code); ls('ocan_auto_cp_ts',String(Date.now())); }
+    if(REF&&REF.code&&TR){ try{ var curAt=TR.getValidAttr()||{}; if(!curAt.ref){ var now=Date.now(); ls('ocan_attr_v1',JSON.stringify({ref:REF.code,saved_at:now,expires_at:now+7*86400000,landing_page:location.pathname+location.search,referrer:document.referrer||''})); } }catch(err){} }
+    if(!window.OC||!OC.sb||!OC.sb.auth||PREVIEW){ location.href=target; return; }
     OC.sb.auth.getSession().then(function(r){
       var s=r&&r.data&&r.data.session;
-      var u=rawUrl+(s&&s.access_token&&s.refresh_token?'#at='+encodeURIComponent(s.access_token)+'&rt='+encodeURIComponent(s.refresh_token):'');
+      var at=(s&&s.access_token)||(OC.handoff&&OC.handoff.at)||'';
+      var rt=(s&&s.refresh_token)||(OC.handoff&&OC.handoff.rt)||'';
+      var base=target.split('#')[0];
+      var u=base+(at&&rt?'#at='+encodeURIComponent(at)+'&rt='+encodeURIComponent(rt):(at?'#at='+encodeURIComponent(at):''));
       location.href=u;
-    }).catch(function(){ location.href=rawUrl; });
+    }).catch(function(){ location.href=target; });
   }
-  $('pmTrial').setAttribute('href',appUrl());
-  $('pmTrial').onclick=function(e){ goWebAppWithSession(e, appUrl()); };
+  ['pmTrial','authTrialBtn','planTrialBtn','coTrialBtn'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.setAttribute('href',appUrl());
+    el.onclick=function(e){ goWebAppWithSession(e, appUrl(), el.getAttribute('data-trial-src')||'menu'); };
+  });
   function paintMe(){ var nm=dispName(ME); $('pmName').textContent=nm; $('pmEmail').textContent=(ME&&ME.email)||''; $('welName').textContent=nm; if(!$('nm').value) $('nm').value=nm; }
 
   /* ---------- 카카오 플러스친구 쿠폰 (validate_coupon · 수동 입력 전용) & 파트너 추천코드 (validate_code · dyn 전용 + 14일 패스 업셀 스위치) ---------- */
@@ -744,11 +782,11 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var qc=normRef(q.get('coupon')||q.get('coupon_code')||q.get('couponCode')||'');
     if(!qc){
       var sc=normRef(ls('ocan_auto_cp')||''), ts=Number(ls('ocan_auto_cp_ts')||0);
-      if(sc&&ts&&(Date.now()-ts)<1800000) qc=sc;
+      if(sc&&ts&&(Date.now()-ts)<7*86400000) qc=sc;
     }
     if(!qc||COUPON) return Promise.resolve(false);
     return applyCoupon(qc,true).then(function(ok){
-      if(ok){ ls('ocan_auto_cp',null); ls('ocan_auto_cp_ts',null); }
+      if(!ok){ ls('ocan_auto_cp',null); ls('ocan_auto_cp_ts',null); }
       return ok;
     });
   }
@@ -811,6 +849,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     $('disc').hidden=up||!rOff; $('discAmt').textContent=rOff?'-'+won(rOff):'';
     $('coTot').textContent=won(f);
     $('bumpRow').hidden=pid!=='dyn';
+    if($('coTrialRow')) $('coTrialRow').hidden=up;
 
     var cin=$('cpIn'), cb=$('cpGo');
     if(COUPON){ cin.value=COUPON.code; cin.readOnly=true; cb.textContent='적용 취소'; cb.className='ghost'; }
@@ -898,7 +937,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       apl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>'};
     var card=function(os,ic,sm,big,href){ return '<a class="ow2-c" data-os="'+os+'" href="'+href+'"'+((os==='android'||os==='ios')?' target="_blank" rel="noopener"':'')+'>'+ic+'<span><small>'+sm+'</small><b>'+big+'</b></span></a>'; };
     var acts=appUrl?'<a class="ow2-go" id="ow2Go" href="'+appUrl.replace(/"/g,'&quot;')+'">앱으로 바로 이동</a>'
-      :'<div class="ow2-g">'+card('android',I.and,'Google Play','Android','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic')
+      :'<a class="ow2-web" data-os="web" href="https://ocanspic-app.vercel.app/"><span>설치 없이 웹에서 바로 학습 시작</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a>'
+        +'<div class="ow2-g">'+card('android',I.and,'Google Play','Android','https://play.google.com/store/apps/details?id=kr.co.vibivi.ocanspic')
         +card('windows',I.win,'Windows 10 · 11','Windows','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-win-x64.exe')
         +card('mac',I.apl,'macOS 12+','Mac','https://github.com/theshin22world-art/ocanspic-desktop/releases/latest/download/OCansPic-mac-universal.dmg')
         +card('ios',I.apl,'App Store','iPhone','https://apps.apple.com/kr/app/id6816976757')+'</div><p class="ow2-msg" id="ow2Msg" role="status"></p>';
@@ -912,7 +952,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   }
   function ow2Wire(root){
     var ua=navigator.userAgent, os=/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)?'ios':null, msg=root.querySelector('#ow2Msg');
-    [].forEach.call(root.querySelectorAll('.ow2-c'),function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
+    [].forEach.call(root.querySelectorAll('[data-os]'),function(a){ a.onclick=function(e){ var t=a.getAttribute('data-os');
       /* 안드로이드 폰: 오캔스픽 앱이 깔려 있으면 앱을 열고, 없으면 Play 스토어 설치 화면 */
       if(t==='android'&&os==='android'){ e.preventDefault(); location.href='intent://ocanspic-app.vercel.app/?src=twa#Intent;scheme=https;package=kr.co.vibivi.ocanspic;S.browser_fallback_url='+encodeURIComponent(a.href)+';end'; return; }
       if(t==='windows'&&(os==='android'||os==='ios'||os==='mac')){ e.preventDefault(); msg.textContent='Windows PC에서 접속하시면 설치 파일이 바로 다운로드됩니다.'; return; }
