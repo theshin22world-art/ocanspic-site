@@ -201,6 +201,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* 휴대폰 브라�
 .oh .pr-v{display:block;margin-top:clamp(14px,1.6vw,22px);font-size:clamp(36px,3.8vw,56px);font-weight:400;line-height:1;letter-spacing:-.045em;color:#0f1a2e;font-variant-numeric:tabular-nums}
 .oh .pr-l{display:block;margin-top:8px;font-size:clamp(15px,1.3vw,18px);font-weight:500;line-height:1.5;color:#2f3a4b;letter-spacing:-.02em}
 .oh .poll-note{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.oh .rv-more-wrap{max-width:1040px;margin:28px auto 0;display:flex;justify-content:center}
+.oh a.rv-more-btn{display:inline-flex;align-items:center;justify-content:center;min-width:224px;height:50px;padding:0 36px;border-radius:0;border:1px solid #1F2140;background:#FFFFFF;color:#1F2140;font-size:15px;font-weight:700;letter-spacing:-0.2px;text-decoration:none;transition:background-color .18s ease,color .18s ease}
+.oh a.rv-more-btn:hover{background:#1F2140;color:#FFFFFF}
 
 /* ---------- 5·6·7 통합: 4단계 스크롤 쇼케이스 ---------- */
 .oh .sc{position:relative;background:transparent;height:300vh;height:300svh;margin-top:-48px}   /* 위 후기 구역과의 빈 공간 줄임 (내용 없는 윗 여백만 겹침) */
@@ -367,6 +370,8 @@ footer.foot .ft-ch:hover{background:#8B95A1}
   .oh .pr-seg{gap:1px;height:34px}
   .oh .pr-v{margin-top:10px;font-size:26px}
   .oh .pr-l{margin-top:5px;font-size:12px;line-height:1.4}
+  .oh .rv-more-wrap{margin-top:20px}
+  .oh a.rv-more-btn{width:100%;height:46px;font-size:14px}
   html{overflow-x:clip}   /* 어느 구역이든 옆으로 넘쳐도 화면 자체는 넓어지지 않게 (넓어지면 위 내비 · 아래 바가 스크롤 방향에 따라 밀려 잘린다) */
   .prz .pr .cards{grid-template-columns:minmax(0,1fr)}   /* 요금제 카드: 글자가 커도 화면 폭을 넘지 않게 */
   .prz .pr .top{flex-wrap:wrap;row-gap:2px}
@@ -531,6 +536,9 @@ footer.foot .ft-ch:hover{background:#8B95A1}
       <div class="pr-row"><div class="pr-sc" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="pr-seg" data-v="90" aria-hidden="true"></div><b class="pr-v"><span class="num" data-v="90">0</span>%</b><span class="pr-l">공부습관이 만들어졌다</span></div>
     </div>
     <p class="poll-note">* 95명 오캔파트너스 설문조사 결과</p>
+  </div>
+  <div class="rv-more-wrap">
+    <a class="rv-more-btn" href="reviews">후기 더 보러 가기</a>
   </div>
 </section>
 <!-- [SECTION 4: REVIEW + POLL END] -->
