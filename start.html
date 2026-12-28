@@ -610,8 +610,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var rawQPlan=q.get('plan'); if(rawQPlan==='plus') rawQPlan='pass14';
   var pid=rawQPlan; if(!PLANS[pid]||pid==='up'||pid==='up14') pid=FROM_APP?'dyn':ssPlan(); if(!PLANS[pid]||pid==='up'||pid==='up14') pid='dyn';
   var ME=null, REF=null, COUPON=null, SEL='card', PROMO={channel_url:C.KAKAO_CHANNEL_URL||'',coupon_hint:''};
-  var NON_STACK_15K={XMAS15000:1,MON15000:1,TIME15000:1,UNIV15000:1};
-  function isNonStackCp(){ return !!(COUPON&&NON_STACK_15K[COUPON.code]); }
+  var NON_STACK_15K={XMAS15000:1,MON15000:1,TIME15000:1,UNIV15000:1,TONIGHT15:1,SUN15000:1,LAST2026:1,PAUSE2027:1,START15K:1,THANKS20K:1};
+  function isNonStackCp(){ return !!(COUPON&&(COUPON.nonStack||NON_STACK_15K[COUPON.code]||Number(COUPON.discount)>=15000)); }
   function isXmas7(){ return !!(COUPON&&(COUPON.code==='XMAS15000'||COUPON.bonusDays===7)); }
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
   function refOff(p){ return (p==='dyn'&&REF&&!isNonStackCp())?REF.discount:0; }
@@ -866,7 +866,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
         sw.hidden=false;
       } else {
         sw.hidden=true;
-        refMsg(isNonStackCp()?'15,000원 특별 프로모션 쿠폰 적용 중에는 추천코드 중복 할인이 제외됩니다.':(cOff?'추천코드('+won(rOff)+') + 카카오 플친 쿠폰('+won(cOff)+') 중복 할인이 적용되었습니다.':'결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다. (카카오 플친 쿠폰과 중복 가능)'),isNonStackCp()?'':'ok');
+        refMsg(isNonStackCp()?(Number(COUPON&&COUPON.discount)>=20000?'20,000원 특별 감사 쿠폰 적용 중에는 추천코드 중복 할인이 제외됩니다.':'15,000원 특별 프로모션 쿠폰 적용 중에는 추천코드 중복 할인이 제외됩니다.'):(cOff?'추천코드('+won(rOff)+') + 카카오 플친 쿠폰('+won(cOff)+') 중복 할인이 적용되었습니다.':'결제 금액에서 '+won(rOff)+'이 즉시 할인됩니다. (카카오 플친 쿠폰과 중복 가능)'),isNonStackCp()?'':'ok');
       }
     } else {
       inp.readOnly=false; b.textContent='적용'; b.className=''; sw.hidden=true;
@@ -964,7 +964,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 
   /* ---------- 시작 ---------- */
   loadPromo(); paintPlans(); paintCheckout();
-  if(PREVIEW){ ME={id:'preview',email:'preview@ocanspic.com',user_metadata:{name:'오캔'}}; paintMe(); autoRef();
+  if(PREVIEW){ ME={id:'preview',email:'preview@ocanspic.com',user_metadata:{name:'오캔'}}; paintMe(); autoRef(); autoCoupon();
     if(PREVIEW==='checkout'){ ssPlan(pid); history.replaceState({step:'checkout',plan:pid},'',location.href); }
     else history.replaceState({step:PREVIEW,plan:pid},'',location.href);
     go(PREVIEW,false); return; }
