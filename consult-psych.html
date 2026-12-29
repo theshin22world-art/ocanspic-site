@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>14일 영어 말문 브레이크 진단 및 맞춤 처방 | OCansPic.</title>
+  <meta name="description" content="시험장만 가면 머리가 하얘지는 스피킹 브레이크 원인을 1분 만에 진단하고, 14일 발화 루틴과 직장인·취준생 맞춤 무료 PDF를 받아보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오캔스픽" />
+  <meta property="og:title" content="14일 영어 말문 브레이크 진단 | OCansPic." />
+  <meta property="og:description" content="왜 아는 영어도 시험장에선 입 밖으로 안 나올까요? 1분 진단으로 내 말문 브레이크를 풀고 맞춤 무료 PDF 2종을 받아보세요." />
+  <meta property="og:url" content="https://www.ocanspic.com/consult-psych" />
+  <meta property="og:image" content="https://www.ocanspic.com/og.png?v=2" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preload" as="image" href="/img/odari-office-anim.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/consult-logo.png" />
+  <script src="config.js"></script>
+  <script src="tracker.js"></script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #F4F5F7;
+      color: #181A20;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      letter-spacing: inherit;
+    }
+
+    .page-shell {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(24, 26, 32, 0.06);
+      z-index: 20;
+    }
+    .progress-fill {
+      height: 3px;
+      width: 10%;
+      background: linear-gradient(90deg, #6E52AE 0%, #98D84E 100%);
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 356px;
+      background: #F6EFE6;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hero-stage img.odari-anim,
+    .hero-stage img.odari-smile {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      transform: scale(1.15);
+      transform-origin: 50% 34%;
+      image-rendering: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .hero-stage img.odari-smile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-stage.is-smile img.odari-smile {
+      opacity: 1;
+    }
+    .hero-stage.is-smile img.odari-anim {
+      visibility: hidden;
+    }
+    .brand-logo-wrap {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-logo-wrap img {
+      height: 15px;
+      width: auto;
+      display: block;
+    }
+    .step-badge {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 15;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.86);
+      color: #20213B;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .hero-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 132px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.16) 20%,
+        rgba(255, 255, 255, 0.44) 42%,
+        rgba(255, 255, 255, 0.76) 64%,
+        rgba(255, 255, 255, 0.95) 84%,
+        #FFFFFF 100%
+      );
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px 14px 20px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .dialogue-wrap {
+      margin-top: 10px;
+      position: relative;
+      z-index: 8;
+      margin-bottom: 12px;
+    }
+    .speech-bubble {
+      background: #FFFFFF;
+      border: 1px solid #E8E8EC;
+      border-radius: 18px;
+      border-top-left-radius: 8px;
+      box-shadow: 0 2px 10px rgba(20, 22, 32, 0.06);
+      padding: 13px 18px;
+      min-height: 62px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dialogue-text {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      color: #1F1F1F;
+      letter-spacing: -0.25px;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .dialogue-text strong.dialogue-bold {
+      font-weight: 800;
+      color: #181A20;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: #6E52AE;
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: caretBlink 780ms steps(2, start) infinite;
+    }
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .dialogue-note {
+      margin-top: 7px;
+      padding-left: 4px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 700;
+      color: #6E52AE;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dialogue-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .action-area {
+      margin-top: auto;
+      padding-top: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .action-area.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice-pill {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 9999px;
+      border: 0;
+      background: #F3F4F7;
+      color: #1E2038;
+      font-size: 15px;
+      line-height: 21px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 140ms ease;
+    }
+    .choice-pill:hover {
+      background: #E8EAF0;
+    }
+    .choice-pill:active {
+      transform: scale(0.985);
+    }
+    .choice-pill.selected {
+      background: #20213B;
+      color: #FFFFFF;
+    }
+    .choice-pill .chk-ic {
+      display: none;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .choice-pill.selected .chk-ic {
+      display: block;
+    }
+
+    /* 사회적 증거 미니 후기 카드 (흰 배경 + 그림자만 사용) */
+    .proof-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .proof-card {
+      background: #FFFFFF;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(20, 22, 32, 0.06);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proof-quote {
+      font-size: 13px;
+      line-height: 19px;
+      font-weight: 600;
+      color: #1F2937;
+    }
+    .proof-tag {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: #F3F4F7;
+      color: #523A8F;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 800;
+    }
+
+    /* 9단계 ACTFL 목표 등급 게이지 */
+    .gauge-wrap {
+      padding: 4px 0 4px 0;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .gauge-selected-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .gauge-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B7280;
+    }
+    .gauge-value {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 800;
+      color: #20213B;
+      letter-spacing: -0.6px;
+    }
+    .gauge-pointer-layer {
+      position: relative;
+      height: 16px;
+      width: 100%;
+    }
+    .gauge-pointer {
+      position: absolute;
+      top: 0;
+      left: 83.33%;
+      transform: translateX(-50%);
+      transition: left 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-bar {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      cursor: pointer;
+    }
+    .gauge-seg {
+      height: 18px;
+      background: #E4E7EE;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: background 180ms ease;
+    }
+    .gauge-seg:first-child {
+      border-radius: 9999px 0 0 9999px;
+    }
+    .gauge-seg:last-child {
+      border-radius: 0 9999px 9999px 0;
+    }
+    .gauge-seg.active {
+      background: #20213B;
+    }
+    .gauge-labels {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      margin-top: 6px;
+    }
+    .gauge-lbl {
+      text-align: center;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: #9CA3AF;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 180ms ease;
+    }
+    .gauge-lbl.active {
+      color: #20213B;
+    }
+    .gauge-lbl.current {
+      color: #6E52AE;
+      font-weight: 800;
+    }
+    .gauge-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 600;
+      color: #6E52AE;
+      text-align: left;
+    }
+
+    /* 프로필 요약 및 14일 성장 곡선 카드 */
+    .profile-card {
+      background: #FFFFFF;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgba(20, 22, 32, 0.07);
+      padding: 15px 16px;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .profile-title {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      color: #4B5563;
+    }
+    .profile-pill {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #20213B;
+      color: #C9EB78;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 800;
+    }
+    .readiness-track {
+      position: relative;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #E5E7EB 0%, #B7A7DC 45%, #6E52AE 74%, #98D84E 100%);
+      margin-bottom: 5px;
+    }
+    .readiness-dot {
+      position: absolute;
+      top: 50%;
+      left: 86%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #20213B;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 2px 6px rgba(20, 22, 32, 0.22);
+      transform: translate(-50%, -50%);
+    }
+    .readiness-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      line-height: 15px;
+      color: #9CA3AF;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .curve-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 76px;
+      padding: 8px 4px 0 4px;
+    }
+    .curve-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+    .curve-bar {
+      width: 100%;
+      max-width: 42px;
+      border-radius: 6px 6px 2px 2px;
+      transition: height 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .curve-lbl {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: #4B5563;
+      text-align: center;
+    }
+    .meta-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F3F7;
+    }
+    .meta-item small {
+      display: block;
+      font-size: 11px;
+      line-height: 15px;
+      color: #6B7280;
+      font-weight: 600;
+    }
+    .meta-item strong {
+      display: block;
+      font-size: 13px;
+      line-height: 18px;
+      color: #181A20;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* 맞춤 플랜 조립 로더 및 중간 예/아니오 마이크로 질문 */
+    .builder-card {
+      background: #FFFFFF;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 3px 14px rgba(20, 22, 32, 0.07);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .b-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-bottom: 5px;
+    }
+    .b-row-pct {
+      font-size: 12px;
+      font-weight: 800;
+      color: #6E52AE;
+    }
+    .b-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      background: #ECEEF3;
+      overflow: hidden;
+    }
+    .b-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #20213B 0%, #6E52AE 100%);
+      transition: width 160ms linear;
+    }
+    .b-fill.done {
+      background: linear-gradient(90deg, #6E52AE 0%, #98D84E 100%);
+    }
+    .micro-ask {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F3F7;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .micro-ask.open {
+      display: flex;
+    }
+    .micro-q {
+      font-size: 13.5px;
+      line-height: 20px;
+      font-weight: 700;
+      color: #181A20;
+    }
+    .micro-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+    .micro-btn {
+      height: 42px;
+      border-radius: 9999px;
+      border: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 140ms ease, background 160ms ease;
+    }
+    .micro-btn:active {
+      transform: scale(0.985);
+    }
+    .micro-btn.sub {
+      background: #F3F4F7;
+      color: #374151;
+    }
+    .micro-btn.main {
+      background: #20213B;
+      color: #FFFFFF;
+    }
+
+    .primary-pill {
+      width: 100%;
+      height: 50px;
+      margin-top: 12px;
+      border-radius: 9999px;
+      border: 0;
+      background: #20213B;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 180ms ease, transform 140ms ease, opacity 180ms ease;
+    }
+    .primary-pill:hover {
+      background: #15162B;
+    }
+    .primary-pill:active {
+      transform: scale(0.985);
+    }
+    .primary-pill:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .email-entry {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .email-flabel {
+      position: absolute;
+      top: 7px;
+      left: 22px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: #6B7280;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .email-pill-input {
+      width: 100%;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      padding: 20px 22px 6px 22px;
+      font-size: 15px;
+      line-height: 22px;
+      color: #181A20;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .email-pill-input::placeholder {
+      color: #9CA3AF;
+    }
+    .email-pill-input:focus {
+      border-color: #20213B;
+      box-shadow: 0 0 0 3px rgba(32, 33, 59, 0.10);
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 2px 4px 0 4px;
+      user-select: none;
+    }
+    .consent-check {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .circle-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid #9CA3AF;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .consent-check:checked + .circle-box {
+      background: #20213B;
+      border-color: #20213B;
+    }
+    .circle-box svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .consent-check:checked + .circle-box svg {
+      opacity: 1;
+    }
+    .consent-text {
+      font-size: 12px;
+      line-height: 18px;
+      color: #374151;
+      font-weight: 500;
+      flex: 1;
+    }
+    .consent-toggle {
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 0 2px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .consent-detail {
+      display: none;
+      padding: 4px 4px 0 30px;
+      font-size: 11px;
+      line-height: 16px;
+      color: #6B7280;
+    }
+    .consent-detail.open {
+      display: block;
+    }
+    .form-err {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #DC2626;
+      padding-left: 16px;
+      margin: 0;
+    }
+    .form-err:empty {
+      display: none;
+    }
+    .email-form .primary-pill {
+      height: 48px;
+      margin-top: 2px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 20px 14px 20px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nav-txt-btn {
+      border: 0;
+      background: transparent;
+      color: #181A20;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: opacity 160ms ease;
+    }
+    .nav-txt-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .nav-txt-btn.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (min-width: 521px) {
+      .page-shell {
+        padding: 28px 16px 40px 16px;
+        align-items: center;
+      }
+      .frame {
+        min-height: 760px;
+        height: auto;
+        box-shadow: 0 12px 36px rgba(17, 24, 39, 0.08), 0 0 1px rgba(17, 24, 39, 0.06);
+      }
+      .hero-stage {
+        height: 396px;
+      }
+      .hero-fade {
+        height: 144px;
+      }
+      .nav-bar {
+        padding: 10px 20px 22px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stage {
+        height: 304px;
+      }
+      .hero-fade {
+        height: 116px;
+      }
+      .content {
+        padding: 0 18px 12px 18px;
+      }
+      .nav-bar {
+        padding: 6px 18px 14px 18px;
+      }
+    }
+
+    @media (max-height: 720px) {
+      .hero-stage {
+        height: 244px;
+      }
+      .hero-fade {
+        height: 92px;
+      }
+      .dialogue-wrap {
+        margin-top: 6px;
+        margin-bottom: 10px;
+      }
+      .speech-bubble {
+        padding: 11px 16px;
+        min-height: 54px;
+      }
+      .dialogue-text {
+        font-size: 14px;
+        line-height: 21px;
+      }
+      .action-area {
+        padding-top: 6px;
+      }
+      .choice-list {
+        gap: 8px;
+      }
+      .choice-pill {
+        min-height: 44px;
+        padding: 9px 16px;
+        font-size: 14px;
+      }
+      .primary-pill {
+        height: 46px;
+        margin-top: 10px;
+      }
+      .email-form .primary-pill {
+        height: 46px;
+        margin-top: 2px;
+      }
+      .nav-bar {
+        padding: 4px 18px 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="frame" id="appFrame">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <section class="hero-stage" id="heroStage" aria-label="오피스에서 노트북을 두드리는 오달이">
+        <a class="brand-logo-wrap" id="logoHome" href="https://www.ocanspic.com/" target="_blank" rel="noopener" aria-label="오캔스픽 공식 홈페이지">
+          <img src="/img/consult-logo.png" alt="OCansPic" />
+        </a>
+        <span class="step-badge" id="stepBadge">1분 말문 진단</span>
+        <img class="odari-anim" src="/img/odari-office-anim.webp" alt="오달이 상담 중" />
+        <img class="odari-smile" src="/img/odari-office-smile.webp" alt="오달이 미소" />
+        <div class="hero-fade" aria-hidden="true"></div>
+      </section>
+
+      <section class="content">
+        <div class="dialogue-wrap">
+          <div class="speech-bubble" id="dialogueBox" title="탭하면 문장이 바로 표시됩니다">
+            <p class="dialogue-text" id="dialogueText"></p>
+          </div>
+          <p class="dialogue-note" id="dialogueNote"></p>
+        </div>
+
+        <div class="action-area" id="actionArea"></div>
+      </section>
+
+      <nav class="nav-bar" id="navBar" aria-label="단계 이동">
+        <button type="button" class="nav-txt-btn is-hidden" id="btnPrev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="#181A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>이전</span>
+        </button>
+        <button type="button" class="nav-txt-btn" id="btnNext">
+          <span>다음</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" stroke="#181A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var PDF_API_URL = "https://foumovwrenrydfnutlpl.supabase.co/functions/v1/pdf-lead-send";
+      var GRADES = ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"];
+      var JOSA_I = { NL: true, NM: true, IL: true, IM1: true, AL: true };
+
+      var state = {
+        step: "p1",
+        history: [],
+        role: null,        // "worker" | "student"
+        goal: null,        // "career" | "real_speak" | "finish_fast"
+        mirrorAfter: null, // "high" | "mid" | "low"
+        brakePoint: null,  // "first_word" | "tense_mix" | "surprise_blank"
+        pastTry: null,     // "app_lecture" | "memorize_fail" | "first_try"
+        gradeIdx: 7,       // default IH (7)
+        dailyMin: null,    // "하루 20분" | "하루 40분" | "하루 1시간"
+        bonus: true,
+        email: "",
+        consent: false,
+        consentOpen: false,
+        submitting: false
+      };
+
+      var typingTimer = null;
+      var autoAdvanceTimer = null;
+      var builderTimer = null;
+      var currentFullText = "";
+      var typingDone = false;
+
+      var heroStage = document.getElementById("heroStage");
+      var stepBadge = document.getElementById("stepBadge");
+      var dialogueBox = document.getElementById("dialogueBox");
+      var dialogueText = document.getElementById("dialogueText");
+      var dialogueNote = document.getElementById("dialogueNote");
+      var actionArea = document.getElementById("actionArea");
+      var navBar = document.getElementById("navBar");
+      var progressFill = document.getElementById("progressFill");
+      var btnPrev = document.getElementById("btnPrev");
+      var btnNext = document.getElementById("btnNext");
+      var logoHome = document.getElementById("logoHome");
+
+      var CHECK_SVG = '<svg class="chk-ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9EB78"/><path d="M6 10.3L8.8 13L14.2 7.5" stroke="#20213B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var POINTER_SVG = '<svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M7 11L1 1H13L7 11Z" fill="#20213B"/></svg>';
+      var WHITE_CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.4L12.8 4.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function carryQuery(defaultSource, extra) {
+        var dst = new URLSearchParams();
+        try {
+          var src = new URLSearchParams(window.location.search);
+          ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref", "fbclid", "gclid"].forEach(function (k) {
+            var v = src.get(k);
+            if (v) dst.set(k, v);
+          });
+        } catch (e) {}
+        if (!dst.get("utm_source")) dst.set("utm_source", defaultSource);
+        if (extra) {
+          Object.keys(extra).forEach(function (k) {
+            if (extra[k]) dst.set(k, extra[k]);
+          });
+        }
+        return dst.toString();
+      }
+
+      function buildHomeUrl() {
+        var q = carryQuery("odari_psych_consult");
+        return "https://www.ocanspic.com/" + (q ? "?" + q : "");
+      }
+
+      function buildTestUrl() {
+        var q = carryQuery("odari_psych_consult", {
+          role: state.role || "student",
+          grade: getGrade(),
+          email: state.email || ""
+        });
+        return "/consult-test" + (q ? "?" + q : "");
+      }
+
+      logoHome.href = buildHomeUrl();
+
+      function getTargetDateLabel() {
+        var d = new Date();
+        d.setDate(d.getDate() + 14);
+        return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+      }
+
+      function getGrade() {
+        return GRADES[state.gradeIdx] || "IH";
+      }
+
+      function getGradeWithJosa() {
+        var g = getGrade();
+        return g + (JOSA_I[g] ? "이" : "가");
+      }
+
+      function getBrakeLabel() {
+        if (state.brakePoint === "tense_mix") return "과거시제 전환 지연";
+        if (state.brakePoint === "surprise_blank") return "돌발 문항 인지 멈춤";
+        return "첫 문장 번역 브레이크";
+      }
+
+      function getFixLabel() {
+        if (state.brakePoint === "tense_mix") return "과거·감정 60초 연결";
+        if (state.brakePoint === "surprise_blank") return "만능 10공식 돌려쓰기";
+        return "3초 반사 첫 마디 발화";
+      }
+
+      function getProgressPct(step) {
+        var map = {
+          p1: 9,
+          p2: 18,
+          p3: 28,
+          p4: 38,
+          p5: 48,
+          p6: 58,
+          p7: 68,
+          p8: 77,
+          p9: 85,
+          p10: 92,
+          p11: 97,
+          p12: 100
+        };
+        return map[step] || 10;
+      }
+
+      function getBadgeLabel(step) {
+        var map = {
+          p1: "1 / 8 진단",
+          p2: "수험생 실증",
+          p3: "2 / 8 목표",
+          p4: "3 / 8 패턴",
+          p5: "4 / 8 원인",
+          p6: "5 / 8 경험",
+          p7: "6 / 8 등급",
+          p8: "7 / 8 시간",
+          p9: "프로필 분석",
+          p10: "맞춤 조립 중",
+          p11: "8 / 8 발송",
+          p12: "발송 완료"
+        };
+        return map[step] || "1분 말문 진단";
+      }
+
+      function getStepConfig(step) {
+        var g = getGrade();
+        var gj = getGradeWithJosa();
+        var td = getTargetDateLabel();
+        var roleLabel = state.role === "worker" ? "직장인" : "취준생";
+
+        if (step === "p1") {
+          return {
+            text: "안녕! 난 오픽달인 오달이야~\n왜 아는 영어도 시험장만 가면 입이 얼어붙는지 <strong>1분 만에 말문 브레이크 원인</strong>을 찾아줄게! 지금 어떤 상황이야?",
+            note: "*선택에 따라 맞춤 처방과 무료 PDF 2종 구성이 달라집니다",
+            type: "choices",
+            field: "role",
+            options: [
+              { label: "직장 다니면서 준비 중이야", value: "worker", next: "p2" },
+              { label: "취업 · 졸업 준비생이야", value: "student", next: "p2" }
+            ]
+          };
+        }
+
+        if (step === "p2") {
+          return {
+            text: "잘 찾아왔어! 혼자 막막해하던 수험생들도 영어 실력 부족이 아니라 <strong>한국식 필기 습관에 입이 묶여 있었다는 걸</strong> 깨닫고 2주 만에 말문이 트였거든.",
+            note: "",
+            type: "proof",
+            next: "p3"
+          };
+        }
+
+        if (step === "p3") {
+          return {
+            text: "진짜 변화는 분명한 목표에서 시작돼!\n이번에 오픽 끝내고 나면 <strong>제일 먼저 이루고 싶은 목표</strong>가 뭐야?",
+            note: "",
+            type: "choices",
+            field: "goal",
+            options: [
+              { label: "이직 · 승진 · 서류 스펙 한 번에 끝내기", value: "career", next: "p4" },
+              { label: "암기 도박 끝내고 내 영어로 막힘없이 말하기", value: "real_speak", next: "p4" },
+              { label: "응시료 84,000원 한 번에 평생 숙제 졸업하기", value: "finish_fast", next: "p4" }
+            ]
+          };
+        }
+
+        if (step === "p4") {
+          return {
+            text: "이 문장이 너랑 얼마나 비슷한지 솔직하게 골라봐!\n<strong>\"시험장 문을 열고 나오면, 그제야 아까 영어로 이 말 할걸 하고 대답이 떠올라요.\"</strong>",
+            note: "*나와 얼마나 비슷한가요?",
+            type: "choices",
+            field: "mirrorAfter",
+            options: [
+              { label: "완전 내 얘기야, 매번 그래", value: "high", next: "p5" },
+              { label: "가끔 그럴 때가 있어", value: "mid", next: "p5" },
+              { label: "거의 안 그래", value: "low", next: "p5" }
+            ]
+          };
+        }
+
+        if (step === "p5") {
+          return {
+            text: "하나만 더 체크해 볼게!\n<strong>\"한국말로는 할 말이 많은데, 영어로 입을 떼려는 순간 머릿속 번역기가 멈춰요.\"</strong>",
+            note: "*가장 자주 막히는 지점을 골라줘",
+            type: "choices",
+            field: "brakePoint",
+            options: [
+              { label: "맞아, 첫 문장 떼기가 제일 막막해", value: "first_word", next: "p6" },
+              { label: "말하다 중간에 과거시제가 꼬여서 멈춰", value: "tense_mix", next: "p6" },
+              { label: "돌발 질문만 나오면 당황해서 하얘져", value: "surprise_blank", next: "p6" }
+            ]
+          };
+        }
+
+        if (step === "p6") {
+          return {
+            text: "안심해! 그건 영어 재능이 없어서가 아니라 눈으로만 읽던 습관이 만든 <strong>말문 브레이크 현상</strong>이야. 이전에 스피킹 공부를 시도해 본 적 있어?",
+            note: "",
+            type: "choices",
+            field: "pastTry",
+            options: [
+              { label: "인강이나 영어 앱 끊었는데 입은 안 트였어", value: "app_lecture", next: "p7" },
+              { label: "유튜브 만능 문장 외웠다가 실전서 까먹었어", value: "memorize_fail", next: "p7" },
+              { label: "제대로 시작해 보는 건 이번이 처음이야", value: "first_try", next: "p7" }
+            ]
+          };
+        }
+
+        if (step === "p7") {
+          return {
+            text: "말문 브레이크는 타고나는 게 아니라 반사 훈련으로 푸는 기술이야! 이번에 꼭 받고 싶은 <strong>목표 등급</strong>을 골라줘.",
+            note: "",
+            type: "gauge",
+            next: "p8"
+          };
+        }
+
+        if (step === "p8") {
+          return {
+            text: "좋아! " + gj + " 목표까지 딱 14일 동안, <strong>하루에 진짜로 투자할 수 있는 연습 시간</strong>은 어느 정도야?",
+            note: "",
+            type: "choices",
+            field: "dailyMin",
+            options: [
+              { label: "하루 20분 출퇴근 · 자투리 집중", value: "하루 20분", next: "p9" },
+              { label: "하루 40분 짧고 굵게 실전 발화", value: "하루 40분", next: "p9" },
+              { label: "하루 1시간 이상 단기 속성 돌파", value: "하루 1시간", next: "p9" }
+            ]
+          };
+        }
+
+        if (step === "p9") {
+          return {
+            text: "네 스피킹 프로필 요약이 나왔어! 기초 어휘 잠재력은 충분한데 <strong>" + getBrakeLabel() + "</strong>만 걸려 있어서, 이것만 풀면 <strong>" + td + "</strong> 전에도 " + g + " 달성이 가능해!",
+            note: "",
+            type: "profile",
+            next: "p10"
+          };
+        }
+
+        if (step === "p10") {
+          return {
+            text: "잠깐만 기다려줘! 방금 찾은 브레이크 원인에 맞춰 <strong>나만의 14일 발화 루틴과 무료 PDF 세트</strong>를 맞춤 조립하고 있어.",
+            note: "",
+            type: "builder",
+            next: "p11"
+          };
+        }
+
+        if (step === "p11") {
+          return {
+            text: "맞춤 조립이 100% 끝났어! 방금 완성한 <strong>" + roleLabel + " " + g + " 맞춤 만능템플릿" + (state.bonus ? " + 실전 대본 PDF 2종" : " PDF") + "</strong>을 바로 보내줄게. 받을 메일주소를 적어줘!",
+            note: "",
+            type: "email",
+            next: "p12"
+          };
+        }
+
+        return {
+          text: "이메일로 바로 발송했어! 근데 PDF를 눈으로만 읽으면 다시 필기 습관으로 돌아가는 거 알지?\n지금 바로 입 열어서 <strong>3문항 무료 실전 테스트</strong>까지 해보고 후기 남기면 <strong>스벅 커피 100%</strong>도 챙길 수 있어!",
+          note: "",
+          type: "done"
+        };
+      }
+
+      function parseRichSegments(raw) {
+        var segments = [];
+        var re = /<strong>([\s\S]*?)<\/strong>/g;
+        var lastIdx = 0;
+        var m;
+        while ((m = re.exec(raw)) !== null) {
+          if (m.index > lastIdx) {
+            segments.push({ bold: false, text: raw.slice(lastIdx, m.index) });
+          }
+          if (m[1]) {
+            segments.push({ bold: true, text: m[1] });
+          }
+          lastIdx = m.index + m[0].length;
+        }
+        if (lastIdx < raw.length) {
+          segments.push({ bold: false, text: raw.slice(lastIdx) });
+        }
+        return segments;
+      }
+
+      function renderRichFull(container, raw) {
+        container.textContent = "";
+        var segs = parseRichSegments(raw);
+        segs.forEach(function (seg) {
+          if (seg.bold) {
+            var st = document.createElement("strong");
+            st.className = "dialogue-bold";
+            st.textContent = seg.text;
+            container.appendChild(st);
+          } else {
+            container.appendChild(document.createTextNode(seg.text));
+          }
+        });
+      }
+
+      function stopTimers() {
+        if (typingTimer) {
+          clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+        if (autoAdvanceTimer) {
+          clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+        if (builderTimer) {
+          clearInterval(builderTimer);
+          builderTimer = null;
+        }
+      }
+
+      function revealControls(noteText) {
+        if (noteText) {
+          dialogueNote.textContent = noteText;
+          dialogueNote.classList.add("show");
+        }
+        actionArea.classList.add("show");
+        navBar.classList.add("show");
+      }
+
+      function finishTypingImmediately(noteText) {
+        if (typingDone) return;
+        if (typingTimer) {
+          clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+        typingDone = true;
+        renderRichFull(dialogueText, currentFullText);
+        revealControls(noteText);
+      }
+
+      function startTyping(text, noteText) {
+        if (typingTimer) {
+          clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+        currentFullText = text;
+        typingDone = false;
+        dialogueText.textContent = "";
+        dialogueNote.textContent = "";
+        dialogueNote.classList.remove("show");
+        actionArea.classList.remove("show");
+        navBar.classList.remove("show");
+
+        var cursorEl = document.createElement("span");
+        cursorEl.className = "typing-cursor";
+        dialogueText.appendChild(cursorEl);
+
+        var segs = parseRichSegments(text);
+        var segIdx = 0;
+        var charIdx = 0;
+        var activeTextNode = null;
+
+        function ensureNode() {
+          if (activeTextNode) return;
+          var seg = segs[segIdx];
+          if (seg.bold) {
+            var st = document.createElement("strong");
+            st.className = "dialogue-bold";
+            activeTextNode = document.createTextNode("");
+            st.appendChild(activeTextNode);
+            dialogueText.insertBefore(st, cursorEl);
+          } else {
+            activeTextNode = document.createTextNode("");
+            dialogueText.insertBefore(activeTextNode, cursorEl);
+          }
+        }
+
+        function tick() {
+          while (segIdx < segs.length && charIdx >= segs[segIdx].text.length) {
+            segIdx += 1;
+            charIdx = 0;
+            activeTextNode = null;
+          }
+          if (segIdx >= segs.length) {
+            typingDone = true;
+            if (cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
+            revealControls(noteText);
+            return;
+          }
+          ensureNode();
+          var ch = segs[segIdx].text.charAt(charIdx);
+          activeTextNode.nodeValue += ch;
+          charIdx += 1;
+
+          var delay = 20;
+          if (ch === "\n") delay = 110;
+          else if (ch === "." || ch === "!" || ch === "?" || ch === "~") delay = 95;
+          else if (ch === ",") delay = 55;
+
+          typingTimer = setTimeout(tick, delay);
+        }
+
+        typingTimer = setTimeout(tick, 70);
+      }
+
+      function updateNavButtons(cfg) {
+        if (state.history.length === 0) {
+          btnPrev.classList.add("is-hidden");
+        } else {
+          btnPrev.classList.remove("is-hidden");
+        }
+
+        if (cfg.type === "done" || cfg.type === "builder") {
+          btnNext.classList.add("is-hidden");
+          btnNext.disabled = true;
+          return;
+        }
+
+        btnNext.classList.remove("is-hidden");
+        if (cfg.type === "choices") {
+          btnNext.disabled = state[cfg.field] === null || state[cfg.field] === undefined;
+        } else {
+          btnNext.disabled = false;
+        }
+      }
+
+      function renderChoices(cfg) {
+        var wrap = document.createElement("div");
+        wrap.className = "choice-list";
+        cfg.options.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-pill";
+          if (state[cfg.field] === opt.value) {
+            btn.classList.add("selected");
+          }
+          btn.innerHTML = CHECK_SVG + "<span>" + opt.label + "</span>";
+          btn.addEventListener("click", function () {
+            stopTimers();
+            state[cfg.field] = opt.value;
+            var siblings = wrap.querySelectorAll(".choice-pill");
+            for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove("selected");
+            btn.classList.add("selected");
+            btnNext.disabled = false;
+            autoAdvanceTimer = setTimeout(function () {
+              goStep(opt.next, true);
+            }, 220);
+          });
+          wrap.appendChild(btn);
+        });
+        actionArea.appendChild(wrap);
+      }
+
+      function renderProof(cfg) {
+        var wrap = document.createElement("div");
+        wrap.innerHTML =
+          '<div class="proof-stack">' +
+            '<div class="proof-card"><span class="proof-quote">인강 0분이라 첫날부터 바로 영어로 입이 트여요</span><span class="proof-tag">IM1에서 IH</span></div>' +
+            '<div class="proof-card"><span class="proof-quote">통암기 없이 내 일상 경험으로 60초가 자연스럽게 이어져요</span><span class="proof-tag">2주 졸업</span></div>' +
+            '<div class="proof-card"><span class="proof-quote">시험장 나와서 처음으로 무조건 IH 이상이다 확신했어요</span><span class="proof-tag">AL 달성</span></div>' +
+          '</div>';
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "primary-pill";
+        btn.textContent = "내 말문 브레이크 진단 계속하기";
+        btn.addEventListener("click", function () {
+          goStep(cfg.next, true);
+        });
+        wrap.appendChild(btn);
+        actionArea.appendChild(wrap);
+      }
+
+      function renderGauge(cfg) {
+        var wrap = document.createElement("div");
+        wrap.className = "gauge-wrap";
+
+        var row = document.createElement("div");
+        row.className = "gauge-selected-row";
+        row.innerHTML = '<span class="gauge-label">현재 목표 등급</span><span class="gauge-value" id="gaugeVal">' + getGrade() + "</span>";
+        wrap.appendChild(row);
+
+        var ptrLayer = document.createElement("div");
+        ptrLayer.className = "gauge-pointer-layer";
+        var ptr = document.createElement("div");
+        ptr.className = "gauge-pointer";
+        ptr.innerHTML = POINTER_SVG;
+        ptrLayer.appendChild(ptr);
+        wrap.appendChild(ptrLayer);
+
+        var bar = document.createElement("div");
+        bar.className = "gauge-bar";
+        bar.setAttribute("role", "slider");
+        bar.setAttribute("aria-label", "오픽 목표 등급 선택");
+
+        var labels = document.createElement("div");
+        labels.className = "gauge-labels";
+
+        var segEls = [];
+        var lblEls = [];
+
+        GRADES.forEach(function (gr, i) {
+          var seg = document.createElement("button");
+          seg.type = "button";
+          seg.className = "gauge-seg";
+          seg.setAttribute("aria-label", gr + " 선택");
+          seg.addEventListener("click", function () { setGradeIdx(i); });
+          bar.appendChild(seg);
+          segEls.push(seg);
+
+          var lbl = document.createElement("button");
+          lbl.type = "button";
+          lbl.className = "gauge-lbl";
+          lbl.textContent = gr;
+          lbl.addEventListener("click", function () { setGradeIdx(i); });
+          labels.appendChild(lbl);
+          lblEls.push(lbl);
+        });
+
+        wrap.appendChild(bar);
+        wrap.appendChild(labels);
+
+        var hint = document.createElement("p");
+        hint.className = "gauge-hint";
+        hint.textContent = "*좌우로 슬라이드 하여 목표 등급을 선택해주세요";
+        wrap.appendChild(hint);
+
+        var confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = "primary-pill";
+        confirmBtn.addEventListener("click", function () {
+          goStep(cfg.next, true);
+        });
+        wrap.appendChild(confirmBtn);
+
+        function syncGauge() {
+          var idx = state.gradeIdx;
+          var pct = ((idx + 0.5) / GRADES.length) * 100;
+          ptr.style.left = pct.toFixed(2) + "%";
+          row.querySelector("#gaugeVal").textContent = GRADES[idx];
+          confirmBtn.textContent = GRADES[idx] + " 목표로 계속하기";
+          for (var i = 0; i < GRADES.length; i++) {
+            segEls[i].classList.toggle("active", i <= idx);
+            lblEls[i].classList.toggle("active", i <= idx);
+            lblEls[i].classList.toggle("current", i === idx);
+          }
+        }
+
+        function setGradeIdx(i) {
+          state.gradeIdx = Math.max(0, Math.min(GRADES.length - 1, i));
+          syncGauge();
+        }
+
+        function idxFromClientX(clientX) {
+          var rect = bar.getBoundingClientRect();
+          if (!rect.width) return state.gradeIdx;
+          var ratio = (clientX - rect.left) / rect.width;
+          return Math.floor(Math.max(0, Math.min(0.9999, ratio)) * GRADES.length);
+        }
+
+        var dragging = false;
+        bar.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+          setGradeIdx(idxFromClientX(ev.clientX));
+        });
+        bar.addEventListener("pointermove", function (ev) {
+          if (!dragging) return;
+          setGradeIdx(idxFromClientX(ev.clientX));
+        });
+        bar.addEventListener("pointerup", function () { dragging = false; });
+        bar.addEventListener("pointercancel", function () { dragging = false; });
+
+        syncGauge();
+        actionArea.appendChild(wrap);
+      }
+
+      function renderProfile(cfg) {
+        var g = getGrade();
+        var wrap = document.createElement("div");
+        wrap.innerHTML =
+          '<div class="profile-card">' +
+            '<div class="profile-head">' +
+              '<span class="profile-title">내 말문 돌파 준비도</span>' +
+              '<span class="profile-pill">상위 12% 잠재력</span>' +
+            '</div>' +
+            '<div class="readiness-track"><span class="readiness-dot"></span></div>' +
+            '<div class="readiness-scale"><span>낮음</span><span>보통</span><span>충분</span><span>매우 높음</span></div>' +
+            '<div class="curve-grid">' +
+              '<div class="curve-col"><div class="curve-bar" style="height:20px;background:#E5E7EB;"></div><span class="curve-lbl">지금</span></div>' +
+              '<div class="curve-col"><div class="curve-bar" style="height:34px;background:#B7A7DC;"></div><span class="curve-lbl">Day 4</span></div>' +
+              '<div class="curve-col"><div class="curve-bar" style="height:50px;background:#6E52AE;"></div><span class="curve-lbl">Day 9</span></div>' +
+              '<div class="curve-col"><div class="curve-bar" style="height:64px;background:#98D84E;"></div><span class="curve-lbl">Day 14 (' + g + ')</span></div>' +
+            '</div>' +
+            '<div class="meta-pair">' +
+              '<div class="meta-item"><small>감지된 브레이크</small><strong>' + getBrakeLabel() + '</strong></div>' +
+              '<div class="meta-item"><small>핵심 처방 훈련</small><strong>' + getFixLabel() + '</strong></div>' +
+            '</div>' +
+          '</div>';
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "primary-pill";
+        btn.textContent = "14일 처방전 · 무료 PDF 맞춤 조립하기";
+        btn.addEventListener("click", function () {
+          goStep(cfg.next, true);
+        });
+        wrap.appendChild(btn);
+        actionArea.appendChild(wrap);
+      }
+
+      function renderBuilder(cfg) {
+        var bonusTitle = state.role === "worker"
+          ? "직장인 만능템플릿 외에 '비즈니스 실무회화 대본' PDF도 무료로 함께 넣어줄까?"
+          : "취준생 만능템플릿 외에 '영어면접 실전 대본' PDF도 무료로 함께 넣어줄까?";
+
+        var card = document.createElement("div");
+        card.className = "builder-card";
+        card.innerHTML =
+          '<div>' +
+            '<div class="b-row-head"><span>1. 말문 브레이크 해제 루틴 설계</span><span class="b-row-pct" id="bp1">0%</span></div>' +
+            '<div class="b-track"><div class="b-fill" id="bf1"></div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="b-row-head"><span>2. ' + getGrade() + ' 맞춤 만능 공식 · 시제 매핑</span><span class="b-row-pct" id="bp2">0%</span></div>' +
+            '<div class="b-track"><div class="b-fill" id="bf2"></div></div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="b-row-head"><span>3. 맞춤 무료 PDF 자료집 패키징</span><span class="b-row-pct" id="bp3">0%</span></div>' +
+            '<div class="b-track"><div class="b-fill" id="bf3"></div></div>' +
+          '</div>' +
+          '<div class="micro-ask" id="microAsk">' +
+            '<p class="micro-q">' + bonusTitle + '</p>' +
+            '<div class="micro-btns">' +
+              '<button type="button" class="micro-btn sub" id="microNo">템플릿 1종만</button>' +
+              '<button type="button" class="micro-btn main" id="microYes">응, 2종 다 넣어줘!</button>' +
+            '</div>' +
+          '</div>';
+
+        actionArea.appendChild(card);
+
+        var p1 = 0, p2 = 0, p3 = 0, pausedForAsk = false, askResolved = false;
+        var bf1 = card.querySelector("#bf1"), bp1 = card.querySelector("#bp1");
+        var bf2 = card.querySelector("#bf2"), bp2 = card.querySelector("#bp2");
+        var bf3 = card.querySelector("#bf3"), bp3 = card.querySelector("#bp3");
+        var microAsk = card.querySelector("#microAsk");
+
+        function syncBars() {
+          bf1.style.width = p1 + "%"; bp1.textContent = p1 + "%";
+          bf2.style.width = p2 + "%"; bp2.textContent = p2 + "%";
+          bf3.style.width = p3 + "%"; bp3.textContent = p3 + "%";
+          if (p1 >= 100) bf1.classList.add("done");
+          if (p2 >= 100) bf2.classList.add("done");
+          if (p3 >= 100) bf3.classList.add("done");
+        }
+
+        function chooseBonus(val) {
+          state.bonus = val;
+          askResolved = true;
+          pausedForAsk = false;
+          microAsk.classList.remove("open");
+        }
+
+        card.querySelector("#microNo").addEventListener("click", function () { chooseBonus(false); });
+        card.querySelector("#microYes").addEventListener("click", function () { chooseBonus(true); });
+
+        builderTimer = setInterval(function () {
+          if (pausedForAsk) return;
+          if (p1 < 100) {
+            p1 = Math.min(100, p1 + 14);
+          } else if (p2 < 100) {
+            p2 = Math.min(100, p2 + 14);
+          } else if (p3 < 56 && !askResolved) {
+            p3 = Math.min(56, p3 + 14);
+            if (p3 >= 56) {
+              pausedForAsk = true;
+              finishTypingImmediately("");
+              microAsk.classList.add("open");
+            }
+          } else if (p3 < 100) {
+            p3 = Math.min(100, p3 + 15);
+          }
+          syncBars();
+          if (p1 >= 100 && p2 >= 100 && p3 >= 100) {
+            clearInterval(builderTimer);
+            builderTimer = null;
+            autoAdvanceTimer = setTimeout(function () {
+              goStep(cfg.next, true);
+            }, 340);
+          }
+        }, 120);
+      }
+
+      function mapExpForApi() {
+        return state.pastTry === "first_try" ? "first" : "exp";
+      }
+
+      function submitEmailForm(nextStep) {
+        if (state.submitting) return;
+        var inputEl = document.getElementById("leadEmail");
+        var checkEl = document.getElementById("leadConsent");
+        var errEl = document.getElementById("leadErr");
+        var submitBtn = document.getElementById("leadSubmitBtn");
+        if (!inputEl || !checkEl || !errEl) return;
+
+        var val = String(inputEl.value || "").trim();
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!emailOk) {
+          errEl.textContent = "올바른 이메일 주소를 입력해 주세요.";
+          inputEl.focus();
+          return;
+        }
+        if (!checkEl.checked) {
+          errEl.textContent = "PDF 발송을 위해 필수 동의에 체크해 주세요.";
+          return;
+        }
+
+        errEl.textContent = "";
+        state.email = val;
+        state.consent = true;
+
+        var utmNote = (window.location.search || "") + (window.location.search ? "&" : "?") + "funnel=psych14d&daily=" + encodeURIComponent(state.dailyMin || "");
+        var payload = {
+          role: state.role || "student",
+          exp: mapExpForApi(),
+          pain: state.brakePoint || "first_word",
+          slip: state.pastTry || "app_lecture",
+          target_grade: getGrade(),
+          include_bonus_pdf: state.bonus === true,
+          email: val,
+          consent: true,
+          target_date: getTargetDateLabel(),
+          submitted_at: new Date().toISOString(),
+          utm: utmNote
+        };
+        try {
+          localStorage.setItem("ocan_pdf_lead_v1", JSON.stringify(payload));
+        } catch (e) {}
+
+        state.submitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "맞춤 처방 · PDF 발송 중...";
+        }
+
+        fetch(PDF_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (resp) {
+            return resp.json().catch(function () { return { ok: false }; }).then(function (json) {
+              return { status: resp.status, ok: resp.ok && json && json.ok === true, data: json || {} };
+            });
+          })
+          .then(function (res) {
+            state.submitting = false;
+            if (!res.ok) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "맞춤 무료 PDF 메일로 받기";
+              }
+              errEl.textContent = (res.data && res.data.error) || "메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+              return;
+            }
+            try {
+              if (typeof window.fbq === "function") {
+                var metaOpts = res.data.lead_id ? { eventID: String(res.data.lead_id) } : undefined;
+                window.fbq("track", "Lead", {
+                  content_name: "psych_" + payload.role + "_" + payload.target_grade,
+                  content_category: payload.include_bonus_pdf ? "psych_template_plus_bonus" : "psych_template_only"
+                }, metaOpts);
+              }
+            } catch (e) {}
+            goStep(nextStep, true);
+          })
+          .catch(function () {
+            state.submitting = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "맞춤 무료 PDF 메일로 받기";
+            }
+            errEl.textContent = "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+          });
+      }
+
+      function renderEmail(cfg) {
+        var form = document.createElement("form");
+        form.className = "email-form";
+        form.noValidate = true;
+
+        form.innerHTML =
+          '<label class="email-entry" for="leadEmail">' +
+            '<span class="email-flabel">이메일</span>' +
+            '<input class="email-pill-input" id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="example@naver.com" value="' + (state.email || "").replace(/"/g, "&quot;") + '" />' +
+          '</label>' +
+          '<div class="consent-row">' +
+            '<label style="display:flex;align-items:flex-start;gap:8px;flex:1;cursor:pointer;">' +
+              '<input class="consent-check" id="leadConsent" type="checkbox" ' + (state.consent ? "checked" : "") + ' />' +
+              '<span class="circle-box" aria-hidden="true">' + WHITE_CHECK_SVG + '</span>' +
+              '<span class="consent-text">[필수] 맞춤 처방 PDF 발송 및 오픽 학습 혜택 안내를 위한 이메일 수집 · 이용 동의</span>' +
+            '</label>' +
+            '<button type="button" class="consent-toggle" id="consentToggle">보기</button>' +
+          '</div>' +
+          '<p class="consent-detail' + (state.consentOpen ? " open" : "") + '" id="consentDetail">수집 항목: 이메일 주소 · 목적: 맞춤 무료 PDF 발송 및 오캔스픽 학습·할인 안내 · 보유 기간: 수신 거부 또는 파기 요청 시 즉시 삭제</p>' +
+          '<p class="form-err" id="leadErr" role="alert"></p>' +
+          '<button type="submit" class="primary-pill" id="leadSubmitBtn">맞춤 무료 PDF 메일로 받기</button>';
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          submitEmailForm(cfg.next);
+        });
+
+        var toggleBtn = form.querySelector("#consentToggle");
+        var detailEl = form.querySelector("#consentDetail");
+        toggleBtn.addEventListener("click", function () {
+          state.consentOpen = !state.consentOpen;
+          detailEl.classList.toggle("open", state.consentOpen);
+          toggleBtn.textContent = state.consentOpen ? "닫기" : "보기";
+        });
+
+        actionArea.appendChild(form);
+      }
+
+      function renderDone() {
+        var wrap = document.createElement("div");
+        wrap.className = "choice-list";
+
+        var testBtn = document.createElement("button");
+        testBtn.type = "button";
+        testBtn.className = "primary-pill";
+        testBtn.style.marginTop = "0";
+        testBtn.textContent = "여기서 바로 3문항 실전 말하기 테스트하기";
+        testBtn.addEventListener("click", function () {
+          window.location.href = buildTestUrl();
+        });
+        wrap.appendChild(testBtn);
+
+        var homeBtn = document.createElement("button");
+        homeBtn.type = "button";
+        homeBtn.className = "choice-pill";
+        homeBtn.textContent = "오캔스픽 14일 본과정 보러가기";
+        homeBtn.addEventListener("click", function () {
+          window.location.href = buildHomeUrl();
+        });
+        wrap.appendChild(homeBtn);
+
+        actionArea.appendChild(wrap);
+      }
+
+      function renderStep() {
+        var cfg = getStepConfig(state.step);
+        progressFill.style.width = getProgressPct(state.step) + "%";
+        stepBadge.textContent = getBadgeLabel(state.step);
+        heroStage.classList.toggle("is-smile", state.step === "p12");
+        actionArea.innerHTML = "";
+
+        if (cfg.type === "choices") renderChoices(cfg);
+        else if (cfg.type === "proof") renderProof(cfg);
+        else if (cfg.type === "gauge") renderGauge(cfg);
+        else if (cfg.type === "profile") renderProfile(cfg);
+        else if (cfg.type === "builder") renderBuilder(cfg);
+        else if (cfg.type === "email") renderEmail(cfg);
+        else renderDone();
+
+        updateNavButtons(cfg);
+        startTyping(cfg.text, cfg.note);
+      }
+
+      function goStep(nextStep, pushHistory) {
+        stopTimers();
+        if (pushHistory && state.step !== nextStep) {
+          state.history.push(state.step);
+        }
+        state.step = nextStep;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      dialogueBox.addEventListener("click", function () {
+        var cfg = getStepConfig(state.step);
+        finishTypingImmediately(cfg.note);
+      });
+
+      btnPrev.addEventListener("click", function () {
+        if (!state.history.length) return;
+        var prev = state.history.pop();
+        goStep(prev, false);
+      });
+
+      btnNext.addEventListener("click", function () {
+        var cfg = getStepConfig(state.step);
+        if (!typingDone) {
+          finishTypingImmediately(cfg.note);
+          return;
+        }
+        if (cfg.type === "choices") {
+          var chosen = state[cfg.field];
+          var hit = cfg.options.find(function (o) { return o.value === chosen; });
+          if (hit) goStep(hit.next, true);
+        } else if (cfg.type === "proof" || cfg.type === "gauge" || cfg.type === "profile") {
+          goStep(cfg.next, true);
+        } else if (cfg.type === "email") {
+          submitEmailForm(cfg.next);
+        }
+      });
+
+      renderStep();
+    })();
+  </script>
+</body>
+</html>

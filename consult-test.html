@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>오달이 무료 3문항 실전 스피킹 테스트 | OCansPic.</title>
+  <meta name="description" content="앱 설치나 로그인 없이 바로 영어로 3문항을 말해보고, 내 현재 오픽 예상 등급과 약점 보완 무료 PDF 2종을 받아보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오캔스픽" />
+  <meta property="og:title" content="오달이 무료 3문항 실전 스피킹 테스트 | OCansPic." />
+  <meta property="og:description" content="홈페이지 공식 3문항을 지금 바로 말해보면 오달이가 실시간 음성 파형으로 예상 등급을 즉시 측정해 드립니다." />
+  <meta property="og:url" content="https://www.ocanspic.com/consult-test" />
+  <meta property="og:image" content="https://www.ocanspic.com/og.png?v=2" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preload" as="image" href="/img/odari-office-anim.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/consult-logo.png" />
+  <script src="config.js"></script>
+  <script src="tracker.js"></script>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #F4F5F7;
+      color: #181A20;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      letter-spacing: inherit;
+    }
+
+    .page-shell {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(24, 26, 32, 0.06);
+      z-index: 20;
+    }
+    .progress-fill {
+      height: 3px;
+      width: 14%;
+      background: linear-gradient(90deg, #6E52AE 0%, #98D84E 100%);
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 356px;
+      background: #F6EFE6;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hero-stage img.odari-anim,
+    .hero-stage img.odari-smile {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      transform: scale(1.15);
+      transform-origin: 50% 34%;
+      image-rendering: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .hero-stage img.odari-smile {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-stage.is-smile img.odari-smile {
+      opacity: 1;
+    }
+    .hero-stage.is-smile img.odari-anim {
+      visibility: hidden;
+    }
+    .brand-logo-wrap {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-logo-wrap img {
+      height: 15px;
+      width: auto;
+      display: block;
+    }
+    .step-badge {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 15;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.86);
+      color: #20213B;
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+    .hero-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 132px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.16) 20%,
+        rgba(255, 255, 255, 0.44) 42%,
+        rgba(255, 255, 255, 0.76) 64%,
+        rgba(255, 255, 255, 0.95) 84%,
+        #FFFFFF 100%
+      );
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 20px 14px 20px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .dialogue-wrap {
+      margin-top: 10px;
+      position: relative;
+      z-index: 8;
+      margin-bottom: 12px;
+    }
+    .speech-bubble {
+      background: #FFFFFF;
+      border: 1px solid #E8E8EC;
+      border-radius: 18px;
+      border-top-left-radius: 8px;
+      box-shadow: 0 2px 10px rgba(20, 22, 32, 0.06);
+      padding: 13px 18px;
+      min-height: 62px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dialogue-text {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      color: #1F1F1F;
+      letter-spacing: -0.25px;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+    .dialogue-text strong.dialogue-bold {
+      font-weight: 800;
+      color: #181A20;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 15px;
+      background: #6E52AE;
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: caretBlink 780ms steps(2, start) infinite;
+    }
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .dialogue-note {
+      margin-top: 7px;
+      padding-left: 4px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 700;
+      color: #6E52AE;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dialogue-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .action-area {
+      margin-top: auto;
+      padding-top: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .action-area.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice-pill {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 9999px;
+      border: 0;
+      background: #F3F4F7;
+      color: #1E2038;
+      font-size: 15px;
+      line-height: 21px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 140ms ease;
+    }
+    .choice-pill:hover {
+      background: #E8EAF0;
+    }
+    .choice-pill:active {
+      transform: scale(0.985);
+    }
+    .choice-pill.selected {
+      background: #20213B;
+      color: #FFFFFF;
+    }
+    .choice-pill .chk-ic {
+      display: none;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .choice-pill.selected .chk-ic {
+      display: block;
+    }
+
+    /* 9단계 ACTFL 목표 등급 게이지 */
+    .gauge-wrap {
+      padding: 4px 0 4px 0;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .gauge-selected-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .gauge-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B7280;
+    }
+    .gauge-value {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 800;
+      color: #20213B;
+      letter-spacing: -0.6px;
+    }
+    .gauge-pointer-layer {
+      position: relative;
+      height: 16px;
+      width: 100%;
+    }
+    .gauge-pointer {
+      position: absolute;
+      top: 0;
+      left: 83.33%;
+      transform: translateX(-50%);
+      transition: left 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-bar {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      cursor: pointer;
+    }
+    .gauge-seg {
+      height: 18px;
+      background: #E4E7EE;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: background 180ms ease;
+    }
+    .gauge-seg:first-child {
+      border-radius: 9999px 0 0 9999px;
+    }
+    .gauge-seg:last-child {
+      border-radius: 0 9999px 9999px 0;
+    }
+    .gauge-seg.active {
+      background: #20213B;
+    }
+    .gauge-labels {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      margin-top: 6px;
+    }
+    .gauge-lbl {
+      text-align: center;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: #9CA3AF;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 180ms ease;
+    }
+    .gauge-lbl.active {
+      color: #20213B;
+    }
+    .gauge-lbl.current {
+      color: #6E52AE;
+      font-weight: 800;
+    }
+    .gauge-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 600;
+      color: #6E52AE;
+      text-align: left;
+    }
+
+    /* 실전 3문항 음성 테스트 카드 + 오캔스픽 공식 실크 파형 (#qzWvc) */
+    .test-stage-card {
+      background: #FFFFFF;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 3px 16px rgba(20, 22, 32, 0.07);
+      padding: 14px 15px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .audio-pill {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      border: 0;
+      background: #F3F4F7;
+      color: #20213B;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .audio-pill.playing {
+      background: #20213B;
+      color: #FFFFFF;
+    }
+    .script-toggle-btn {
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .q-script-drawer {
+      display: none;
+      padding: 8px 2px 4px 2px;
+      border-bottom: 1px solid #F1F3F7;
+    }
+    .q-script-drawer.open {
+      display: block;
+    }
+    .q-script-en {
+      font-size: 13px;
+      line-height: 19px;
+      font-weight: 600;
+      color: #181A20;
+    }
+    .q-script-ko {
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 500;
+      color: #6B7280;
+      margin-top: 4px;
+    }
+
+    .silk-wave-wrap {
+      position: relative;
+      width: 100%;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .silk-wave-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .rec-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 0 2px;
+    }
+    .rec-status-txt {
+      font-weight: 700;
+      color: #6B7280;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rec-status-txt.live {
+      color: #6E52AE;
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      display: inline-block;
+    }
+    .rec-status-txt.live .rec-dot {
+      background: #6E52AE;
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+    .rec-timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: #20213B;
+    }
+
+    .mic-main-pill {
+      width: 100%;
+      height: 48px;
+      border-radius: 9999px;
+      border: 0;
+      background: #20213B;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 180ms ease, transform 140ms ease, opacity 180ms ease;
+    }
+    .mic-main-pill.recording {
+      background: #6E52AE;
+    }
+    .mic-main-pill:active {
+      transform: scale(0.985);
+    }
+    .mic-main-pill:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .quiet-fallback-toggle {
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      align-self: center;
+      padding: 2px 4px;
+    }
+    .text-fallback-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .text-fallback-box.open {
+      display: flex;
+    }
+    .text-ans-input {
+      width: 100%;
+      min-height: 66px;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 20px;
+      color: #181A20;
+      resize: none;
+      outline: none;
+    }
+    .text-ans-input:focus {
+      border-color: #20213B;
+    }
+    .stt-err-msg {
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 600;
+      color: #DC2626;
+      text-align: center;
+    }
+    .stt-err-msg:empty {
+      display: none;
+    }
+
+    /* 3문항 실전 채점 리포트 카드 */
+    .result-card {
+      background: #FFFFFF;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 3px 16px rgba(20, 22, 32, 0.07);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .res-grade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F1F3F7;
+    }
+    .res-col small {
+      display: block;
+      font-size: 11.5px;
+      line-height: 15px;
+      font-weight: 700;
+      color: #6B7280;
+    }
+    .res-now {
+      font-size: 28px;
+      line-height: 32px;
+      font-weight: 900;
+      color: #6E52AE;
+      letter-spacing: -0.7px;
+      margin-top: 2px;
+    }
+    .res-target {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 800;
+      color: #20213B;
+      text-align: right;
+      margin-top: 2px;
+    }
+    .metric-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .m-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #ECEEF3;
+      overflow: hidden;
+    }
+    .m-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #20213B 0%, #6E52AE 100%);
+    }
+    .q-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F3F7;
+      font-size: 12px;
+      line-height: 17px;
+      color: #4B5563;
+    }
+    .q-mini-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .q-mini-row strong {
+      color: #181A20;
+      font-weight: 700;
+    }
+
+    .primary-pill {
+      width: 100%;
+      height: 50px;
+      margin-top: 10px;
+      border-radius: 9999px;
+      border: 0;
+      background: #20213B;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 180ms ease, transform 140ms ease, opacity 180ms ease;
+    }
+    .primary-pill:hover {
+      background: #15162B;
+    }
+    .primary-pill:active {
+      transform: scale(0.985);
+    }
+    .primary-pill:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .email-entry {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .email-flabel {
+      position: absolute;
+      top: 7px;
+      left: 22px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 700;
+      color: #6B7280;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .email-pill-input {
+      width: 100%;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      padding: 20px 22px 6px 22px;
+      font-size: 15px;
+      line-height: 22px;
+      color: #181A20;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .email-pill-input::placeholder {
+      color: #9CA3AF;
+    }
+    .email-pill-input:focus {
+      border-color: #20213B;
+      box-shadow: 0 0 0 3px rgba(32, 33, 59, 0.10);
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 2px 4px 0 4px;
+      user-select: none;
+    }
+    .consent-check {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .circle-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid #9CA3AF;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .consent-check:checked + .circle-box {
+      background: #20213B;
+      border-color: #20213B;
+    }
+    .circle-box svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .consent-check:checked + .circle-box svg {
+      opacity: 1;
+    }
+    .consent-text {
+      font-size: 12px;
+      line-height: 18px;
+      color: #374151;
+      font-weight: 500;
+      flex: 1;
+    }
+    .consent-toggle {
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 0 2px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .consent-detail {
+      display: none;
+      padding: 4px 4px 0 30px;
+      font-size: 11px;
+      line-height: 16px;
+      color: #6B7280;
+    }
+    .consent-detail.open {
+      display: block;
+    }
+    .form-err {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #DC2626;
+      padding-left: 16px;
+      margin: 0;
+    }
+    .form-err:empty {
+      display: none;
+    }
+    .email-form .primary-pill {
+      height: 48px;
+      margin-top: 2px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 20px 14px 20px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nav-txt-btn {
+      border: 0;
+      background: transparent;
+      color: #181A20;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: opacity 160ms ease;
+    }
+    .nav-txt-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .nav-txt-btn.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (min-width: 521px) {
+      .page-shell {
+        padding: 28px 16px 40px 16px;
+        align-items: center;
+      }
+      .frame {
+        min-height: 760px;
+        height: auto;
+        box-shadow: 0 12px 36px rgba(17, 24, 39, 0.08), 0 0 1px rgba(17, 24, 39, 0.06);
+      }
+      .hero-stage {
+        height: 392px;
+      }
+      .hero-fade {
+        height: 140px;
+      }
+      .nav-bar {
+        padding: 10px 20px 22px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stage {
+        height: 292px;
+      }
+      .hero-fade {
+        height: 112px;
+      }
+      .content {
+        padding: 0 18px 12px 18px;
+      }
+      .nav-bar {
+        padding: 6px 18px 14px 18px;
+      }
+    }
+
+    @media (max-height: 720px) {
+      .hero-stage {
+        height: 228px;
+      }
+      .hero-fade {
+        height: 88px;
+      }
+      .dialogue-wrap {
+        margin-top: 6px;
+        margin-bottom: 8px;
+      }
+      .speech-bubble {
+        padding: 10px 15px;
+        min-height: 52px;
+      }
+      .dialogue-text {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .silk-wave-wrap {
+        height: 62px;
+      }
+      .action-area {
+        padding-top: 4px;
+      }
+      .choice-list {
+        gap: 8px;
+      }
+      .choice-pill {
+        min-height: 44px;
+        padding: 9px 16px;
+        font-size: 14px;
+      }
+      .primary-pill, .mic-main-pill {
+        height: 45px;
+      }
+      .nav-bar {
+        padding: 4px 18px 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="frame" id="appFrame">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <section class="hero-stage" id="heroStage" aria-label="오피스에서 노트북을 두드리는 오달이">
+        <a class="brand-logo-wrap" id="logoHome" href="https://www.ocanspic.com/" target="_blank" rel="noopener" aria-label="오캔스픽 공식 홈페이지">
+          <img src="/img/consult-logo.png" alt="OCansPic" />
+        </a>
+        <span class="step-badge" id="stepBadge">실전 3문항 진단</span>
+        <img class="odari-anim" src="/img/odari-office-anim.webp" alt="오달이 상담 중" />
+        <img class="odari-smile" src="/img/odari-office-smile.webp" alt="오달이 미소" />
+        <div class="hero-fade" aria-hidden="true"></div>
+      </section>
+
+      <section class="content">
+        <div class="dialogue-wrap">
+          <div class="speech-bubble" id="dialogueBox" title="탭하면 문장이 바로 표시됩니다">
+            <p class="dialogue-text" id="dialogueText"></p>
+          </div>
+          <p class="dialogue-note" id="dialogueNote"></p>
+        </div>
+
+        <div class="action-area" id="actionArea"></div>
+      </section>
+
+      <nav class="nav-bar" id="navBar" aria-label="단계 이동">
+        <button type="button" class="nav-txt-btn is-hidden" id="btnPrev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="#181A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>이전</span>
+        </button>
+        <button type="button" class="nav-txt-btn" id="btnNext">
+          <span>다음</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" stroke="#181A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    /* ===== 1. 오캔스픽 공식 4겹 실크 파형 엔진 (69_quiz.js __silk 동일 적용) ===== */
+    (function () {
+      "use strict";
+      window.__qzLvl = 0;
+      window.__qzBands = null;
+      var fabrics = [
+        { color: "145,123,199", offset: 0,    width: 1,    alpha: .32, speed: 1.00, delay: 0,   attack: 11, release: 2.7, fold: 1.00, ripple: 1.00 },
+        { color: "177,153,196", offset: 1.35, width: .82,  alpha: .22, speed: .83,  delay: .07, attack: 9,  release: 2.2, fold: .85,  ripple: 1.25 },
+        { color: "119,154,200", offset: 2.65, width: .9,   alpha: .23, speed: 1.17, delay: .14, attack: 13, release: 3.1, fold: 1.15, ripple: .8 },
+        { color: "176,163,205", offset: 4.1,  width: 1.05, alpha: .23, speed: .94,  delay: .21, attack: 8,  release: 1.9, fold: .95,  ripple: 1.1 }
+      ];
+      fabrics.forEach(function (f) {
+        f.ph = f.offset; f.phSlow = f.offset * .6; f.phFast = f.offset * 1.3;
+        f.energy = .1; f.lo = 0; f.mi = 0; f.hi = 0; f.burst = 0;
+      });
+      var clock = 0;
+      function point(x, v, k, t, amp, w, h) {
+        var f = fabrics[k], e = f.energy, u = h / 270;
+        var envelope = Math.pow(Math.max(0, Math.sin(Math.PI * x)), .9 - .3 * Math.min(1, e));
+        var opening = Math.pow(.5 + .5 * Math.sin(clock * .73 + f.offset * .15), 2);
+        var driftL = (Math.sin(clock * .83) * 8 + Math.sin(clock * .41 + k * 1.7) * 3) * u;
+        var driftR = (Math.sin(clock * .69 + 1.8) * 9 + Math.sin(clock * .37 + k * 2.3 + 1) * 3) * u;
+        var separation = (k - 1.5) * 3.2 * opening * u * (1 + .5 * f.hi);
+        var leftY = h * .5 + driftL + separation, rightY = h * .5 + driftR - separation * .8;
+        var p = f.ph, ps = f.phSlow, pf = f.phFast;
+        var warp = 1 + .1 * Math.sin(ps * .5 + f.offset);
+        var cg = .55 + .75 * f.mi;
+        var center = cg * (.62 * Math.sin(x * 6.4 * warp - p) + .21 * Math.sin(x * 11.1 + p * .57 + f.offset) + .09 * Math.sin(x * 17 - p * 1.2))
+                   + f.lo * .55 * Math.sin(x * 2.7 - ps * .7 + f.offset * .5);
+        var twist = Math.sin(x * 7.6 * warp - p * .81 + f.offset * .68);
+        var fold = v * f.width * f.fold * (.55 * twist * (.7 + .6 * f.mi) + .22 * Math.sin(x * 12 + p * .65));
+        var curl = .19 * Math.sin(v * Math.PI) * Math.cos(x * 8.5 - p + f.offset);
+        var fl = (.045 + .17 * f.hi + .2 * f.burst) * f.ripple;
+        var flutter = fl * Math.sin(x * 18 - pf * 1.45 + v * 2) + fl * .45 * Math.sin(x * 27 + pf * 1.1 - v * 3 + f.offset);
+        var tipX = (k - 1.5) * 1.8 * opening;
+        var lim = h * .42, dy = envelope * amp * (center + fold + curl + flutter);
+        return [
+          w * .055 + x * w * .89 + (1 - x) * tipX - x * tipX * .7 + envelope * amp * .10 * Math.sin(x * 7 - p + v * 2),
+          leftY * (1 - x) + rightY * x + lim * Math.tanh(dy / lim)
+        ];
+      }
+      function surface(ctx, k, t, amp, w, h) {
+        var f = fabrics[k], bands = h < 160 ? 34 : 56, steps = h < 160 ? 68 : 96;
+        var g = ctx.createLinearGradient(w * .05, 0, w * .95, 0);
+        g.addColorStop(0, "rgba(" + f.color + ",0)");
+        g.addColorStop(.08, "rgba(" + f.color + ",.22)");
+        g.addColorStop(.32, "rgba(" + f.color + ",.85)");
+        g.addColorStop(.65, "rgba(" + f.color + ",1)");
+        g.addColorStop(.93, "rgba(" + f.color + ",.25)");
+        g.addColorStop(1, "rgba(" + f.color + ",0)");
+        ctx.fillStyle = g;
+        var boost = 62 / bands;
+        for (var j = 0; j < bands; j++) {
+          var v0 = -1 + 2 * j / bands, v1 = -1 + 2 * (j + 1.025) / bands, mid = (v0 + v1) / 2;
+          var softness = Math.pow(Math.max(0, 1 - mid * mid), .6), sheen = .7 + .3 * Math.cos(mid * 4 + f.phSlow * .5 + k);
+          ctx.globalAlpha = Math.min(1, f.alpha * softness * sheen * boost);
+          ctx.beginPath();
+          for (var i = 0; i <= steps; i++) {
+            var pt = point(i / steps, v0, k, t, amp, w, h);
+            i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
+          }
+          for (var i2 = steps; i2 >= 0; i2--) {
+            var qt = point(i2 / steps, v1, k, t, amp, w, h);
+            ctx.lineTo(qt[0], qt[1]);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      var hist = [], last = 0, cw = 0, ch = 0, lastC = null;
+      function bandsNow(lv) {
+        var b = window.__qzBands;
+        if (b && Date.now() - b.t < 350) return b;
+        return { lo: Math.min(1, lv * .8), mi: lv, hi: Math.min(1, lv * .45) };
+      }
+      function pickHist(now, delay) {
+        var want = now - delay * 1000, i = hist.length - 1;
+        while (i > 0 && hist[i].t > want) i--;
+        return hist[i] || { lv: .1, lo: 0, mi: 0, hi: 0 };
+      }
+      function step(now, dt, mute) {
+        var lvRaw = Math.max(.1, window.__qzLvl || 0), b = bandsNow(lvRaw);
+        hist.push({ t: now, lv: lvRaw, lo: b.lo * (mute ? 0 : 1), mi: b.mi * (mute ? 0 : 1), hi: b.hi * (mute ? 0 : 1) });
+        while (hist.length > 2 && hist[0].t < now - 600) hist.shift();
+        clock += dt * .7;
+        for (var k = 0; k < fabrics.length; k++) {
+          var f = fabrics[k], s = pickHist(now, f.delay);
+          var gain = function (cur, tgt, ar, rr) { return cur + (tgt - cur) * (1 - Math.exp(-dt * (tgt > cur ? ar : rr))); };
+          var prev = f.energy;
+          f.energy = gain(f.energy, s.lv, f.attack, f.release);
+          f.lo = gain(f.lo, s.lo, f.attack, f.release);
+          f.mi = gain(f.mi, s.mi, f.attack, f.release);
+          f.hi = gain(f.hi, s.hi * 1.15, f.attack, f.release);
+          f.burst = Math.max(f.burst * Math.exp(-dt * 4.6), Math.max(0, Math.min(1, (s.lv - prev) * 2.6)));
+          f.ph += dt * f.speed * (.48 + f.energy * .8);
+          f.phSlow += dt * f.speed * (.21 + f.lo * .5);
+          f.phFast += dt * f.speed * (.9 + f.hi * 1.6 + f.burst * 1.2);
+        }
+      }
+      function loop(now) {
+        var dt = Math.min((now - (last || now)) / 1000, .05);
+        last = now;
+        var c = document.getElementById("qzWvc");
+        if (c && c.offsetParent !== null) {
+          var r = c.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (c !== lastC || Math.abs(r.width - cw) > .5 || Math.abs(r.height - ch) > .5) {
+            lastC = c; cw = r.width; ch = r.height;
+            c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+          }
+          var cx = c.getContext("2d");
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          step(now, dt, !(window.__qzLvl > 0));
+          cx.clearRect(0, 0, cw, ch);
+          var base = ch * 1.32;
+          for (var k = 0; k < fabrics.length; k++) {
+            surface(cx, k, 0, base * (.075 + fabrics[k].energy * .21), cw, ch);
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* ===== 2. 오달이 3문항 실전 진단 퍼널 (홈페이지 동일 3문항 + transcribe v14 ad_diag + ACTFL 루브릭) ===== */
+    (function () {
+      var SUPABASE_URL = "https://foumovwrenrydfnutlpl.supabase.co";
+      var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvdW1vdndyZW5yeWRmbnV0bHBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkxMTU2NTQsImV4cCI6MjEwNDY5MTY1NH0.AJ89jl_v-PITF1I9pVm7uT7XjCHLUUKz_pTuQJwAMpQ";
+      var STT_API_URL = SUPABASE_URL + "/functions/v1/transcribe";
+      var PDF_API_URL = SUPABASE_URL + "/functions/v1/pdf-lead-send";
+
+      var GRADES = ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"];
+      var JOSA_I = { NL: true, NM: true, IL: true, IM1: true, AL: true };
+
+      /* 홈페이지 · 웹 무료 진단과 100% 동일한 공식 3문항 (30_engine.js mode === 'onboard') */
+      var QUESTIONS = [
+        {
+          idx: 0,
+          stepId: "q1",
+          badge: "문항 1 / 3 · 공간 묘사",
+          title: "1번 · 집 · 주거 환경 묘사",
+          type: "describe",
+          guideSec: 90,
+          audioSrc: "/audio/diag-q1.mp3",
+          hintWords: "apartment house rooms bedroom living room kitchen bathroom desk cozy spacious arranged",
+          en: "Let's talk about where you live. Can you describe your apartment or house? Tell me how many rooms it has, how it is arranged, and what each room is used for. Give me all the details.",
+          ko: "사는 곳에 대해 이야기해 봅시다. 아파트나 집을 설명해 주시겠어요? 방이 몇 개이고 어떻게 배치되어 있으며, 각 방은 무엇에 쓰이는지 최대한 자세히 말해 주세요.",
+          odariPrompt: "<strong>[문항 1/3 · 집 묘사]</strong> 질문 음성을 듣고 아래 마이크 버튼을 눌러 사는 집이나 방 구조를 편하게 영어로 말해봐! 막혀도 좋으니 아는 단어로 이어 말해봐~"
+        },
+        {
+          idx: 1,
+          stepId: "q2",
+          badge: "문항 2 / 3 · 돌발 과거경험",
+          title: "2번 · 대중교통 돌발 경험",
+          type: "past",
+          guideSec: 90,
+          audioSrc: "/audio/diag-q2.mp3",
+          hintWords: "transportation bus subway train late delayed wrong station problem happened took went finally",
+          en: "Tell me about a time you had a problem while using public transportation. Maybe the train stopped, or you got on the wrong bus. When did it happen, what exactly went wrong, and how did you finally get where you were going? Tell me everything from beginning to end.",
+          ko: "대중교통을 이용하다 문제가 생겼던 경험을 말해 주세요. 열차가 멈췄거나 버스를 잘못 탔을 수도 있죠. 언제 일어났고 무엇이 잘못되었으며 목적지까지 어떻게 갔는지 처음부터 끝까지 말해 주세요.",
+          odariPrompt: "잘했어! <strong>[문항 2/3 · 대중교통 과거경험]</strong> 이번엔 IH 판독기인 과거시제 문제야. 버스나 지하철 타다 겪은 당황스러운 일을 과거형 동사로 이어 말해봐!"
+        },
+        {
+          idx: 2,
+          stepId: "q3",
+          badge: "문항 3 / 3 · 롤플레이 질문",
+          title: "3번 · 영화관 예매 문의 롤플레이",
+          type: "rp_ask",
+          guideSec: 60,
+          audioSrc: "/audio/diag-q3.mp3",
+          hintWords: "movie theater weekend friend ticket price showtimes schedule seats available book reserve",
+          en: "I'd like to give you a situation and ask you to act it out. You want to see a new movie this weekend with your friend. Call the movie theater and ask three or four questions to find out about the show times, the ticket price, and the seats that are still available.",
+          ko: "상황 역할극입니다. 이번 주말 친구와 새 영화를 보려고 합니다. 영화관에 전화해서 상영 시간, 티켓 가격, 남아 있는 좌석에 대해 서너 가지 질문을 직접 해 보세요.",
+          odariPrompt: "마지막 문제야! <strong>[문항 3/3 · 영화관 질문하기]</strong> 영화관 직원에게 전화했다고 생각하고 상영 시간, 티켓 가격, 잔여 좌석을 묻는 질문을 3개 이상 던져봐!"
+        }
+      ];
+
+      var initParams = new URLSearchParams(window.location.search || "");
+      var preRole = initParams.get("role");
+      var preGrade = (initParams.get("grade") || "").toUpperCase();
+      var preEmail = initParams.get("email") || "";
+      var preGradeIdx = GRADES.indexOf(preGrade);
+
+      var state = {
+        step: (preRole === "worker" || preRole === "student") ? "q1" : "t1",
+        history: [],
+        role: (preRole === "worker" || preRole === "student") ? preRole : null,
+        gradeIdx: preGradeIdx >= 0 ? preGradeIdx : 7, // default IH
+        answers: [null, null, null],
+        summary: null,
+        email: preEmail,
+        consent: false,
+        consentOpen: false,
+        submitting: false
+      };
+
+      var typingTimer = null;
+      var autoAdvanceTimer = null;
+      var currentFullText = "";
+      var typingDone = false;
+
+      var qAudio = null;
+      var micStream = null;
+      var audioCtx = null;
+      var analyser = null;
+      var meterRaf = 0;
+      var mediaRec = null;
+      var recChunks = [];
+      var recStartAt = 0;
+      var recSpeechFrames = 0;
+      var recTotalFrames = 0;
+      var recTimerIv = null;
+      var isRecording = false;
+      var isScoring = false;
+
+      var heroStage = document.getElementById("heroStage");
+      var stepBadge = document.getElementById("stepBadge");
+      var dialogueBox = document.getElementById("dialogueBox");
+      var dialogueText = document.getElementById("dialogueText");
+      var dialogueNote = document.getElementById("dialogueNote");
+      var actionArea = document.getElementById("actionArea");
+      var navBar = document.getElementById("navBar");
+      var progressFill = document.getElementById("progressFill");
+      var btnPrev = document.getElementById("btnPrev");
+      var btnNext = document.getElementById("btnNext");
+      var logoHome = document.getElementById("logoHome");
+
+      var CHECK_SVG = '<svg class="chk-ic" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C9EB78"/><path d="M6 10.3L8.8 13L14.2 7.5" stroke="#20213B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var POINTER_SVG = '<svg width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true"><path d="M7 11L1 1H13L7 11Z" fill="#20213B"/></svg>';
+      var WHITE_CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4L6.4 11.4L12.8 4.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var VOL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 8.5C16.8 9.8 17.5 11.3 17.5 12C17.5 12.7 16.8 14.2 15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      var MIC_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 10V11C5 14.866 8.134 18 12 18C15.866 18 19 14.866 19 11V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18V22M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+      function carryQuery(defaultSource) {
+        var dst = new URLSearchParams();
+        try {
+          var src = new URLSearchParams(window.location.search);
+          ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref", "fbclid", "gclid"].forEach(function (k) {
+            var v = src.get(k);
+            if (v) dst.set(k, v);
+          });
+        } catch (e) {}
+        if (!dst.get("utm_source")) dst.set("utm_source", defaultSource);
+        return dst.toString();
+      }
+
+      function buildHomeUrl() {
+        var q = carryQuery("odari_test3q_consult");
+        return "https://www.ocanspic.com/" + (q ? "?" + q : "");
+      }
+
+      function buildStartUrl() {
+        var q = carryQuery("odari_test3q_consult");
+        return "https://www.ocanspic.com/start" + (q ? "?" + q : "");
+      }
+
+      function buildWebAppUrl() {
+        var q = carryQuery("odari_test3q_consult");
+        return "https://ocanspic-app.vercel.app/" + (q ? "?" + q : "");
+      }
+
+      logoHome.href = buildHomeUrl();
+
+      function getTargetDateLabel() {
+        var d = new Date();
+        d.setDate(d.getDate() + 14);
+        return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+      }
+
+      function getGrade() {
+        return GRADES[state.gradeIdx] || "IH";
+      }
+
+      function stopQuestionAudio() {
+        if (qAudio) {
+          try { qAudio.pause(); qAudio.currentTime = 0; } catch (e) {}
+          qAudio = null;
+        }
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e2) {}
+      }
+
+      function stopMicSession() {
+        isRecording = false;
+        window.__qzLvl = 0;
+        window.__qzBands = null;
+        if (recTimerIv) { clearInterval(recTimerIv); recTimerIv = null; }
+        if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = 0; }
+        if (mediaRec && mediaRec.state !== "inactive") {
+          try { mediaRec.stop(); } catch (e) {}
+        }
+        mediaRec = null;
+        if (micStream) {
+          try { micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {}
+          micStream = null;
+        }
+        if (audioCtx && audioCtx.state !== "closed") {
+          try { audioCtx.close(); } catch (e3) {}
+        }
+        audioCtx = null;
+        analyser = null;
+      }
+
+      /* ===== ACTFL 50_score.js 핵심 채점기 ===== */
+      var IRREG = ["was","were","went","had","did","said","saw","took","got","made","came","knew","thought","found","told","gave","felt","left","put","kept","brought","bought","ran","ate","met","paid","sat","stood","lost","spent","sent","wrote","began","became","heard","slept","spoke","woke","drove"];
+      var CONN = ["because","so","but","however","although","though","while","when","after","before","then","also","for example","for instance","in fact","finally","first","second","actually","well","honestly","you know","i mean"];
+      var QSTART = ["do","does","did","is","are","was","were","can","could","will","would","should","have","has","how","what","when","where","which","who","why","may"];
+
+      function scoreSingleQuestion(q, transcript, totalSec, speechSec) {
+        var clean = String(transcript || "").trim();
+        var words = clean.toLowerCase().match(/[a-z][a-z']*/g) || [];
+        var wc = words.length;
+        if (wc === 0) {
+          return { wc: 0, sec: Math.round(totalSec || 0), fluency: 0, accuracy: 0, content: 0, overall: 0, note: "인식된 영어 문장 없음" };
+        }
+        var uniq = {};
+        words.forEach(function (w) { uniq[w] = 1; });
+        var mattr = Object.keys(uniq).length / wc;
+        var effSec = Math.max(totalSec || (wc * 0.55), 3);
+        var wpm = wc / (effSec / 60);
+        var spRatio = totalSec > 0 ? Math.min(1, Math.max(0.35, (speechSec || totalSec * 0.72) / totalSec)) : 0.78;
+
+        var connHits = 0;
+        var low = " " + clean.toLowerCase() + " ";
+        CONN.forEach(function (c) {
+          if (low.indexOf(" " + c + " ") >= 0) connHits++;
+        });
+
+        var fluency = Math.min(96, Math.round(
+          Math.min(100, (wc / (q.guideSec === 60 ? 65 : 85)) * 78) * 0.45 +
+          Math.min(100, Math.max(20, (wpm / 125) * 85)) * 0.30 +
+          (spRatio * 100) * 0.25
+        ));
+
+        var taskScore = 52;
+        var note = "핵심 소재 발화 완료";
+        if (q.type === "describe") {
+          var hintArr = q.hintWords.split(" ");
+          var hHit = 0;
+          hintArr.forEach(function (hw) { if (low.indexOf(hw) >= 0) hHit++; });
+          taskScore = Math.min(95, 38 + hHit * 11 + connHits * 6);
+          note = wc < 30 ? "방 배치 · 용도 디테일 추가 필요" : "공간 묘사 구성 양호";
+        } else if (q.type === "past") {
+          var edN = (low.match(/\b[a-z]+ed\b/g) || []).length;
+          var irrN = 0;
+          words.forEach(function (w) { if (IRREG.indexOf(w) >= 0) irrN++; });
+          var pastCnt = edN + irrN;
+          taskScore = Math.min(96, 26 + pastCnt * 11 + connHits * 5);
+          note = pastCnt < 3 ? "과거시제 동사 유지 훈련 시급" : "과거 사건 전개 시제 안정적";
+        } else if (q.type === "rp_ask") {
+          var qMarks = clean.split("?").length - 1;
+          var qSegs = 0;
+          clean.split(/[.?!]/).forEach(function (seg) {
+            var sw = seg.trim().toLowerCase().match(/[a-z]+/g) || [];
+            if (sw.length >= 3 && QSTART.indexOf(sw[0]) >= 0) qSegs++;
+          });
+          var qCnt = Math.max(qMarks, qSegs);
+          taskScore = Math.min(96, Math.round((Math.min(4, qCnt) / 3) * 82) + connHits * 4);
+          note = qCnt < 3 ? "의문문 " + qCnt + "개 감지 (3개 이상 필수)" : "롤플레이 질문 " + qCnt + "개 완수";
+        }
+
+        var content = Math.min(95, Math.round(
+          Math.min(100, (wc / 75) * 85) * 0.50 +
+          Math.min(100, mattr * 145) * 0.25 +
+          Math.min(100, 35 + connHits * 12) * 0.25
+        ));
+
+        var overall = Math.round(fluency * 0.38 + taskScore * 0.34 + content * 0.28);
+        if (wc < 12) overall = Math.min(overall, 35);
+        else if (wc < 24) overall = Math.min(overall, 51);
+
+        return {
+          wc: wc,
+          sec: Math.round(effSec),
+          fluency: fluency,
+          accuracy: Math.round(taskScore),
+          content: content,
+          overall: overall,
+          transcript: clean,
+          note: note
+        };
+      }
+
+      function scoreToGrade(sc) {
+        if (sc >= 87) return "AL";
+        if (sc >= 76) return "IH";
+        if (sc >= 68) return "IM3";
+        if (sc >= 60) return "IM2";
+        if (sc >= 51) return "IM1";
+        if (sc >= 41) return "IL";
+        if (sc >= 30) return "NH";
+        return "NM";
+      }
+
+      function buildTestSummary() {
+        var valid = state.answers.filter(Boolean);
+        if (!valid.length) {
+          return { grade: "NH", overall: 32, fluency: 32, accuracy: 30, content: 34, totalWords: 0, advice: "첫 마디를 입 밖으로 떼는 3초 반사 발화 연습부터 시작하면 금방 등급이 올라요!" };
+        }
+        var f = 0, a = 0, c = 0, o = 0, w = 0;
+        valid.forEach(function (r) {
+          f += r.fluency; a += r.accuracy; c += r.content; o += r.overall; w += r.wc;
+        });
+        var n = valid.length;
+        var avgF = Math.round(f / n), avgA = Math.round(a / n), avgC = Math.round(c / n), avgO = Math.round(o / n);
+        var gr = scoreToGrade(avgO);
+        var q2 = state.answers[1];
+        var q3 = state.answers[2];
+        var advice = "문장을 길게 이어가는 호흡과 과거시제 연결만 2주간 교정하면 목표인 " + getGrade() + "까지 충분히 도달할 수 있어!";
+        if (q2 && q2.accuracy < 58) {
+          advice = "특히 2번 과거 경험 문제에서 현재형과 과거시제가 섞였어. 과거동사 반사 스위치만 잡아도 " + getGrade() + " 확률이 확 올라가!";
+        } else if (q3 && q3.accuracy < 60) {
+          advice = "3번 롤플레이에서 질문 개수가 살짝 부족했어. 만능 질문 공식 3개만 입에 붙이면 바로 점수 따는 구간이야!";
+        } else if (avgF < 62) {
+          advice = "문장 사이 멈칫하는 침묵 구간만 추임새와 만능 연결어로 메워도 단기간에 " + getGrade() + "로 점프할 수 있어!";
+        }
+        return {
+          grade: gr,
+          overall: avgO,
+          fluency: avgF,
+          accuracy: avgA,
+          content: avgC,
+          totalWords: w,
+          advice: advice
+        };
+      }
+
+      function getProgressPct(step) {
+        var map = { t1: 12, t2: 24, q1: 42, q2: 60, q3: 78, t_result: 90, t_email: 96, t_done: 100 };
+        return map[step] || 14;
+      }
+
+      function getBadgeLabel(step) {
+        var map = {
+          t1: "1 / 5 맞춤 설정",
+          t2: "2 / 5 목표 등급",
+          q1: "실전 테스트 1 / 3",
+          q2: "실전 테스트 2 / 3",
+          q3: "실전 테스트 3 / 3",
+          t_result: "AI 채점 리포트",
+          t_email: "무료 PDF 발송",
+          t_done: "진단 완료"
+        };
+        return map[step] || "실전 3문항 진단";
+      }
+
+      function getStepConfig(step) {
+        if (step === "t1") {
+          return {
+            text: "안녕! 난 오픽달인 오달이야~\n앱 설치나 가입 없이 <strong>여기서 바로 실전 3문항 테스트</strong> 보고 네 예상 등급이랑 무료 PDF까지 챙겨가! 지금 직장인이야, 취준생이야?",
+            note: "*홈페이지 공식 진단과 동일한 3문항(집 묘사 · 교통 과거경험 · 영화관 롤플레이)입니다",
+            type: "choices",
+            field: "role",
+            options: [
+              { label: "나 직장 다니고 있어!", value: "worker", next: "t2" },
+              { label: "나 취준생 · 학생이야!", value: "student", next: "t2" }
+            ]
+          };
+        }
+        if (step === "t2") {
+          return {
+            text: "좋아! 테스트 시작하기 전에 네가 꼭 받고 싶은 <strong>목표 등급</strong>을 골라줘. 목표 등급 기준으로 어디를 고쳐야 할지 콕 짚어줄게!",
+            note: "",
+            type: "gauge",
+            next: "q1"
+          };
+        }
+        if (step === "q1") {
+          return { text: QUESTIONS[0].odariPrompt, note: "", type: "question", q: QUESTIONS[0], next: "q2" };
+        }
+        if (step === "q2") {
+          return { text: QUESTIONS[1].odariPrompt, note: "", type: "question", q: QUESTIONS[1], next: "q3" };
+        }
+        if (step === "q3") {
+          return { text: QUESTIONS[2].odariPrompt, note: "", type: "question", q: QUESTIONS[2], next: "t_result" };
+        }
+        if (step === "t_result") {
+          state.summary = buildTestSummary();
+          var s = state.summary;
+          return {
+            text: "3문항 실전 채점 완료! 현재 예상 등급은 <strong>" + s.grade + " (종합 " + s.overall + "점)</strong>이야.\n" + s.advice,
+            note: "",
+            type: "result",
+            next: "t_email"
+          };
+        }
+        if (step === "t_email") {
+          var roleLabel = state.role === "worker" ? "직장인" : "취준생";
+          var sub = state.role === "worker" ? "비즈니스 실무회화 대본" : "영어면접 실전 대본";
+          return {
+            text: "방금 진단된 약점을 바로 메울 수 있도록 <strong>" + roleLabel + " 오픽 만능템플릿 + " + sub + " PDF 2종</strong>을 무료로 보내줄게! 받을 이메일 주소를 적어줘~",
+            note: "",
+            type: "email",
+            next: "t_done"
+          };
+        }
+        return {
+          text: "약속한 무료 PDF 2종을 메일로 바로 보냈어!\n오늘 테스트해 보니 감이 딱 오지? 우리 오캔스픽에서 Day 0 무료 코칭 이어서 해보고 블로그 후기 쓰면 <strong>스벅 커피 100%</strong>도 주니까 꼭 챙겨가!",
+          note: "",
+          type: "done"
+        };
+      }
+
+      function parseRichSegments(raw) {
+        var segments = [];
+        var re = /<strong>([\s\S]*?)<\/strong>/g;
+        var lastIdx = 0;
+        var m;
+        while ((m = re.exec(raw)) !== null) {
+          if (m.index > lastIdx) segments.push({ bold: false, text: raw.slice(lastIdx, m.index) });
+          if (m[1]) segments.push({ bold: true, text: m[1] });
+          lastIdx = m.index + m[0].length;
+        }
+        if (lastIdx < raw.length) segments.push({ bold: false, text: raw.slice(lastIdx) });
+        return segments;
+      }
+
+      function renderRichFull(container, raw) {
+        container.textContent = "";
+        parseRichSegments(raw).forEach(function (seg) {
+          if (seg.bold) {
+            var st = document.createElement("strong");
+            st.className = "dialogue-bold";
+            st.textContent = seg.text;
+            container.appendChild(st);
+          } else {
+            container.appendChild(document.createTextNode(seg.text));
+          }
+        });
+      }
+
+      function stopTimers() {
+        if (typingTimer) { clearTimeout(typingTimer); typingTimer = null; }
+        if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      }
+
+      function revealControls(noteText) {
+        if (noteText) {
+          dialogueNote.textContent = noteText;
+          dialogueNote.classList.add("show");
+        }
+        actionArea.classList.add("show");
+        navBar.classList.add("show");
+      }
+
+      function finishTypingImmediately(noteText) {
+        if (typingDone) return;
+        stopTimers();
+        typingDone = true;
+        renderRichFull(dialogueText, currentFullText);
+        revealControls(noteText);
+      }
+
+      function startTyping(text, noteText) {
+        stopTimers();
+        currentFullText = text;
+        typingDone = false;
+        dialogueText.textContent = "";
+        dialogueNote.textContent = "";
+        dialogueNote.classList.remove("show");
+        actionArea.classList.remove("show");
+        navBar.classList.remove("show");
+
+        var cursorEl = document.createElement("span");
+        cursorEl.className = "typing-cursor";
+        dialogueText.appendChild(cursorEl);
+
+        var segs = parseRichSegments(text);
+        var segIdx = 0;
+        var charIdx = 0;
+        var activeTextNode = null;
+
+        function ensureNode() {
+          if (activeTextNode) return;
+          var seg = segs[segIdx];
+          if (seg.bold) {
+            var st = document.createElement("strong");
+            st.className = "dialogue-bold";
+            activeTextNode = document.createTextNode("");
+            st.appendChild(activeTextNode);
+            dialogueText.insertBefore(st, cursorEl);
+          } else {
+            activeTextNode = document.createTextNode("");
+            dialogueText.insertBefore(activeTextNode, cursorEl);
+          }
+        }
+
+        function tick() {
+          while (segIdx < segs.length && charIdx >= segs[segIdx].text.length) {
+            segIdx += 1; charIdx = 0; activeTextNode = null;
+          }
+          if (segIdx >= segs.length) {
+            typingDone = true;
+            if (cursorEl.parentNode) cursorEl.parentNode.removeChild(cursorEl);
+            revealControls(noteText);
+            return;
+          }
+          ensureNode();
+          var ch = segs[segIdx].text.charAt(charIdx);
+          activeTextNode.nodeValue += ch;
+          charIdx += 1;
+          var delay = ch === "\n" ? 95 : (/[.!?~]/.test(ch) ? 85 : 18);
+          typingTimer = setTimeout(tick, delay);
+        }
+        typingTimer = setTimeout(tick, 60);
+      }
+
+      function updateNavButtons(cfg) {
+        if (state.history.length === 0) btnPrev.classList.add("is-hidden");
+        else btnPrev.classList.remove("is-hidden");
+
+        if (cfg.type === "done" || cfg.type === "question") {
+          btnNext.classList.add("is-hidden");
+          btnNext.disabled = true;
+          return;
+        }
+        btnNext.classList.remove("is-hidden");
+        if (cfg.type === "choices") {
+          btnNext.disabled = state[cfg.field] === null || state[cfg.field] === undefined;
+        } else {
+          btnNext.disabled = false;
+        }
+      }
+
+      function renderChoices(cfg) {
+        var wrap = document.createElement("div");
+        wrap.className = "choice-list";
+        cfg.options.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-pill";
+          if (state[cfg.field] === opt.value) btn.classList.add("selected");
+          btn.innerHTML = CHECK_SVG + "<span>" + opt.label + "</span>";
+          btn.addEventListener("click", function () {
+            stopTimers();
+            state[cfg.field] = opt.value;
+            var siblings = wrap.querySelectorAll(".choice-pill");
+            for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove("selected");
+            btn.classList.add("selected");
+            btnNext.disabled = false;
+            autoAdvanceTimer = setTimeout(function () { goStep(opt.next, true); }, 220);
+          });
+          wrap.appendChild(btn);
+        });
+        actionArea.appendChild(wrap);
+      }
+
+      function renderGauge(cfg) {
+        var wrap = document.createElement("div");
+        wrap.className = "gauge-wrap";
+
+        var row = document.createElement("div");
+        row.className = "gauge-selected-row";
+        row.innerHTML = '<span class="gauge-label">현재 목표 등급</span><span class="gauge-value" id="gaugeVal">' + getGrade() + "</span>";
+        wrap.appendChild(row);
+
+        var ptrLayer = document.createElement("div");
+        ptrLayer.className = "gauge-pointer-layer";
+        var ptr = document.createElement("div");
+        ptr.className = "gauge-pointer";
+        ptr.innerHTML = POINTER_SVG;
+        ptrLayer.appendChild(ptr);
+        wrap.appendChild(ptrLayer);
+
+        var bar = document.createElement("div");
+        bar.className = "gauge-bar";
+        var labels = document.createElement("div");
+        labels.className = "gauge-labels";
+
+        var segEls = [], lblEls = [];
+        GRADES.forEach(function (gr, i) {
+          var seg = document.createElement("button");
+          seg.type = "button";
+          seg.className = "gauge-seg";
+          seg.addEventListener("click", function () { setGradeIdx(i); });
+          bar.appendChild(seg);
+          segEls.push(seg);
+
+          var lbl = document.createElement("button");
+          lbl.type = "button";
+          lbl.className = "gauge-lbl";
+          lbl.textContent = gr;
+          lbl.addEventListener("click", function () { setGradeIdx(i); });
+          labels.appendChild(lbl);
+          lblEls.push(lbl);
+        });
+
+        wrap.appendChild(bar);
+        wrap.appendChild(labels);
+
+        var hint = document.createElement("p");
+        hint.className = "gauge-hint";
+        hint.textContent = "*좌우로 슬라이드 하여 목표 등급을 선택해주세요";
+        wrap.appendChild(hint);
+
+        var confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.className = "primary-pill";
+        confirmBtn.addEventListener("click", function () { goStep(cfg.next, true); });
+        wrap.appendChild(confirmBtn);
+
+        function syncGauge() {
+          var idx = state.gradeIdx;
+          ptr.style.left = (((idx + 0.5) / GRADES.length) * 100).toFixed(2) + "%";
+          row.querySelector("#gaugeVal").textContent = GRADES[idx];
+          confirmBtn.textContent = GRADES[idx] + " 목표로 3문항 테스트 시작";
+          for (var i = 0; i < GRADES.length; i++) {
+            segEls[i].classList.toggle("active", i <= idx);
+            lblEls[i].classList.toggle("active", i <= idx);
+            lblEls[i].classList.toggle("current", i === idx);
+          }
+        }
+        function setGradeIdx(i) {
+          state.gradeIdx = Math.max(0, Math.min(GRADES.length - 1, i));
+          syncGauge();
+        }
+        function idxFromX(x) {
+          var rect = bar.getBoundingClientRect();
+          if (!rect.width) return state.gradeIdx;
+          return Math.floor(Math.max(0, Math.min(0.9999, (x - rect.left) / rect.width)) * GRADES.length);
+        }
+        var dragging = false;
+        bar.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+          setGradeIdx(idxFromX(ev.clientX));
+        });
+        bar.addEventListener("pointermove", function (ev) { if (dragging) setGradeIdx(idxFromX(ev.clientX)); });
+        bar.addEventListener("pointerup", function () { dragging = false; });
+        bar.addEventListener("pointercancel", function () { dragging = false; });
+
+        syncGauge();
+        actionArea.appendChild(wrap);
+      }
+
+      function fmtSec(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function renderQuestion(cfg) {
+        var q = cfg.q;
+        var card = document.createElement("div");
+        card.className = "test-stage-card";
+        card.innerHTML =
+          '<div class="q-toolbar">' +
+            '<button type="button" class="audio-pill" id="btnPlayQ">' + VOL_SVG + '<span id="playQLbl">질문 음성 듣기</span></button>' +
+            '<button type="button" class="script-toggle-btn" id="btnToggleScript">질문 영문 · 해석 보기</button>' +
+          '</div>' +
+          '<div class="q-script-drawer" id="scriptDrawer">' +
+            '<p class="q-script-en">' + q.en + '</p>' +
+            '<p class="q-script-ko">' + q.ko + '</p>' +
+          '</div>' +
+          '<div class="silk-wave-wrap"><canvas id="qzWvc"></canvas></div>' +
+          '<div class="rec-status-row">' +
+            '<span class="rec-status-txt" id="recStatusTxt"><i class="rec-dot"></i><span id="recStatusMsg">질문을 들은 뒤 마이크를 켜고 말해보세요</span></span>' +
+            '<span class="rec-timer" id="recTimer">00:00 / ' + fmtSec(q.guideSec) + '</span>' +
+          '</div>' +
+          '<p class="stt-err-msg" id="sttErrMsg"></p>' +
+          '<button type="button" class="mic-main-pill" id="btnMicMain">' + MIC_SVG + '<span id="micBtnLbl">마이크 켜고 영어로 답하기</span></button>' +
+          '<button type="button" class="quiet-fallback-toggle" id="btnTextFallback">조용한 곳이 아니라면 영어로 직접 입력해 진단받기</button>' +
+          '<div class="text-fallback-box" id="textFallbackBox">' +
+            '<textarea class="text-ans-input" id="textAnsInput" placeholder="예: I live in a cozy apartment with two bedrooms and a living room..."></textarea>' +
+            '<button type="button" class="choice-pill" id="btnSubmitTextAns">입력한 영어 답안으로 다음 문항 가기</button>' +
+          '</div>';
+
+        actionArea.appendChild(card);
+
+        var btnPlayQ = card.querySelector("#btnPlayQ");
+        var playQLbl = card.querySelector("#playQLbl");
+        var btnToggleScript = card.querySelector("#btnToggleScript");
+        var scriptDrawer = card.querySelector("#scriptDrawer");
+        var recStatusTxt = card.querySelector("#recStatusTxt");
+        var recStatusMsg = card.querySelector("#recStatusMsg");
+        var recTimer = card.querySelector("#recTimer");
+        var sttErrMsg = card.querySelector("#sttErrMsg");
+        var btnMicMain = card.querySelector("#btnMicMain");
+        var micBtnLbl = card.querySelector("#micBtnLbl");
+        var btnTextFallback = card.querySelector("#btnTextFallback");
+        var textFallbackBox = card.querySelector("#textFallbackBox");
+        var textAnsInput = card.querySelector("#textAnsInput");
+        var btnSubmitTextAns = card.querySelector("#btnSubmitTextAns");
+
+        function playQuestionVoice() {
+          if (isRecording || isScoring) return;
+          stopQuestionAudio();
+          var a = new Audio(q.audioSrc);
+          qAudio = a;
+          btnPlayQ.classList.add("playing");
+          playQLbl.textContent = "질문 재생 중...";
+          window.__qzLvl = 0.24;
+          var wavePulse = setInterval(function () {
+            if (qAudio !== a) { clearInterval(wavePulse); return; }
+            window.__qzLvl = 0.18 + 0.18 * Math.abs(Math.sin(Date.now() / 170));
+          }, 60);
+          var donePlay = function () {
+            clearInterval(wavePulse);
+            if (!isRecording) window.__qzLvl = 0;
+            btnPlayQ.classList.remove("playing");
+            playQLbl.textContent = "질문 다시 듣기";
+            if (qAudio === a) qAudio = null;
+          };
+          a.onended = donePlay;
+          a.onerror = function () {
+            donePlay();
+            try {
+              if (window.speechSynthesis) {
+                var u = new SpeechSynthesisUtterance(q.en);
+                u.lang = "en-US"; u.rate = 0.95;
+                window.speechSynthesis.speak(u);
+              }
+            } catch (e) {}
+          };
+          var pr = a.play();
+          if (pr && pr.catch) pr.catch(function () { donePlay(); });
+        }
+
+        btnPlayQ.addEventListener("click", playQuestionVoice);
+
+        btnToggleScript.addEventListener("click", function () {
+          var open = !scriptDrawer.classList.contains("open");
+          scriptDrawer.classList.toggle("open", open);
+          btnToggleScript.textContent = open ? "질문 영문 · 해석 닫기" : "질문 영문 · 해석 보기";
+        });
+
+        btnTextFallback.addEventListener("click", function () {
+          var open = !textFallbackBox.classList.contains("open");
+          textFallbackBox.classList.toggle("open", open);
+          if (open) textAnsInput.focus();
+        });
+
+        btnSubmitTextAns.addEventListener("click", function () {
+          var txt = String(textAnsInput.value || "").trim();
+          if (txt.length < 6) {
+            sttErrMsg.textContent = "영어 문장을 한 문장 이상 입력해 주세요.";
+            textAnsInput.focus();
+            return;
+          }
+          var wcEst = (txt.match(/[a-zA-Z]+/g) || []).length;
+          state.answers[q.idx] = scoreSingleQuestion(q, txt, Math.max(8, wcEst * 0.55), Math.max(6, wcEst * 0.45));
+          goStep(cfg.next, true);
+        });
+
+        function transcribeAndAdvance(blob, totalSec, speechSec) {
+          isScoring = true;
+          btnMicMain.disabled = true;
+          btnMicMain.classList.remove("recording");
+          micBtnLbl.textContent = "오달이가 답변 채점 중...";
+          recStatusTxt.classList.remove("live");
+          recStatusMsg.textContent = "AI 음성 인식 및 문항 채점 중...";
+
+          var mime = String(blob.type || "").toLowerCase();
+          var fname = /mp4|m4a|aac/.test(mime) ? "speech.m4a" : (/ogg/.test(mime) ? "speech.ogg" : "speech.webm");
+          var fd = new FormData();
+          fd.append("file", blob, fname);
+          fd.append("mode", "ad_diag");
+          fd.append("hint", q.hintWords);
+          fd.append("budget", "14000");
+
+          fetch(STT_API_URL, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_ANON,
+              authorization: "Bearer " + SUPABASE_ANON
+            },
+            body: fd
+          })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              isScoring = false;
+              var text = (res.ok && res.d && res.d.text) ? String(res.d.text).trim() : "";
+              if (!text) {
+                btnMicMain.disabled = false;
+                micBtnLbl.textContent = "다시 녹음해서 답하기";
+                recStatusMsg.textContent = "영어 말소리가 선명하게 들리지 않았어요";
+                sttErrMsg.textContent = "목소리가 작거나 주변 소음이 있었어요. 마이크 가까이 다시 말하거나 아래 텍스트 입력을 이용해 주세요.";
+                return;
+              }
+              var spSec = (res.d && res.d.timing && res.d.timing.speechSec) ? res.d.timing.speechSec : speechSec;
+              state.answers[q.idx] = scoreSingleQuestion(q, text, totalSec, spSec);
+              goStep(cfg.next, true);
+            })
+            .catch(function () {
+              isScoring = false;
+              btnMicMain.disabled = false;
+              micBtnLbl.textContent = "다시 녹음해서 답하기";
+              sttErrMsg.textContent = "네트워크가 잠시 불안정했습니다. 다시 한 번 말씀해 주세요.";
+            });
+        }
+
+        function startQuestionRecording() {
+          if (isScoring) return;
+          stopQuestionAudio();
+          sttErrMsg.textContent = "";
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            sttErrMsg.textContent = "현재 브라우저에서 마이크를 열 수 없어 아래 텍스트 입력으로 진단해 주세요.";
+            textFallbackBox.classList.add("open");
+            return;
+          }
+
+          btnMicMain.disabled = true;
+          micBtnLbl.textContent = "마이크 연결 중...";
+
+          navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          }).then(function (stream) {
+            micStream = stream;
+            var AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+            if (audioCtx.state !== "running") {
+              try { audioCtx.resume(); } catch (e) {}
+            }
+            var src = audioCtx.createMediaStreamSource(stream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            analyser.smoothingTimeConstant = 0.25;
+            src.connect(analyser);
+
+            var timeArr = new Uint8Array(analyser.fftSize);
+            var freqArr = new Uint8Array(analyser.frequencyBinCount);
+            recSpeechFrames = 0;
+            recTotalFrames = 0;
+
+            function pumpWave() {
+              if (!isRecording || !analyser) return;
+              analyser.getByteTimeDomainData(timeArr);
+              analyser.getByteFrequencyData(freqArr);
+              var sumSq = 0;
+              for (var i = 0; i < timeArr.length; i++) {
+                var dv = (timeArr[i] - 128) / 128;
+                sumSq += dv * dv;
+              }
+              var rms = Math.sqrt(sumSq / timeArr.length);
+              recTotalFrames++;
+              if (rms > 0.018) recSpeechFrames++;
+
+              var nBins = freqArr.length;
+              var loEnd = Math.max(4, Math.floor(nBins * 0.08));
+              var miEnd = Math.max(12, Math.floor(nBins * 0.28));
+              var hiEnd = Math.max(28, Math.floor(nBins * 0.62));
+              var sLo = 0, sMi = 0, sHi = 0, k;
+              for (k = 1; k < loEnd; k++) sLo += freqArr[k];
+              for (k = loEnd; k < miEnd; k++) sMi += freqArr[k];
+              for (k = miEnd; k < hiEnd; k++) sHi += freqArr[k];
+              var lo = Math.min(1, (sLo / ((loEnd - 1) * 255)) * 2.2);
+              var mi = Math.min(1, (sMi / ((miEnd - loEnd) * 255)) * 2.6);
+              var hi = Math.min(1, (sHi / ((hiEnd - miEnd) * 255)) * 3.1);
+
+              window.__qzLvl = Math.min(1, Math.max(0.14, rms * 6.4));
+              window.__qzBands = { lo: lo, mi: mi, hi: hi, t: Date.now() };
+              meterRaf = requestAnimationFrame(pumpWave);
+            }
+
+            var mime = "";
+            ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].some(function (m) {
+              if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) {
+                mime = m; return true;
+              }
+              return false;
+            });
+
+            recChunks = [];
+            try {
+              mediaRec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+            } catch (e1) {
+              mediaRec = new MediaRecorder(stream);
+            }
+
+            mediaRec.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+            };
+            mediaRec.onstop = function () {
+              var totalSec = Math.max(1, (Date.now() - recStartAt) / 1000);
+              var spRatio = recTotalFrames > 0 ? (recSpeechFrames / recTotalFrames) : 0.65;
+              var speechSec = Math.max(0.5, totalSec * spRatio);
+              var finalMime = mime || (recChunks[0] && recChunks[0].type) || "audio/webm";
+              var blob = new Blob(recChunks, { type: finalMime });
+              stopMicSession();
+              if (blob.size < 1100 || totalSec < 1.3) {
+                btnMicMain.disabled = false;
+                btnMicMain.classList.remove("recording");
+                micBtnLbl.textContent = "마이크 켜고 영어로 답하기";
+                recStatusTxt.classList.remove("live");
+                recStatusMsg.textContent = "녹음이 너무 짧았어요 (최소 3초 이상 말해 주세요)";
+                return;
+              }
+              transcribeAndAdvance(blob, totalSec, speechSec);
+            };
+
+            isRecording = true;
+            recStartAt = Date.now();
+            mediaRec.start(250);
+            pumpWave();
+
+            btnMicMain.disabled = false;
+            btnMicMain.classList.add("recording");
+            micBtnLbl.textContent = q.idx < 2 ? "답변 완료 (다음 문제로)" : "답변 완료 (최종 등급 보기)";
+            recStatusTxt.classList.add("live");
+            recStatusMsg.textContent = "실시간 음성 인식 중 · 편하게 영어로 말해보세요";
+
+            recTimerIv = setInterval(function () {
+              var elap = (Date.now() - recStartAt) / 1000;
+              recTimer.textContent = fmtSec(elap) + " / " + fmtSec(q.guideSec);
+              if (elap >= q.guideSec) {
+                finishQuestionRecording();
+              }
+            }, 250);
+          }).catch(function () {
+            btnMicMain.disabled = false;
+            micBtnLbl.textContent = "마이크 켜고 영어로 답하기";
+            sttErrMsg.textContent = "마이크 권한이 거부되었어요. 브라우저 주소창에서 마이크를 허용하거나 아래 텍스트 입력으로 진행해 주세요.";
+            textFallbackBox.classList.add("open");
+          });
+        }
+
+        function finishQuestionRecording() {
+          if (!isRecording || !mediaRec) return;
+          if (recTimerIv) { clearInterval(recTimerIv); recTimerIv = null; }
+          try {
+            if (mediaRec.state !== "inactive") mediaRec.stop();
+          } catch (e) {
+            stopMicSession();
+          }
+        }
+
+        btnMicMain.addEventListener("click", function () {
+          if (isScoring) return;
+          if (!isRecording) startQuestionRecording();
+          else finishQuestionRecording();
+        });
+
+        /* 이전 클릭 제스처 흐름 안에서 자연스럽게 질문 음성 자동 재생 시도 */
+        setTimeout(function () {
+          if (state.step === q.stepId && !isRecording) playQuestionVoice();
+        }, 320);
+      }
+
+      function renderResult(cfg) {
+        var s = state.summary || buildTestSummary();
+        var wrap = document.createElement("div");
+        var rowsHtml = QUESTIONS.map(function (q, i) {
+          var ans = state.answers[i];
+          var right = ans ? (ans.wc + "단어 · " + ans.note) : "미응답";
+          return '<div class="q-mini-row"><strong>' + q.title + '</strong><span>' + right + '</span></div>';
+        }).join("");
+
+        wrap.innerHTML =
+          '<div class="result-card">' +
+            '<div class="res-grade-row">' +
+              '<div class="res-col"><small>현재 실전 예상 등급</small><div class="res-now">' + s.grade + '</div></div>' +
+              '<div class="res-col" style="text-align:right;"><small>내 목표 등급</small><div class="res-target">' + getGrade() + '</div></div>' +
+            '</div>' +
+            '<div class="metric-bars">' +
+              '<div><div class="m-head"><span>발화 유창성 · 호흡 유지</span><span>' + s.fluency + '점</span></div><div class="m-track"><div class="m-fill" style="width:' + s.fluency + '%;"></div></div></div>' +
+              '<div><div class="m-head"><span>과거시제 · 질문 정확도</span><span>' + s.accuracy + '점</span></div><div class="m-track"><div class="m-fill" style="width:' + s.accuracy + '%;"></div></div></div>' +
+              '<div><div class="m-head"><span>어휘 다양도 · 내용 전개</span><span>' + s.content + '점</span></div><div class="m-track"><div class="m-fill" style="width:' + s.content + '%;"></div></div></div>' +
+            '</div>' +
+            '<div class="q-mini-list">' + rowsHtml + '</div>' +
+          '</div>';
+
+        var pdfBtn = document.createElement("button");
+        pdfBtn.type = "button";
+        pdfBtn.className = "primary-pill";
+        pdfBtn.textContent = "약점 보완 무료 PDF 2종 메일로 받기";
+        pdfBtn.addEventListener("click", function () {
+          goStep(cfg.next, true);
+        });
+        wrap.appendChild(pdfBtn);
+
+        var startBtn = document.createElement("button");
+        startBtn.type = "button";
+        startBtn.className = "choice-pill";
+        startBtn.style.marginTop = "8px";
+        startBtn.textContent = "오캔스픽 14일 코칭 바로 시작하기";
+        startBtn.addEventListener("click", function () {
+          window.location.href = buildStartUrl();
+        });
+        wrap.appendChild(startBtn);
+
+        actionArea.appendChild(wrap);
+      }
+
+      function submitEmailForm(nextStep) {
+        if (state.submitting) return;
+        var inputEl = document.getElementById("leadEmail");
+        var checkEl = document.getElementById("leadConsent");
+        var errEl = document.getElementById("leadErr");
+        var submitBtn = document.getElementById("leadSubmitBtn");
+        if (!inputEl || !checkEl || !errEl) return;
+
+        var val = String(inputEl.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          errEl.textContent = "올바른 이메일 주소를 입력해 주세요.";
+          inputEl.focus();
+          return;
+        }
+        if (!checkEl.checked) {
+          errEl.textContent = "PDF 발송을 위해 필수 동의에 체크해 주세요.";
+          return;
+        }
+
+        errEl.textContent = "";
+        state.email = val;
+        state.consent = true;
+        var s = state.summary || buildTestSummary();
+        var utmNote = (window.location.search || "") + (window.location.search ? "&" : "?") + "funnel=test3q&measured=" + encodeURIComponent(s.grade + "_" + s.overall);
+
+        var payload = {
+          role: state.role || "student",
+          exp: "exp",
+          pain: "test3q_" + s.grade,
+          slip: "score_" + s.overall,
+          target_grade: getGrade(),
+          include_bonus_pdf: true,
+          email: val,
+          consent: true,
+          target_date: getTargetDateLabel(),
+          submitted_at: new Date().toISOString(),
+          utm: utmNote
+        };
+
+        state.submitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "약점 보완 PDF 2종 발송 중...";
+        }
+
+        fetch(PDF_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (resp) {
+            return resp.json().catch(function () { return { ok: false }; }).then(function (json) {
+              return { ok: resp.ok && json && json.ok === true, data: json || {} };
+            });
+          })
+          .then(function (res) {
+            state.submitting = false;
+            if (!res.ok) {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "무료 PDF 2종 메일로 받기";
+              }
+              errEl.textContent = (res.data && res.data.error) || "메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+              return;
+            }
+            try {
+              if (typeof window.fbq === "function") {
+                var metaOpts = res.data.lead_id ? { eventID: String(res.data.lead_id) } : undefined;
+                window.fbq("track", "Lead", {
+                  content_name: "test3q_" + payload.role + "_" + s.grade + "_to_" + payload.target_grade,
+                  content_category: "test3q_template_plus_bonus"
+                }, metaOpts);
+              }
+            } catch (e) {}
+            goStep(nextStep, true);
+          })
+          .catch(function () {
+            state.submitting = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "무료 PDF 2종 메일로 받기";
+            }
+            errEl.textContent = "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+          });
+      }
+
+      function renderEmail(cfg) {
+        var form = document.createElement("form");
+        form.className = "email-form";
+        form.noValidate = true;
+
+        form.innerHTML =
+          '<label class="email-entry" for="leadEmail">' +
+            '<span class="email-flabel">이메일</span>' +
+            '<input class="email-pill-input" id="leadEmail" type="email" inputmode="email" autocomplete="email" placeholder="example@naver.com" value="' + (state.email || "").replace(/"/g, "&quot;") + '" />' +
+          '</label>' +
+          '<div class="consent-row">' +
+            '<label style="display:flex;align-items:flex-start;gap:8px;flex:1;cursor:pointer;">' +
+              '<input class="consent-check" id="leadConsent" type="checkbox" ' + (state.consent ? "checked" : "") + ' />' +
+              '<span class="circle-box" aria-hidden="true">' + WHITE_CHECK_SVG + '</span>' +
+              '<span class="consent-text">[필수] 진단 리포트 맞춤 무료 PDF 발송 및 학습 혜택 안내를 위한 이메일 수집 · 이용 동의</span>' +
+            '</label>' +
+            '<button type="button" class="consent-toggle" id="consentToggle">보기</button>' +
+          '</div>' +
+          '<p class="consent-detail' + (state.consentOpen ? " open" : "") + '" id="consentDetail">수집 항목: 이메일 주소 · 목적: 맞춤 무료 PDF 2종 발송 및 오캔스픽 학습·할인 안내 · 보유 기간: 수신 거부 또는 파기 요청 시 즉시 삭제</p>' +
+          '<p class="form-err" id="leadErr" role="alert"></p>' +
+          '<button type="submit" class="primary-pill" id="leadSubmitBtn">무료 PDF 2종 메일로 받기</button>';
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          submitEmailForm(cfg.next);
+        });
+
+        var toggleBtn = form.querySelector("#consentToggle");
+        var detailEl = form.querySelector("#consentDetail");
+        toggleBtn.addEventListener("click", function () {
+          state.consentOpen = !state.consentOpen;
+          detailEl.classList.toggle("open", state.consentOpen);
+          toggleBtn.textContent = state.consentOpen ? "닫기" : "보기";
+        });
+
+        actionArea.appendChild(form);
+      }
+
+      function renderDone() {
+        var wrap = document.createElement("div");
+        wrap.className = "choice-list";
+
+        var appBtn = document.createElement("button");
+        appBtn.type = "button";
+        appBtn.className = "primary-pill";
+        appBtn.style.marginTop = "0";
+        appBtn.textContent = "오달이 Day 0 무료 첫 수업 바로 체험하기";
+        appBtn.addEventListener("click", function () {
+          window.location.href = buildWebAppUrl();
+        });
+        wrap.appendChild(appBtn);
+
+        var homeBtn = document.createElement("button");
+        homeBtn.type = "button";
+        homeBtn.className = "choice-pill";
+        homeBtn.textContent = "오캔스픽 홈페이지 · 스벅 이벤트 보기";
+        homeBtn.addEventListener("click", function () {
+          window.location.href = buildHomeUrl();
+        });
+        wrap.appendChild(homeBtn);
+
+        actionArea.appendChild(wrap);
+      }
+
+      function renderStep() {
+        stopQuestionAudio();
+        stopMicSession();
+        var cfg = getStepConfig(state.step);
+        progressFill.style.width = getProgressPct(state.step) + "%";
+        stepBadge.textContent = getBadgeLabel(state.step);
+        heroStage.classList.toggle("is-smile", state.step === "t_result" || state.step === "t_done");
+        actionArea.innerHTML = "";
+
+        if (cfg.type === "choices") renderChoices(cfg);
+        else if (cfg.type === "gauge") renderGauge(cfg);
+        else if (cfg.type === "question") renderQuestion(cfg);
+        else if (cfg.type === "result") renderResult(cfg);
+        else if (cfg.type === "email") renderEmail(cfg);
+        else renderDone();
+
+        updateNavButtons(cfg);
+        startTyping(cfg.text, cfg.note);
+      }
+
+      function goStep(nextStep, pushHistory) {
+        stopTimers();
+        stopQuestionAudio();
+        stopMicSession();
+        if (pushHistory && state.step !== nextStep) {
+          state.history.push(state.step);
+        }
+        state.step = nextStep;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      dialogueBox.addEventListener("click", function () {
+        var cfg = getStepConfig(state.step);
+        finishTypingImmediately(cfg.note);
+      });
+
+      btnPrev.addEventListener("click", function () {
+        if (!state.history.length || isScoring) return;
+        var prev = state.history.pop();
+        goStep(prev, false);
+      });
+
+      btnNext.addEventListener("click", function () {
+        var cfg = getStepConfig(state.step);
+        if (!typingDone) {
+          finishTypingImmediately(cfg.note);
+          return;
+        }
+        if (cfg.type === "choices") {
+          var chosen = state[cfg.field];
+          var hit = cfg.options.find(function (o) { return o.value === chosen; });
+          if (hit) goStep(hit.next, true);
+        } else if (cfg.type === "gauge" || cfg.type === "result") {
+          goStep(cfg.next, true);
+        } else if (cfg.type === "email") {
+          submitEmailForm(cfg.next);
+        }
+      });
+
+      renderStep();
+    })();
+  </script>
+</body>
+</html>
