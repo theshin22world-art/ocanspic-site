@@ -475,7 +475,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       <p class="sp-proof">실제 결제 수험생 대부분은 모의고사 30회와 50,000원<br>페이백이 포함된 오캔 다이나믹 플러스를 선택합니다.</p>
       <div id="planYearEndBar" style="background:#F5F7FA;border-radius:16px;padding:14px 18px;margin:0 0 18px;text-align:center">
         <div style="font-size:13px;font-weight:700;color:#111827;line-height:20px;margin-bottom:10px">12월 31일 마감 연말 혜택 : 1월 첫 공부 날까지 무료 수강 일시정지 + 즉시 지원금</div>
-        <button type="button" id="planQuickLast" style="width:100%;height:42px;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13.5px;font-weight:700;padding:0 16px">연말 지원금 자동 적용하기 (다이나믹 15,000원 · 14일 패스 5,000원 할인)</button>
+        <button type="button" id="planQuickLast" style="width:100%;min-height:44px;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13.5px;font-weight:700;line-height:20px;padding:10px 18px">연말 지원금 + 무료 일시정지 자동 적용 (LAST2026)</button>
       </div>
       <div class="cyc" hidden><div class="t">결제주기</div><div class="r"><span id="cyA" class="on">일시불 결제</span><button type="button" class="tg" id="cyTg" role="switch" aria-checked="false" aria-label="무이자 할부 금액 보기"></button><span id="cyB">무이자 할부</span></div></div>
       <article class="pc dyn">
@@ -847,8 +847,8 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     var pyb=$('planYearEndBar'), pql=$('planQuickLast');
     if(pyb){ pyb.style.display=Date.now()>Date.parse('2026-12-31T23:59:59+09:00')?'none':'block'; }
     if(pql){
-      if(COUPON){ pql.textContent='지원금 적용 완료 ('+COUPON.code+' · 다이나믹 '+won(fin('dyn'))+' / 14일 패스 '+won(fin('pass14'))+')'; pql.style.background='#146C3C'; }
-      else { pql.textContent='연말 지원금 자동 적용하기 (다이나믹 15,000원 · 14일 패스 5,000원 할인)'; pql.style.background='#20213B'; }
+      if(COUPON){ pql.textContent='지원금 적용 완료 ('+COUPON.code+' · '+won(fin('dyn'))+' / '+won(fin('pass14'))+')'; pql.style.background='#146C3C'; }
+      else { pql.textContent='연말 지원금 + 무료 일시정지 자동 적용 (LAST2026)'; pql.style.background='#20213B'; }
     } }
   $('cyTg').onclick=function(){ var on=this.getAttribute('aria-checked')!=='true'; this.setAttribute('aria-checked',on?'true':'false');
     $('cyA').classList.toggle('on',!on); $('cyB').classList.toggle('on',on); $('moDyn').classList.toggle('hl',on); $('moPass14').classList.toggle('hl',on); };
