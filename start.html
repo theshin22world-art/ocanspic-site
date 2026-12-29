@@ -473,6 +473,10 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
       <h1>오캔스픽에 오신 걸 환영해요<br><span id="welName"></span>님!</h1>
       <p class="lead">목표 일정에 맞는 플랜을 선택하고 바로 시작하세요</p>
       <p class="sp-proof">실제 결제 수험생 대부분은 모의고사 30회와 50,000원<br>페이백이 포함된 오캔 다이나믹 플러스를 선택합니다.</p>
+      <div id="planYearEndBar" style="background:#F5F7FA;border-radius:16px;padding:14px 18px;margin:0 0 18px;text-align:center">
+        <div style="font-size:13px;font-weight:700;color:#111827;line-height:20px;margin-bottom:10px">12월 31일 마감 연말 혜택 : 1월 첫 공부 날까지 무료 수강 일시정지 + 즉시 지원금</div>
+        <button type="button" id="planQuickLast" style="width:100%;height:42px;border-radius:9999px;background:#20213B;color:#FFFFFF;font-size:13.5px;font-weight:700;padding:0 16px">연말 지원금 자동 적용하기 (다이나믹 15,000원 · 14일 패스 5,000원 할인)</button>
+      </div>
       <div class="cyc" hidden><div class="t">결제주기</div><div class="r"><span id="cyA" class="on">일시불 결제</span><button type="button" class="tg" id="cyTg" role="switch" aria-checked="false" aria-label="무이자 할부 금액 보기"></button><span id="cyB">무이자 할부</span></div></div>
       <article class="pc dyn">
         <div class="pc-t"><span class="spark" aria-hidden="true">★</span><h3>오캔 다이나믹 플러스</h3><span class="badge">인기 상품</span></div>
@@ -615,7 +619,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var rawQPlan=q.get('plan'); if(rawQPlan==='plus') rawQPlan='pass14';
   var pid=rawQPlan; if(!PLANS[pid]||pid==='up'||pid==='up14') pid=FROM_APP?'dyn':ssPlan(); if(!PLANS[pid]||pid==='up'||pid==='up14') pid='dyn';
   var ME=null, REF=null, COUPON=null, SEL='card', PROMO={channel_url:C.KAKAO_CHANNEL_URL||'',coupon_hint:''};
-  var NON_STACK_15K={XMAS15000:1,MON15000:1,TIME15000:1,UNIV15000:1,TONIGHT15:1,SUN15000:1,LAST2026:1,PAUSE2027:1,START15K:1,THANKS20K:1};
+  var NON_STACK_15K={XMAS15000:1,MON15000:1,TIME15000:1,UNIV15000:1,TONIGHT15:1,SUN15000:1,LAST2026:1,PAUSE2027:1,START15K:1,THANKS20K:1,UPGRADE15K:1,TONIGHT20K:1};
   function isNonStackCp(){ return !!(COUPON&&(COUPON.nonStack||NON_STACK_15K[COUPON.code]||Number(COUPON.discount)>=15000)); }
   function isXmas7(){ return !!(COUPON&&(COUPON.code==='XMAS15000'||COUPON.bonusDays===7)); }
   function won(n){ return '₩'+Number(n).toLocaleString('ko-KR'); }
@@ -625,7 +629,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     if(p==='up14') return (COUPON.code==='UPGRADE15K'||(COUPON.plans&&COUPON.plans.indexOf('up14')>=0))?COUPON.discount:0;
     if(p!=='dyn'&&p!=='pass14') return 0;
     if(COUPON.plans&&COUPON.plans.indexOf(p)<0) return 0;
-    if((COUPON.code==='LAST2026'||COUPON.code==='PAUSE2027'||COUPON.code==='START15K')&&p==='pass14') return 5000;
+    if((COUPON.code==='LAST2026'||COUPON.code==='PAUSE2027'||COUPON.code==='START15K'||COUPON.code==='TONIGHT20K')&&p==='pass14') return 5000;
     return COUPON.discount;
   }
   function fin(p){ return p==='up'?PLANS[p].amount:p==='up14'?Math.max(1000,PLANS.up14.amount-cpOff('up14')):Math.max(1000,PLANS[p].amount-refOff(p)-cpOff(p)); }
@@ -756,8 +760,9 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
     return tkP.then(function(tk){ return papi({action:'validate_coupon',code:code,plan:pCheck},tk); }).then(function(d){
       if(d&&d.ok){
         var rawDisc=Number(d.discount_amount)||5000;
+        if(d.code==='TONIGHT20K'&&pCheck==='dyn'&&rawDisc<20000) rawDisc=20000;
         if((d.code==='LAST2026'||d.code==='PAUSE2027'||d.code==='START15K')&&pCheck==='dyn'&&rawDisc<15000) rawDisc=15000;
-        COUPON={code:d.code,discount:(d.code==='LAST2026'||d.code==='PAUSE2027'||d.code==='START15K')?15000:rawDisc,label:d.label||'할인 쿠폰',plans:d.allowed_plans||['pass14','dyn'],bonusDays:Number(d.bonus_days)||(d.code==='XMAS15000'?7:0),nonStack:!!(d.non_stackable||NON_STACK_15K[d.code])};
+        COUPON={code:d.code,discount:d.code==='TONIGHT20K'?20000:((d.code==='LAST2026'||d.code==='PAUSE2027'||d.code==='START15K')?15000:rawDisc),label:d.label||'할인 쿠폰',plans:d.allowed_plans||['pass14','dyn'],bonusDays:Number(d.bonus_days)||(d.code==='XMAS15000'?7:0),nonStack:!!(d.non_stackable||NON_STACK_15K[d.code])};
         openAcc('cpTg','cpB',true);
         paintPlans(); paintCheckout();
         var shownDisc=cpOff(pid)||COUPON.discount;
@@ -775,6 +780,7 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   $('cpTg').onclick=function(){ var on=this.getAttribute('aria-expanded')!=='true'; openAcc('cpTg','cpB',on); if(on) setTimeout(function(){ if(!$('cpIn').readOnly) $('cpIn').focus(); },360); };
   $('cpGo').onclick=function(){ if(COUPON){ clearCoupon(); $('cpIn').value=''; $('cpIn').focus(); return; } var v=$('cpIn').value; if(!normRef(v)){ cpMsg('할인 쿠폰 번호를 입력해 주세요.','bad'); return; } applyCoupon(v,false); };
   if($('cpQuickLast')) $('cpQuickLast').onclick=function(){ applyCoupon(pid==='up14'?'UPGRADE15K':'LAST2026',false); };
+  if($('planQuickLast')) $('planQuickLast').onclick=function(){ applyCoupon('LAST2026',false); };
   $('cpIn').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); $('cpGo').click(); } };
 
   function applyRef(code,type,quiet){ code=normRef(code); if(!code||!C.SUPABASE_URL) return Promise.resolve(false);
@@ -836,8 +842,14 @@ select.box{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
   var PICK=(PLANS[rawQPlan]&&rawQPlan!=='up'&&rawQPlan!=='up14')?rawQPlan:null;
   function paintPlans(){ if(PICK){ [].forEach.call(document.querySelectorAll('.pc'),function(c){ c.classList.toggle('sel',c.classList.contains(PICK)); }); }
     $('prDyn').innerHTML=priceHTML('dyn'); $('prPass14').innerHTML=priceHTML('pass14');
-    $('moDyn').textContent='월 환산 '+won(PLANS.dyn.monthly)+' · 추천코드 + 플친 쿠폰 중복 시 최저 ₩131,700';
-    $('moPass14').textContent='오픽 1회 응시료 동가 · 카카오 플친 쿠폰 단독 적용 시 ₩79,000'; }
+    $('moDyn').textContent=cpOff('dyn')>0?('할인 코드('+COUPON.code+') 적용가 · 1월 첫 공부 날까지 무료 수강 일시정지 포함'):('월 환산 '+won(PLANS.dyn.monthly)+' · 연말 지원금 적용 시 ₩131,700');
+    $('moPass14').textContent=cpOff('pass14')>0?('할인 코드('+COUPON.code+') 적용가 · 무료 수강 일시정지 포함'):'오픽 1회 응시료 동가 · 연말 지원금 적용 시 ₩79,000';
+    var pyb=$('planYearEndBar'), pql=$('planQuickLast');
+    if(pyb){ pyb.style.display=Date.now()>Date.parse('2026-12-31T23:59:59+09:00')?'none':'block'; }
+    if(pql){
+      if(COUPON){ pql.textContent='지원금 적용 완료 ('+COUPON.code+' · 다이나믹 '+won(fin('dyn'))+' / 14일 패스 '+won(fin('pass14'))+')'; pql.style.background='#146C3C'; }
+      else { pql.textContent='연말 지원금 자동 적용하기 (다이나믹 15,000원 · 14일 패스 5,000원 할인)'; pql.style.background='#20213B'; }
+    } }
   $('cyTg').onclick=function(){ var on=this.getAttribute('aria-checked')!=='true'; this.setAttribute('aria-checked',on?'true':'false');
     $('cyA').classList.toggle('on',!on); $('cyB').classList.toggle('on',on); $('moDyn').classList.toggle('hl',on); $('moPass14').classList.toggle('hl',on); };
   [].forEach.call(document.querySelectorAll('[data-plan]'),function(b){ b.onclick=function(){ pid=b.dataset.plan; ssPlan(pid); if(TR) TR.tag('plan',pid); go('checkout',true); }; });
