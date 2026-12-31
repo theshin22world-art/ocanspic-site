@@ -605,7 +605,7 @@
             </tr>
             <tr>
               <th>필수 활동 완주 리워드</th>
-              <td>완주 활동비 <b>100,000원</b> + 링크 개통 보너스 <b>10,000원</b> = <b>총 110,000원</b> (별도 참가 보증금 없음 · 3.3% 사업소득 원천세 공제 후 <b>실수령액 106,370원</b> 지급)</td>
+              <td>완주 활동비 <b>100,000원</b> + 링크 개통 보너스 <b>10,000원</b> = <b>총 110,000원</b> (별도 참가 보증금 없음 · 지급일 기준 사업소득 원천세 <span data-wh-pct>3.3%</span> 공제 후 <b>실수령액 <span data-wh-110k>106,370원</span></b> 지급)</td>
             </tr>
             <tr>
               <th>추천 결제 수익 쉐어</th>
@@ -644,8 +644,8 @@
         <div class="clause">
           <h3>제3조 [활동비 · 추천 수익 쉐어 · 응시료 지원 정산]</h3>
           <ul>
-            <li><b>완주 활동비 및 개통 보너스</b> : 필수 활동 및 3회 피드백 검수 완료일로부터 영업일 기준 5일 이내에 활동비 합계 <b>110,000원</b>에서 사업소득 원천세(3.3%, 3,630원)를 공제한 <b>실수령액 106,370원</b>을 본인 명의 계좌로 지급합니다.</li>
-            <li><b>추천 결제 10% 수익 쉐어</b> : 전용 링크 클릭 후 7일 이내 또는 추천코드 직접 입력으로 웹에서 <b>오캔 다이나믹 플러스</b> 유료 결제가 발생하고 환불 대기 기간(7일) 경과 후 확정되면 실결제액의 10%(원천세 3.3% 공제)가 추가 정산됩니다. 추천 결제 수익 쉐어 정산금은 파트너 조회실(ocanspic.com/partner)에서 월 1회 인출 신청이 가능하며 영업일 5일 이내 지급됩니다. (단기 상품인 오캔 14일 패스 단독 결제 및 본인 결제는 제외)</li>
+            <li><b>완주 활동비 및 개통 보너스</b> : 필수 활동 및 3회 피드백 검수 완료일로부터 영업일 기준 5일 이내에 활동비 합계 <b>110,000원</b>에서 지급일 기준 사업소득 원천세(<span data-wh-pct>3.3%</span>, <span data-wh-tax110k>3,630원</span>)를 공제한 <b>실수령액 <span data-wh-110k>106,370원</span></b>을 본인 명의 계좌로 지급합니다.</li>
+            <li><b>추천 결제 10% 수익 쉐어</b> : 전용 링크 클릭 후 7일 이내 또는 추천코드 직접 입력으로 웹에서 <b>오캔 다이나믹 플러스</b> 유료 결제가 발생하고 환불 대기 기간(7일) 경과 후 확정되면 실결제액의 10%(지급일 기준 원천세 <span data-wh-pct>3.3%</span> 공제)가 추가 정산됩니다. 추천 결제 수익 쉐어 정산금은 파트너 조회실(ocanspic.com/partner)에서 월 1회 인출 신청이 가능하며 영업일 5일 이내 지급됩니다. (단기 상품인 오캔 14일 패스 단독 결제 및 본인 결제는 제외)</li>
             <li><b>실제 오픽 응시료 지원 (선택)</b> : 개통일로부터 60일 이내 실제 정기 오픽 시험 응시 후 본인 실명 · 고사장이 확인되는 수험표(또는 응시확인서 · 성적표) 제출 및 블로그 실전 응시 후기(3번째 글) 전체 공개 게시 시 점수와 무관하게 <b>응시료 84,000원 전액</b>을 추가 지원합니다.</li>
           </ul>
         </div>
@@ -840,6 +840,13 @@
 
       // 문서 무결성 SHA-256 계산
       function computeAgreementHash() {
+        var is2027 = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
+        var pct = is2027 ? '2.2%' : '3.3%';
+        var tax110 = is2027 ? '2,420원' : '3,630원';
+        var net110 = is2027 ? '107,580원' : '106,370원';
+        [].forEach.call(document.querySelectorAll('[data-wh-pct]'), function (e) { e.textContent = pct; });
+        [].forEach.call(document.querySelectorAll('[data-wh-tax110k]'), function (e) { e.textContent = tax110; });
+        [].forEach.call(document.querySelectorAll('[data-wh-110k]'), function (e) { e.textContent = net110; });
         var txt = (document.getElementById('agreementDocumentBody').innerText || '').replace(/\s+/g, ' ').trim();
         var bytes = new TextEncoder().encode(txt);
         return crypto.subtle.digest('SHA-256', bytes).then(function (buf) {

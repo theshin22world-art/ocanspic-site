@@ -379,7 +379,7 @@
         <div class="b-card">
           <div class="b-label">02 · 14일 필수 활동 완주 리워드</div>
           <div class="b-val">활동비 및 보너스 총 110,000원</div>
-          <div class="b-desc">14일 필수 활동과 3회 개선 피드백을 완주하시면 완주 활동비 100,000원과 링크 개통 보너스 10,000원(3.3% 사업소득 원천세 공제 후 <b>실지급액 106,370원</b>)을 지급합니다.</div>
+          <div class="b-desc">14일 필수 활동과 3회 개선 피드백을 완주하시면 완주 활동비 100,000원과 링크 개통 보너스 10,000원(지급일 기준 사업소득 원천세 <span data-wh-pct>3.3%</span> 공제 후 <b>실지급액 <span data-wh-110k>106,370원</span></b>)을 지급합니다.</div>
         </div>
         <div class="b-card">
           <div class="b-label">03 · 무제한 추천 수익 쉐어</div>
@@ -467,7 +467,7 @@
             <li>앱 내 <b>오달이 14일 일일 코칭(Day 0 ~ Day 14)</b>을 완주하고 실전 모의고사(After 기록) 응시 및 <b>3차 완주 피드백 제출을 먼저 완료</b>해 주세요.</li>
             <li>피드백 전달 후 본인 네이버 블로그에 <b>전체 공개로 두 번째 글 1편</b>(14일 훈련 전후 말하기 변화와 추천 포인트 중심 완주 후기)을 올려 주세요.</li>
             <li><b>3~5분 내외 가로형(16:9 · FHD 1080p 이상) 실사용 학습 후기 영상 1편</b>을 본인 유튜브 채널(협업용 신규 채널 가능)에 전체 공개로 업로드하고, 자막 · 효과음을 넣기 전 <b>무자막 원본 영상 파일</b>을 공식 이메일(<code>wichonl@vibivi.co.kr</code>)로 보내 주세요.</li>
-            <li>검수 완료일로부터 <b>5영업일 이내</b>에 완주 활동비 및 개통 보너스(원천세 3.3% 공제 후 <b>실수령액 총 106,370원</b>)가 본인 계좌로 입금됩니다.</li>
+            <li>검수 완료일로부터 <b>5영업일 이내</b>에 완주 활동비 및 개통 보너스(지급일 기준 원천세 <span data-wh-pct>3.3%</span> 공제 후 <b>실수령액 총 <span data-wh-110k>106,370원</span></b>)가 본인 계좌로 입금됩니다.</li>
           </ul>
         </div>
       </div>
@@ -501,6 +501,13 @@
   </main>
 
   <script>
+    (function () {
+      var is2027 = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
+      var pct = is2027 ? '2.2%' : '3.3%';
+      var net110 = is2027 ? '107,580원' : '106,370원';
+      [].forEach.call(document.querySelectorAll('[data-wh-pct]'), function (e) { e.textContent = pct; });
+      [].forEach.call(document.querySelectorAll('[data-wh-110k]'), function (e) { e.textContent = net110; });
+    })();
     document.getElementById('btnCopyFtc').addEventListener('click', function () {
       var btn = this;
       var txt = document.getElementById('ftcText').textContent.trim();

@@ -405,7 +405,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   function ago(s){ if(!s) return ''; var m=Math.floor((Date.now()-new Date(s).getTime())/60000); if(m<1) return '방금 전'; if(m<60) return m+'분 전'; var h=Math.floor(m/60); if(h<24) return h+'시간 전'; return Math.floor(h/24)+'일 전'; }
   function toast(t){ var x=$('toast'); x.textContent=t; x.classList.add('on'); clearTimeout(x._t); x._t=setTimeout(function(){ x.classList.remove('on'); },2200); }
   function ss(v){ try{ if(v===undefined) return sessionStorage.getItem(SK)||localStorage.getItem('ocan_admin_key')||''; if(!v){ sessionStorage.removeItem(SK); localStorage.removeItem('ocan_admin_key'); } else { sessionStorage.setItem(SK,v); localStorage.setItem('ocan_admin_key',v); } }catch(e){ return ''; } }
-  function net(v){ return v-Math.floor(v*0.033); }
+  var TAX_SWITCH_MS=Date.parse('2027-01-01T00:00:00+09:00');
+  function whRate(){ return Date.now()>=TAX_SWITCH_MS?0.022:0.033; }
+  function whPct(){ return (Math.round(whRate()*1000)/10).toFixed(1)+'%'; }
+  function net(v){ return v-Math.floor(v*whRate()); }
   function api(body){
     return fetch(C.SUPABASE_URL+'/functions/v1/admin-api',{method:'POST',headers:{'content-type':'application/json',apikey:C.SUPABASE_ANON_KEY,authorization:'Bearer '+C.SUPABASE_ANON_KEY,'x-admin-key':KEY},body:JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){ return {error:'서버 응답 오류 ('+r.status+')'}; }).then(function(d){ if(r.status===401){ lock(d.error); } return d; }); })
@@ -571,7 +574,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
   $('csv').onclick=function(){
     if(!D) return; var ps=payTargets();
     if(!ps.length) return toast('지급할 확정 커미션이 있는 파트너가 없습니다.');
-    var head=['파트너코드','이름','구분','은행','계좌번호','예금주','연락처','확정커미션합계','미지급테스트보너스','세전총액','원천세3.3%','실입금액','대상주문건수','출금신청상태'];
+    var head=['파트너코드','이름','구분','은행','계좌번호','예금주','연락처','확정커미션합계','미지급테스트보너스','세전총액','원천세'+whPct(),'실입금액','대상주문건수','출금신청상태'];
     var rows=ps.map(function(p){ var g=p.confirmed_sum+due(p), nt=net(g), pw=p.pending_withdrawal;
       return [p.code,p.name,CAT[p.category]||p.category,p.bank_name||'',p.bank_account||'',p.account_holder||'',p.phone||'',p.confirmed_sum,due(p),g,g-nt,nt,p.confirmed_count,pw?('출금신청 접수('+pw.request_ym+')'):'']; });
     var q=function(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };

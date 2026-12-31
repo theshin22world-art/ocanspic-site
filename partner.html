@@ -148,7 +148,7 @@ td.r,th.r{text-align:right}
         <div class="kpi"><small>누적 링크 클릭</small><strong class="num" id="kClicks">0<i>회</i></strong></div>
         <div class="kpi"><small>누적 결제 완료</small><strong class="num" id="kPaid">0<i>건</i></strong></div>
         <div class="kpi"><small>정산 대기중 (7일 이내)</small><strong class="num" id="kPending">0<i>원</i></strong><p>결제 후 7일 환불 기간이 지나면 정산 확정으로 넘어갑니다</p></div>
-        <div class="kpi"><small>정산 확정 가능액</small><strong class="num" id="kConfirmed">0<i>원</i></strong><p id="kNet">3.3% 원천징수 공제 후 실입금 예정액: 0원</p></div>
+        <div class="kpi"><small>정산 확정 가능액</small><strong class="num" id="kConfirmed">0<i>원</i></strong><p id="kNet">원천징수 공제 후 실입금 예정액: 0원</p></div>
       </div>
     </div>
 
@@ -164,12 +164,12 @@ td.r,th.r{text-align:right}
     <div class="sec">
       <div class="sec-h"><h2>오캔계좌 출금 신청 (월 1회)</h2><span class="muted" id="wdMonthTag"></span></div>
       <div class="wd-box">
-        <p class="wd-rule">오캔계좌 정산금 인출 신청은 매월 1회 가능하며, 신청일로부터 영업일 기준 5일 이내 원천징수세액(3.3%) 공제 후 등록 계좌로 입금됩니다.</p>
+        <p class="wd-rule" id="wdRuleTxt">오캔계좌 정산금 인출 신청은 매월 1회 가능하며, 신청일로부터 영업일 기준 5일 이내 원천징수세액(<span data-wh-pct>3.3%</span>) 공제 후 등록 계좌로 입금됩니다.</p>
         <div class="wd-meta">
           <div class="wd-amt">
             <small>현재 출금 가능 확정액 (세전)</small>
             <strong class="num" id="wdGross">0원</strong>
-            <span id="wdNetInfo">3.3% 원천징수 공제 후 실입금 예정액: 0원</span>
+            <span id="wdNetInfo">원천징수 공제 후 실입금 예정액: 0원</span>
           </div>
           <div class="wd-act">
             <button class="btn" type="button" id="btnWithdraw">출금 신청하기 (월 1회)</button>
@@ -181,7 +181,7 @@ td.r,th.r{text-align:right}
       <div class="wd-hist" id="wdHistWrap" hidden>
         <h3>최근 출금 신청 내역</h3>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>신청일시</th><th>귀속월</th><th>입금 계좌</th><th class="r">세전 신청액</th><th class="r">원천세(3.3%)</th><th class="r">실입금액</th><th>상태</th></tr></thead>
+          <thead><tr><th>신청일시</th><th>귀속월</th><th>입금 계좌</th><th class="r">세전 신청액</th><th class="r">원천세(<span data-wh-pct>3.3%</span>)</th><th class="r">실입금액</th><th>상태</th></tr></thead>
           <tbody id="wdBody"></tbody>
         </table></div>
       </div>
@@ -196,7 +196,7 @@ td.r,th.r{text-align:right}
         <div class="full"><label class="l" for="bPhone">연락처</label><input id="bPhone" type="tel" inputmode="numeric" maxlength="20" placeholder="010-0000-0000"></div>
       </form>
       <div class="bank-act"><button class="btn" id="bSave">계좌 정보 저장</button><span id="bankMsg"></span></div>
-      <p class="note">정산금은 사업소득 원천징수세액(3.3%) 공제 후 등록하신 계좌로 지급됩니다.</p>
+      <p class="note">정산금은 지급일 기준 사업소득 원천징수세액(<span data-wh-pct>3.3%</span>) 공제 후 등록하신 계좌로 지급됩니다.</p>
     </div>
   </section>
 </main>
@@ -210,6 +210,11 @@ td.r,th.r{text-align:right}
   var ST={pending:'7일 환불대기',confirmed:'정산 확정',paid_out:'지급 완료',canceled:'환불 취소',none:'-'};
   var WST={requested:'신청 접수',paid:'입금 완료',canceled:'신청 취소'};
   var WCLS={requested:'pending',paid:'paid_out',canceled:'canceled'};
+  var TAX_SWITCH_MS=Date.parse('2027-01-01T00:00:00+09:00');
+  function curWhRate(m){ return (m&&m.withhold_rate)?Number(m.withhold_rate):(Date.now()>=TAX_SWITCH_MS?0.022:0.033); }
+  function whLabel(r){ return (Math.round((r||curWhRate())*1000)/10).toFixed(1)+'%'; }
+  function syncWhStatic(lbl){ [].forEach.call(document.querySelectorAll('[data-wh-pct]'),function(el){ el.textContent=lbl; }); }
+  syncWhStatic(whLabel());
   function won(n){ return (Number(n)||0).toLocaleString('ko-KR')+'원'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function dt(s){ if(!s) return '-'; var d=new Date(s), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
@@ -235,7 +240,9 @@ td.r,th.r{text-align:right}
     $('kPaid').innerHTML=(s.paid_count||0).toLocaleString('ko-KR')+'<i>건</i>';
     $('kPending').innerHTML=(m.pending_sum||0).toLocaleString('ko-KR')+'<i>원</i>';
     $('kConfirmed').innerHTML=(m.payable_sum||0).toLocaleString('ko-KR')+'<i>원</i>';
-    $('kNet').textContent='3.3% 원천징수 공제 후 실입금 예정액: '+won(m.payable_net)+(m.bonus_due?' (개통 보너스 '+won(m.bonus_due)+' 포함)':'');
+    var whLbl=whLabel(curWhRate(m));
+    syncWhStatic(whLbl);
+    $('kNet').textContent=whLbl+' 원천징수 공제 후 실입금 예정액: '+won(m.payable_net)+(m.bonus_due?' (개통 보너스 '+won(m.bonus_due)+' 포함)':'');
     $('lastClick').textContent=s.last_click_at?'최근 클릭 '+ago(s.last_click_at):'';
     var os=D.orders||[];
     $('ordCount').textContent=os.length?'총 '+os.length+'건 · 지급 완료 누적 '+won(m.paid_out_sum):'';
@@ -251,7 +258,7 @@ td.r,th.r{text-align:right}
     $('wdMonthTag').textContent=w.current_ym?(w.current_ym+' 기준 · 월 1회 인출 가능'):'월 1회 인출 가능';
     $('wdGross').textContent=won(m.payable_sum||0);
     var bankTxt=(p.bank_name&&p.bank_account&&p.account_holder)?(p.bank_name+' '+p.bank_account+' ('+p.account_holder+')'):'미등록 (아래 정산 계좌 정보를 먼저 저장해 주세요)';
-    $('wdNetInfo').textContent='3.3% 원천징수 공제 후 실입금 예정액: '+won(m.payable_net||0)+' · 입금 계좌: '+bankTxt;
+    $('wdNetInfo').textContent=whLbl+' 원천징수 공제 후 실입금 예정액: '+won(m.payable_net||0)+' · 입금 계좌: '+bankTxt;
     if(w.used_this_month){
       var tr=w.this_month_row||{}, tst=WST[tr.status]||tr.status||'신청 접수';
       wb.disabled=true;
@@ -308,10 +315,10 @@ td.r,th.r{text-align:right}
       return;
     }
     if(w.used_this_month||(m.payable_sum||0)<=0) return;
-    var tax=(m.payable_sum||0)-(m.payable_net||0);
+    var tax=(m.payable_sum||0)-(m.payable_net||0), whLbl2=whLabel(curWhRate(m));
     var msg='이번 달('+(w.current_ym||'')+') 오캔계좌 출금을 신청할까요?\n\n'
       +'· 세전 확정액: '+won(m.payable_sum)+'\n'
-      +'· 원천징수(3.3%): -'+won(tax)+'\n'
+      +'· 원천징수('+whLbl2+'): -'+won(tax)+'\n'
       +'· 실입금 예정액: '+won(m.payable_net)+'\n'
       +'· 입금 계좌: '+p.bank_name+' '+p.bank_account+' ('+p.account_holder+')\n\n'
       +'오캔계좌 출금은 월 1회만 신청 가능하며, 신청 후 다음 신청 가능일은 '+(w.next_available_label||'익월 1일')+'입니다.';
