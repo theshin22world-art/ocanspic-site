@@ -445,6 +445,8 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
     $('pEmpty').hidden=!!ps.length;
     $('pBody').innerHTML=ps.map(function(p){
       var c=esc(p.code), bon=due(p), stu=isStu(p.category), bAmt=p.test_bonus_paid?(p.test_bonus_amount||bonusTarget(p.category)):bonusTarget(p.category);
+      var bonSettled=(p.test_bonus_paid&&p.test_bonus_settled)?(p.test_bonus_amount||0):0;
+      var totalPayable=(p.confirmed_sum||0)+bon, totalPaidOut=(p.paid_out_sum||0)+bonSettled;
       var pw=p.pending_withdrawal;
       var wdBadge=pw?'<span class="wd-badge">출금신청 접수</span>':'';
       var wdLine=pw?'<span class="two" style="color:var(--red);font-weight:650">출금신청 실입금 '+won(pw.net_amount)+' ('+dt(pw.requested_at)+')</span>':(p.last_withdrawal_ym?'<span class="two">최근 출금월 '+esc(p.last_withdrawal_ym)+'</span>':'');
@@ -461,7 +463,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
         +'<td>'+catCell+'</td>'
         +'<td class="r">'+(p.clicks>0?'<i class="clk-dot" title="클릭 수신됨"></i>':'')+n(p.clicks)+' <span class="muted">('+n(p.today_clicks)+')</span>'+(p.last_click_at?'<span class="two">최근 '+ago(p.last_click_at)+'</span>':'')+'</td>'
         +'<td class="r">'+n(p.paid_count)+'건</td><td class="r">'+won(p.paid_amount)+'</td>'
-        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(p.confirmed_sum)+'</b>'+(bon?'<span class="two">보너스 +'+won(bon)+' (실입금 '+won(net(bon))+')</span>':'')+wdLine+'</td><td class="r">'+won(p.paid_out_sum)+'</td>'
+        +'<td class="r">'+won(p.pending_sum)+'</td><td class="r"><b>'+won(totalPayable)+'</b>'+(bon?(p.confirmed_sum?'<span class="two">주문 '+won(p.confirmed_sum)+' + 보너스 '+won(bon)+'</span>':'<span class="two">개통 보너스 (실입금 '+won(net(bon))+')</span>'):'')+wdLine+'</td><td class="r">'+won(totalPaidOut)+(bonSettled?'<span class="two">보너스 '+won(bonSettled)+' 포함</span>':'')+'</td>'
         +'<td>'+(p.bank_ready?esc(p.bank_name)+'<span class="two">'+esc(p.account_holder)+'</span>':'<span class="muted">미등록</span>')+'</td>'
         +'<td class="acts">'
           +bonBtn
